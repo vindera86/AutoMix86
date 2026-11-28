@@ -1404,8 +1404,8 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
                     onClick={() => goToSlide(idx)}
                     className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                       activeSlide === idx
-                        ? 'w-6 bg-gradient-to-r from-sky-400 to-amber-400 shadow-[0_0_8px_rgba(56,189,248,0.5)]'
-                        : 'w-2 bg-white/25 hover:bg-white/45'
+                        ? 'w-6 bg-gradient-to-r from-sky-500 to-amber-500 dark:from-sky-400 dark:to-amber-400 shadow-[0_0_8px_rgba(56,189,248,0.5)]'
+                        : 'w-2 bg-slate-400/60 hover:bg-slate-500/80 dark:bg-white/25 dark:hover:bg-white/45'
                     }`}
                   />
                 ))}

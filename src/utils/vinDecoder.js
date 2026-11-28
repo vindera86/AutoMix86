@@ -87,7 +87,7 @@ const WMI_MAP = {
   VF1: { brands: ['Renault'], label: 'Renault (Франция)' },
   Z94: { brands: ['Hyundai', 'KIA', 'Solaris'], label: 'ХММР (Санкт-Петербург)' },
   XWE: { brands: ['KIA'], label: 'KIA / Автотор (Калининград)' },
-  X7M: { brands: ['Hyundai / ТагАЗ'], label: 'ТагАЗ (Таганрог)' },
+  X7M: { brands: ['Hyundai', 'ТагАЗ'], label: 'ТагАЗ (Таганрог)' },
   KMH: { brands: ['Hyundai'], label: 'Hyundai (Корея)' },
   TMA: { brands: ['Hyundai'], label: 'Hyundai (Чехия)' },
   KNA: { brands: ['KIA'], label: 'KIA (Корея)' },
