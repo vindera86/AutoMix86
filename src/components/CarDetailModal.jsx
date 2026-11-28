@@ -477,6 +477,21 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
                 </span>
               </div>
 
+              {/* NGK LPG / Gas vs Standard NGK Note */}
+              {(car.ngk?.includes('LPG') || car.ngk?.includes('1578') || car.engine?.includes('ГБО') || car.engine?.includes('CNG')) && (
+                <div className="rounded-xl p-3.5 bg-emerald-50/80 dark:bg-emerald-950/25 border border-emerald-300 dark:border-emerald-500/35 text-xs space-y-1.5">
+                  <div className="font-mono font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider text-[11px]">
+                    Специфика свечей NGK под ГАЗ / ГБО (отличие от обычных NGK)
+                  </div>
+                  <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <strong>Серия NGK LPG LaserLine (LPG1–LPG8, напр. LPG2 1497, LPG4 1511)</strong> — специальные свечи с иридиевым центральным и платиновым боковым электродами под резьбу <strong>M14×1.25</strong> (устойчивы к повышенной температуре горения газа и высокому напряжению пробоя).
+                  </p>
+                  <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <strong>Для длинной свечи M12×26.5 мм (NGK LZKR6B-10E, арт. 1578 — EvoTech):</strong> отдельной свечи в линейке LPG LaserLine нет. Прямой усиленный аналог под ГБО — <strong>NGK Laser Iridium SILZKR6B10E (93815)</strong> (или Denso IXUH22FTT); на штатной никелевой <strong>1578</strong> при работе на газу зазор уменьшают до <strong>0.7–0.8 мм</strong>.
+                  </p>
+                </div>
+              )}
+
             </div>
           )}
 
