@@ -34,18 +34,22 @@ export default function FilterBar({
   totalCars,
   hasActiveFilters
 }) {
-  const [brandOpen, setBrandOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null); // 'brand' | 'family' | 'engine' | null
   const brandDropdownRef = useRef(null);
+  const familyDropdownRef = useRef(null);
+  const engineDropdownRef = useRef(null);
 
   useEffect(() => {
-    if (!brandOpen) return;
+    if (!openDropdown) return;
     const handleClickOutside = (e) => {
-      if (brandDropdownRef.current && !brandDropdownRef.current.contains(e.target)) {
-        setBrandOpen(false);
+      const refs = [brandDropdownRef, familyDropdownRef, engineDropdownRef];
+      const insideAny = refs.some((r) => r.current && r.current.contains(e.target));
+      if (!insideAny) {
+        setOpenDropdown(null);
       }
     };
     const handleEscape = (e) => {
-      if (e.key === 'Escape') setBrandOpen(false);
+      if (e.key === 'Escape') setOpenDropdown(null);
     };
     document.addEventListener('mousedown', handleClickOutside);
     window.addEventListener('keydown', handleEscape);
@@ -53,7 +57,7 @@ export default function FilterBar({
       document.removeEventListener('mousedown', handleClickOutside);
       window.removeEventListener('keydown', handleEscape);
     };
-  }, [brandOpen]);
+  }, [openDropdown]);
 
   const groupedBrands = useMemo(() => {
     const sorted = [...brands].sort((a, b) => a.localeCompare(b, 'ru', { sensitivity: 'base' }));
@@ -122,8 +126,8 @@ export default function FilterBar({
               <button
                 type="button"
                 aria-haspopup="listbox"
-                aria-expanded={brandOpen}
-                onClick={() => setBrandOpen((prev) => !prev)}
+                aria-expanded={openDropdown === 'brand'}
+                onClick={() => setOpenDropdown((prev) => (prev === 'brand' ? null : 'brand'))}
                 className="w-full glass-input text-slate-200 text-sm rounded-xl px-3.5 py-2.5 pr-9 text-left flex items-center justify-between focus:outline-none transition-colors cursor-pointer"
               >
                 <span className="truncate">
@@ -131,12 +135,12 @@ export default function FilterBar({
                 </span>
                 <ChevronDown
                   className={`w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none transition-transform duration-150 ${
-                    brandOpen ? 'rotate-180' : ''
+                    openDropdown === 'brand' ? 'rotate-180' : ''
                   }`}
                 />
               </button>
 
-              {brandOpen && (
+              {openDropdown === 'brand' && (
                 <div
                   role="listbox"
                   aria-label="Выбор марки автомобиля"
@@ -150,7 +154,7 @@ export default function FilterBar({
                       setSelectedBrand('');
                       setSelectedFamily('');
                       setSelectedEngine('');
-                      setBrandOpen(false);
+                      setOpenDropdown(null);
                     }}
                     className={`w-full px-3.5 py-2 text-left text-sm flex items-center justify-between transition-colors cursor-pointer ${
                       !selectedBrand
@@ -182,7 +186,7 @@ export default function FilterBar({
                               setSelectedBrand(b);
                               setSelectedFamily('');
                               setSelectedEngine('');
-                              setBrandOpen(false);
+                              setOpenDropdown(null);
                             }}
                             className={`w-full px-3.5 py-1.5 pl-6 text-left text-sm flex items-center justify-between transition-colors cursor-pointer ${
                               isSelected
@@ -202,56 +206,171 @@ export default function FilterBar({
             </div>
           </div>
 
-          {/* Step 2: Family / Model */}
-          <div className="flex flex-col gap-1.5">
+          {/* Step 2: Family / Model (Custom wrapped dropdown) */}
+          <div className="flex flex-col gap-1.5" ref={familyDropdownRef}>
             <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
               <Cpu className="w-3.5 h-3.5 text-amberGold-400" />
               <span>2. Семейство / Модель</span>
             </label>
             <div className="relative">
-              <select
-                value={selectedFamily}
-                onChange={(e) => {
-                  setSelectedFamily(e.target.value);
-                  setSelectedEngine('');
-                }}
+              <button
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded={openDropdown === 'family'}
                 disabled={families.length === 0}
-                className="w-full glass-input text-slate-200 text-sm rounded-xl px-3.5 py-2.5 pr-9 appearance-none focus:outline-none transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                onClick={() => setOpenDropdown((prev) => (prev === 'family' ? null : 'family'))}
+                className="w-full glass-input text-slate-200 text-sm rounded-xl px-3.5 py-2.5 pr-9 text-left flex items-center justify-between focus:outline-none transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                <option value="" className="bg-carbon-900 text-slate-300">
-                  {selectedBrand ? `Все модели ${selectedBrand}` : 'Все модели'}
-                </option>
-                {families.map((f) => (
-                  <option key={f} value={f} className="bg-carbon-900 text-slate-200">
-                    {f}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <span className="truncate">
+                  {selectedFamily || (selectedBrand ? `Все модели ${selectedBrand}` : 'Все модели')}
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none transition-transform duration-150 ${
+                    openDropdown === 'family' ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {openDropdown === 'family' && families.length > 0 && (
+                <div
+                  role="listbox"
+                  aria-label="Выбор семейства или модели"
+                  className="absolute left-0 right-0 mt-1.5 z-50 max-h-80 overflow-y-auto rounded-xl bg-white dark:bg-carbon-900 border border-slate-300 dark:border-white/15 shadow-2xl py-1.5"
+                >
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={!selectedFamily}
+                    onClick={() => {
+                      setSelectedFamily('');
+                      setSelectedEngine('');
+                      setOpenDropdown(null);
+                    }}
+                    className={`w-full px-3.5 py-2 text-left text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                      !selectedFamily
+                        ? 'bg-amberGold-500/20 text-amberGold-700 dark:text-amberGold-400 font-semibold'
+                        : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10'
+                    }`}
+                  >
+                    <span>{selectedBrand ? `Все модели ${selectedBrand}` : 'Все модели'}</span>
+                    {!selectedFamily && <Check className="w-4 h-4 text-amberGold-600 dark:text-amberGold-400 shrink-0" />}
+                  </button>
+
+                  {families.map((f) => {
+                    const isSelected = selectedFamily === f;
+                    return (
+                      <button
+                        key={f}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        onClick={() => {
+                          setSelectedFamily(f);
+                          setSelectedEngine('');
+                          setOpenDropdown(null);
+                        }}
+                        className={`w-full px-3.5 py-2 text-left text-sm flex items-start justify-between gap-2 transition-colors cursor-pointer border-t border-slate-100 dark:border-white/5 ${
+                          isSelected
+                            ? 'bg-amberGold-500/20 text-amberGold-700 dark:text-amberGold-400 font-semibold'
+                            : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10'
+                        }`}
+                      >
+                        <span className="whitespace-normal leading-snug">{f}</span>
+                        {isSelected && <Check className="w-4 h-4 text-amberGold-600 dark:text-amberGold-400 shrink-0 mt-0.5" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
 
-          {/* Step 3: Engine */}
-          <div className="flex flex-col gap-1.5">
+          {/* Step 3: Engine (Custom wrapped dropdown with clean code + details formatting) */}
+          <div className="flex flex-col gap-1.5" ref={engineDropdownRef}>
             <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
               <Wrench className="w-3.5 h-3.5 text-amberGold-400" />
               <span>3. Двигатель / Модификация</span>
             </label>
             <div className="relative">
-              <select
-                value={selectedEngine}
-                onChange={(e) => setSelectedEngine(e.target.value)}
+              <button
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded={openDropdown === 'engine'}
                 disabled={engines.length === 0}
-                className="w-full glass-input text-slate-200 text-sm rounded-xl px-3.5 py-2.5 pr-9 appearance-none focus:outline-none transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                onClick={() => setOpenDropdown((prev) => (prev === 'engine' ? null : 'engine'))}
+                className="w-full glass-input text-slate-200 text-sm rounded-xl px-3.5 py-2.5 pr-9 text-left flex items-center justify-between focus:outline-none transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                <option value="" className="bg-carbon-900 text-slate-300">Все двигатели</option>
-                {engines.map((e) => (
-                  <option key={e} value={e} className="bg-carbon-900 text-slate-200">
-                    {e}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <span className="truncate">
+                  {selectedEngine || 'Все двигатели'}
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none transition-transform duration-150 ${
+                    openDropdown === 'engine' ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {openDropdown === 'engine' && engines.length > 0 && (
+                <div
+                  role="listbox"
+                  aria-label="Выбор двигателя или модификации"
+                  className="absolute left-0 right-0 md:min-w-[340px] mt-1.5 z-50 max-h-80 overflow-y-auto rounded-xl bg-white dark:bg-carbon-900 border border-slate-300 dark:border-white/15 shadow-2xl py-1.5"
+                >
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={!selectedEngine}
+                    onClick={() => {
+                      setSelectedEngine('');
+                      setOpenDropdown(null);
+                    }}
+                    className={`w-full px-3.5 py-2 text-left text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                      !selectedEngine
+                        ? 'bg-amberGold-500/20 text-amberGold-700 dark:text-amberGold-400 font-semibold'
+                        : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10'
+                    }`}
+                  >
+                    <span>Все двигатели ({engines.length})</span>
+                    {!selectedEngine && <Check className="w-4 h-4 text-amberGold-600 dark:text-amberGold-400 shrink-0" />}
+                  </button>
+
+                  {engines.map((e) => {
+                    const isSelected = selectedEngine === e;
+                    const parenIdx = e.indexOf('(');
+                    const mainName = parenIdx > 0 ? e.slice(0, parenIdx).trim() : e;
+                    const subDetails = parenIdx > 0 ? e.slice(parenIdx).trim() : '';
+                    return (
+                      <button
+                        key={e}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        onClick={() => {
+                          setSelectedEngine(e);
+                          setOpenDropdown(null);
+                        }}
+                        className={`w-full px-3.5 py-2 text-left flex items-start justify-between gap-2 transition-colors cursor-pointer border-t border-slate-100 dark:border-white/5 ${
+                          isSelected
+                            ? 'bg-amberGold-500/20 text-amberGold-700 dark:text-amberGold-400'
+                            : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs sm:text-sm font-semibold whitespace-normal leading-snug">
+                            {mainName}
+                          </div>
+                          {subDetails && (
+                            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 whitespace-normal leading-snug mt-0.5">
+                              {subDetails}
+                            </div>
+                          )}
+                        </div>
+                        {isSelected && <Check className="w-4 h-4 text-amberGold-600 dark:text-amberGold-400 shrink-0 mt-0.5" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
 
