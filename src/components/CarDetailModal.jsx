@@ -26,12 +26,13 @@ import {
   ClassicVBeltDiagram, 
   ChainDiagram 
 } from './BeltDiagrams';
-import { formatCarTitle } from '../utils/smartSearch';
+import { formatCarTitle, getTimingBadge, parseWipersSpecs } from '../utils/smartSearch';
 
 export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onCopyText, winterMode }) {
   const dialogRef = useRef(null);
   const tabBodyRef = useRef(null);
   const [activeTab, setActiveTab] = useState(initialTab);
+  const [steeringSide, setSteeringSide] = useState('lhd');
   const [copiedPill, setCopiedPill] = useState(null);
 
   useEffect(() => {
@@ -143,7 +144,9 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
   const densoPills = splitToPills(car.denso);
   const boschPills = splitToPills(car.bosch);
   const detectedMount = detectMountType(car.wipers);
-  const isChain = car.timing.toLowerCase().includes('цепь');
+  const drive = getTimingBadge(car.timing);
+  const isChain = drive.type === 'chain';
+  const wiperSpecs = parseWipersSpecs(car.wipers);
   const isClassicV = car.belts.toLowerCase().includes('клиновой') || car.belts.toLowerCase().includes('10×') || car.belts.toLowerCase().includes('10x');
 
   return (
@@ -486,7 +489,13 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span className="text-xs font-mono uppercase tracking-wider text-amberGold-700 dark:text-amberGold-400 font-bold flex items-center gap-1.5">
                     <Settings className="w-4 h-4" />
-                    {isChain ? 'Установлен цепной привод ГРМ' : 'Установлен зубчатый ремень ГРМ'}
+                    {drive.type === 'chain'
+                      ? 'Установлен цепной привод ГРМ'
+                      : drive.type === 'gear'
+                        ? 'Установлен шестерёнчатый привод ГРМ'
+                        : drive.type === 'none'
+                          ? 'Привод ГРМ отсутствует'
+                          : 'Установлен зубчатый ремень ГРМ'}
                   </span>
                   {car.timing && (
                     <button
@@ -566,9 +575,6 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
                     </div>
                     <div className="min-w-0 flex-1 w-full">
                       <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-500 text-slate-950">
-                          mirdvornikov.ru
-                        </span>
                         <span className="text-[11px] sm:text-xs text-sky-800 dark:text-frost-300 font-semibold font-mono">
                           Штатный тип крепления
                         </span>
@@ -583,6 +589,63 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
                   </div>
                 </div>
               ) : null}
+
+              {/* Structured Wiper Sizes with Left / Right Hand Drive */}
+              <div className="glass-card rounded-xl p-4 sm:p-5 border border-slate-200 dark:border-white/10">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="text-xs font-mono uppercase tracking-wider text-sky-700 dark:text-frost-300 font-bold flex items-center gap-1.5">
+                    <Wind className="w-4 h-4" />
+                    Размеры щёток (Водительская / Пассажирская)
+                  </span>
+                  <div className="inline-flex rounded-lg bg-slate-200/80 dark:bg-white/10 p-0.5 text-xs font-mono font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => setSteeringSide('lhd')}
+                      className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                        steeringSide === 'lhd'
+                          ? 'bg-white dark:bg-sky-500 text-slate-900 dark:text-slate-950 shadow-sm'
+                          : 'text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      Левый руль
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSteeringSide('rhd')}
+                      className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                        steeringSide === 'rhd'
+                          ? 'bg-white dark:bg-sky-500 text-slate-900 dark:text-slate-950 shadow-sm'
+                          : 'text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      Правый руль
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono text-xs">
+                  <div className="p-3 rounded-lg bg-slate-100 dark:bg-carbon-900 border border-slate-200 dark:border-white/5">
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 block mb-0.5">
+                      Водительская ({steeringSide === 'lhd' ? 'слева' : 'справа'})
+                    </span>
+                    <span className="text-sm font-bold text-slate-900 dark:text-white">{wiperSpecs.driver}</span>
+                  </div>
+                  <div className="p-3 rounded-lg bg-slate-100 dark:bg-carbon-900 border border-slate-200 dark:border-white/5">
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 block mb-0.5">
+                      Пассажирская ({steeringSide === 'lhd' ? 'справа' : 'слева'})
+                    </span>
+                    <span className="text-sm font-bold text-slate-900 dark:text-white">{wiperSpecs.passenger}</span>
+                  </div>
+                  <div className="p-3 rounded-lg bg-slate-100 dark:bg-carbon-900 border border-slate-200 dark:border-white/5">
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 block mb-0.5">
+                      {wiperSpecs.rear ? 'Задняя / Крепление' : 'Крепление'}
+                    </span>
+                    <span className="text-sm font-bold text-slate-900 dark:text-white">
+                      {wiperSpecs.rear ? `${wiperSpecs.rear} · ${wiperSpecs.mount}` : wiperSpecs.mount}
+                    </span>
+                  </div>
+                </div>
+              </div>
 
               {/* Wiper Sizes Specification Box */}
               <div className="glass-card rounded-xl p-4 sm:p-5 border border-slate-200 dark:border-white/10">

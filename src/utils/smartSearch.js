@@ -222,3 +222,99 @@ export function scoreCarMatch(car, rawQuery) {
 
   return totalScore;
 }
+
+/**
+ * Точно определяет тип привода ГРМ, не путая "ремень и цепь ГРМ не применяются" с цепью.
+ */
+export function getTimingBadge(timingStr = '') {
+  const t = timingStr.toLowerCase();
+  if (t.includes('отсутств') || t.includes('электромобиль')) {
+    return { type: 'none', label: 'Без ГРМ' };
+  }
+  if (t.includes('шестерн') && (t.includes('не применяются') || !t.includes('цепь грм'))) {
+    return { type: 'gear', label: 'Шестерня ГРМ' };
+  }
+  if (t.includes('цепь') && !t.includes('цепь грм не применяется') && !t.includes('цепь не применяется')) {
+    return { type: 'chain', label: 'Цепь ГРМ' };
+  }
+  return { type: 'belt', label: 'Ремень ГРМ' };
+}
+
+/**
+ * Разбирает строку геометрии свечи в компактный список для вывода столбиком без обрезки.
+ */
+export function parseSparkThreadSpecs(threadStr = '') {
+  if (!threadStr || threadStr === '—') return [];
+  const lower = threadStr.toLowerCase();
+  if (lower.includes('не используются') || lower.includes('накаливания')) {
+    return [{ label: 'Тип', value: threadStr }];
+  }
+
+  const rows = [];
+  const threadMatch = threadStr.match(/M\d+\s*[x×]\s*[\d.,]+/i);
+  if (threadMatch) {
+    rows.push({ label: 'Резьба', value: threadMatch[0].replace(/x/i, '×').replace(/\s+/g, '') });
+  }
+
+  const lenMatch = threadStr.match(/длина\s+([^,;]+)/i);
+  if (lenMatch) {
+    rows.push({ label: 'Длина', value: lenMatch[1].replace(/!/g, '').trim() });
+  }
+
+  const hexMatch = threadStr.match(/ключ\s+([^,;]+)/i);
+  if (hexMatch) {
+    rows.push({ label: 'Ключ', value: hexMatch[1].replace(/!/g, '').trim() });
+  }
+
+  const gapMatch = threadStr.match(/зазор\s+([^,;]+)/i);
+  if (gapMatch) {
+    rows.push({ label: 'Зазор', value: gapMatch[1].trim() });
+  }
+
+  if (rows.length === 0) {
+    return [{ label: 'Параметры', value: threadStr }];
+  }
+  return rows;
+}
+
+/**
+ * Разбирает строку дворников на Водительскую, Пассажирскую, Заднюю щётку и Крепление.
+ */
+export function parseWipersSpecs(wipersStr = '') {
+  if (!wipersStr) {
+    return { driver: '—', passenger: '—', rear: '', mount: 'Уточнять по авто' };
+  }
+
+  const segments = wipersStr.split('|').map((s) => s.trim()).filter(Boolean);
+  const frontSeg = segments.find((s) => !/^задн/i.test(s)) || segments[0] || '';
+  const rearSeg = segments.find((s) => /^задн/i.test(s)) || '';
+
+  // Крепление: текст в скобках
+  const mountMatch = frontSeg.match(/\(([^)]+)\)/);
+  const mount = mountMatch ? mountMatch[1].trim() : 'Крючок / штатное';
+
+  // Размеры передних щёток: "600 + 450 мм" или "350–400 мм"
+  const cleanFront = frontSeg
+    .replace(/^Передние:\s*/i, '')
+    .replace(/\([^)]*\)/g, '')
+    .trim();
+
+  let driver = cleanFront;
+  let passenger = '';
+
+  const plusMatch = cleanFront.match(/(\d{3}(?:[–-]\d{3})?)\s*\+\s*(\d{3}(?:[–-]\d{3})?)\s*(мм)?/i);
+  if (plusMatch) {
+    const unit = plusMatch[3] || 'мм';
+    driver = `${plusMatch[1]} ${unit}`;
+    passenger = `${plusMatch[2]} ${unit}`;
+  } else {
+    driver = cleanFront;
+    passenger = cleanFront;
+  }
+
+  const rear = rearSeg
+    ? rearSeg.replace(/^Задний:\s*/i, '').replace(/^Задняя:\s*/i, '').trim()
+    : '';
+
+  return { driver, passenger, rear, mount };
+}

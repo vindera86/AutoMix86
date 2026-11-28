@@ -25,7 +25,7 @@ export default function WiperMountsCatalogModal({ isOpen, onClose }) {
                 Справочник типов креплений дворников
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Оригинальные профили адаптеров и поводков щеток стеклоочистителя (mirdvornikov.ru)
+                Оригинальные профили адаптеров и поводков щёток стеклоочистителя
               </p>
             </div>
           </div>

@@ -144,7 +144,7 @@ export default function Hero({
             transition={{ type: 'spring', stiffness: 300, damping: 25, delay: 0.05 }}
             className="text-xs sm:text-sm text-slate-300 font-normal"
           >
-            Свечи, ремни ГРМ и дворники с OEM-номерами и аналогами NGK, Denso, Gates
+            Свечи, ремни ГРМ и дворники с OEM-номерами и точными размерами
           </motion.p>
         </div>
 
