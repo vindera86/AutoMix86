@@ -4950,295 +4950,799 @@
     "wipers": "Передние: Movano A — 600 + 600 мм (Hook 9×3); Movano B — 650 + 650 мм (Bayonet / Push Button) | Задний (распашные двери): 350 / 400 мм"
   },
   {
-    "id": 276,
     "brand": "Volkswagen",
-    "family": "Polo IV (9N / 9N3)",
-    "model": "VW Polo IV (9N / 9N3) 1.2 / 1.4 / 1.6 (хэтчбек, поставки РФ)",
-    "engine": "AWY / BMD / BME (1.2, 3 цил.) / BBY / BKY / BUD (1.4 16V, 75–80 л. с.) / BTS (1.6 16V, 105 л. с.)",
+    "family": "VW Polo",
+    "model": "VW Polo IV (9N / 9N3) 1.2 / 1.4 / 1.6",
+    "engine": "AWY / BMD (1.2, 3 цил.) / BBY / BUD (1.4 16V, 75–80 л. с.) / BTS (1.6, 105 л. с.)",
     "years": "2001–2009",
-    "oem": "1.4 BUD/BKY: 101 905 601 F (0.9 мм) | 1.2 3 цил.: 101 000 033 AA (3 шт., 0.8–0.9 мм) | 1.6 BTS: 101 905 601 F",
-    "ngk": "1.4 / 1.6: ZFR6T-11G (серия G, зазор 0.9 мм) | 1.2: BKUR6ET-10 (3 шт., 0.8–0.9 мм) / BKR6EGP (серия G, 0.9 мм)",
-    "denso": "1.4 / 1.6: KJ20CR (0.9 мм) / IK20TT (зазор 0.8 мм) | 1.2: K20TT (0.8 мм)",
-    "bosch": "Bosch F7HER02 (1.4/1.6, 0.9 мм) / FR7HC+ (1.2, 0.9 мм)",
-    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.8–0.9 мм (единая катушка / DIS; 1.1 мм запрещен!)",
-    "intervalNormal": "30 000 км (никель / 3-конт.) / 60 000–90 000 км (иридий)",
-    "intervalWinter": "15 000 км (никель / 3-конт.) / 30 000–45 000 км (иридий)",
-    "timing": "1.4 16V: 2 ремня — 130 зуб. × 20 мм + 58 зуб. × 17 мм (036 198 119 E) | 1.2 / 1.6 BTS: цепь ГРМ",
-    "belts": "С конд.: 6PK1070 / 6PK1080 (03D 145 933 AG)",
-    "wipers": "Передние: 9N до 2005 — 530 + 480 мм (Hook 9×3); 9N3 с 2005 — 530 + 480 мм (Pinch Tab) | Задний: 330 / 350 мм"
+    "oem": "1.4: 101 000 033 AA | 1.6 BTS: 101 905 601 F",
+    "ngk": "1.2/1.4: BKUR6ET-10 (2397) | 1.6 BTS: ZFR6T-11G (5960)",
+    "denso": "K20PBR-S10 / IK20TT (иридий)",
+    "bosch": "FR7LDC+ / FR7HC+",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.9–1.1 мм",
+    "intervalNormal": "45 000–60 000 км",
+    "intervalWinter": "20 000–30 000 км (в морозы -40 °C)",
+    "timing": "1.2 / 1.6 BTS: цепь ГРМ | 1.4 BBY/BUD: два ремня ГРМ (130 + 58 зуб.)",
+    "belts": "Поликлиновый 6PK1733 / 6PK1750 (с конд.)",
+    "wipers": "Передние: 530 + 480 мм (Hook / Aero) | Задний: 330 мм",
+    "id": 276
   },
   {
-    "id": 277,
     "brand": "Volkswagen",
-    "family": "Polo V Седан CFNA/CFNB",
-    "model": "VW Polo V Седан (612 / 614) 1.6 CFNA / CFNB (сборка Калуга, дорестайл)",
+    "family": "VW Polo",
+    "model": "VW Polo V Седан (612 / 614) 1.6 CFNA / CFNB",
     "engine": "CFNA (1.6 л, 16 кл., 105 л. с., цепь) / CFNB (1.6 л, 85 л. с., цепь)",
     "years": "2010–2015",
-    "oem": "101 905 601 F / 101 905 617 C (зазор строго 0.9 мм для катушки!)",
-    "ngk": "ZFR6T-11G (5960, серия G для VAG, зазор 0.9 мм) / ZFR6BP-G (серия G, 0.9 мм)",
-    "denso": "IK20TT (4702, иридий, зазор 0.8 мм) / K20TT (0.8 мм)",
-    "bosch": "Bosch F7HER02 (0 242 236 565, зазор 0.9 мм)",
-    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.8–0.9 мм (единая катушка / DIS; зазор 1.1 мм запрещен!)",
-    "intervalNormal": "30 000–45 000 км (ZFR6T-11G) / 60 000 км (иридий)",
-    "intervalWinter": "15 000–25 000 км (ZFR6T-11G) / 30 000 км (иридий)",
-    "timing": "Цепь ГРМ (03C 109 158 A) — ремень ГРМ не применяется",
-    "belts": "Без конд.: 6PK1440 | С конд.: 6PK1735 / 6PK1740 (03C 260 849 A)",
-    "wipers": "Передние: 600 + 400 мм (крючок Hook 9×3 на Polo Седан!) | Задний: нет (седан)"
+    "oem": "101 905 601 F / 101 905 617 C",
+    "ngk": "ZFR6T-11G (5960, никель) / ZFR6FIX-11 (иридий)",
+    "denso": "KJ20CR-L11 / IK20TT (иридий)",
+    "bosch": "FR7HC+",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 1.0–1.1 мм",
+    "intervalNormal": "30 000 км (никель) / 90 000 км (иридий)",
+    "intervalWinter": "15 000 км (никель) / 45 000 км (иридий для -40 °C)",
+    "timing": "Цепь ГРМ (CFNA / CFNB) — ремень ГРМ не применяется",
+    "belts": "Поликлиновый 6PK1733 / 6PK1750 (с конд.)",
+    "wipers": "Передние: 600 + 400 мм (кнопка Push Button 19 мм)",
+    "id": 277
   },
   {
-    "id": 278,
     "brand": "Volkswagen",
-    "family": "Polo V FL / Polo VI 1.6 MPI",
-    "model": "VW Polo V Седан (614 рестайлинг) / Polo VI Лифтбек (CK) 1.6 MPI (сборка Калуга)",
-    "engine": "CWVA (1.6 MPI, 110 л. с., ремень) / CWVB (1.6 MPI, 90 л. с., ремень)",
+    "family": "VW Polo",
+    "model": "VW Polo V FL / Polo VI Лифтбек (CK4) 1.6 MPI",
+    "engine": "CWVA (1.6 MPI EA211, 110 л. с., ремень) / CWVB (90 л. с., ремень, M12)",
     "years": "2015–2022",
-    "oem": "04E 905 612 C / 04E 905 601 B (зазор 0.9 мм)",
-    "ngk": "ZKER6A-10EG (96596, серия G, зазор 0.9 мм)",
-    "denso": "VXU22 / IXU22 (сверять по ревизии, зазор 0.9 мм)",
-    "bosch": "Bosch 0 241 135 515 (Y7LER02, зазор 0.9 мм)",
-    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм (тонкостенный!), зазор 0.9 мм",
-    "intervalNormal": "60 000 км (ZKER6A-10EG / OEM)",
-    "intervalWinter": "30 000 км (при −40 °C)",
-    "timing": "Ремень ГРМ 163 зуб. × 20 мм (OEM 04E 109 119 F)",
-    "belts": "Без конд.: 6PK894 | С конд.: 6PK1070 (04E 145 933 A)",
-    "wipers": "Передние: Polo Седан 2015–2020 — 600 + 400 мм (Hook 9×3); Polo Лифтбек 2020+ — 600 + 400 мм (Push Button 16 мм / узкая кнопка) | Задний (лифтбек): 400 мм"
+    "oem": "04E 905 612 / 04E 905 601 (длинная свеча M12)",
+    "ngk": "PZKER7A8EGS (94968) / ZKER6A-10EG (96596)",
+    "denso": "IXUH22FTT / VXUH22I (иридий)",
+    "bosch": "0 241 135 515 (Y7LER02)",
+    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм, зазор 0.9–1.0 мм",
+    "intervalNormal": "30 000 км (никель) / 60 000–90 000 км (иридий)",
+    "intervalWinter": "15 000–20 000 км (никель) / 40 000 км (иридий для -40 °C)",
+    "timing": "Ремень ГРМ 163 зуб. × 20 мм (EA211) | OEM 04E 109 119 F",
+    "belts": "Поликлиновый 6PK975 / 6PK1000",
+    "wipers": "Передние: 600 + 400 мм (Push Button 19 мм / 16 мм на VI)",
+    "id": 278
   },
   {
-    "id": 279,
     "brand": "Volkswagen",
-    "family": "Polo V / VI 1.4 TSI",
-    "model": "VW Polo V Седан / Polo VI Лифтбек 1.4 TSI (турбо) (сборка Калуга)",
-    "engine": "CZCA (1.4 TSI EA211, 125 л. с., ремень, DSG-7)",
+    "family": "VW Polo",
+    "model": "VW Polo V / VI Лифтбек 1.4 TSI (CZCA)",
+    "engine": "CZCA (1.4 TSI EA211, 125 л. с., турбо, ремень ГРМ, M12)",
     "years": "2016–2022",
-    "oem": "04E 905 602 / 04E 905 612 D (платина / иридий, зазор 0.75–0.8 мм)",
-    "ngk": "PZKER7A8EGS (94968, серия G, платина, 0.8 мм)",
-    "denso": "VXU24 / IXU24 (сверять по VIN, зазор 0.8 мм)",
-    "bosch": "Bosch 0 241 145 522 (Y5KPP332, 0.75 мм)",
-    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм (тонкостенный!), зазор 0.75–0.8 мм",
-    "intervalNormal": "60 000 км (платина / иридий)",
-    "intervalWinter": "30 000 км (при −40 °C)",
-    "timing": "Ремень ГРМ 163 зуб. × 20 мм (OEM 04E 109 119 F)",
-    "belts": "6PK1070 / 6PK1075 (04E 145 933 AL)",
-    "wipers": "Передние: Polo Седан — 600 + 400 мм (Hook 9×3); Polo Лифтбек — 600 + 400 мм (Push Button 16 мм / узкая кнопка) | Задний (лифтбек): 400 мм"
+    "oem": "04E 905 612 C",
+    "ngk": "PKER7A8EGS (95463, платина)",
+    "denso": "IXUH22FTT / VXUH22I (иридий)",
+    "bosch": "0 241 145 515",
+    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм, зазор 0.7–0.8 мм",
+    "intervalNormal": "60 000 км (платина/иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Ремень ГРМ 163 зуб. × 20 мм (EA211) | OEM 04E 109 119 F",
+    "belts": "Поликлиновый 6PK975 / 6PK1000",
+    "wipers": "Передние: 600 + 400 мм (Push Button)",
+    "id": 279
   },
   {
-    "id": 280,
     "brand": "Volkswagen",
-    "family": "Golf IV / Bora (1J)",
-    "model": "VW Golf IV / Bora (1J) 1.4 / 1.6 / 2.0 (поставки РФ)",
-    "engine": "AKL / AEH / APF / AVU / BFQ (1.6 8V, 100–102 л. с.) / AXP / BCA (1.4 16V, 75 л. с.) / AQY / AZJ (2.0 8V, 115 л. с.)",
+    "family": "VW Golf",
+    "model": "VW Golf I / II / III (171 / 191 / 1H1)",
+    "engine": "MH / NZ (1.3) / EZ / PN (1.6) / RP / ABS / ADZ (1.8) / 2E / AGG (2.0)",
+    "years": "1974–2000",
+    "oem": "101 000 005 AB / 101 000 036 AA",
+    "ngk": "BUR6ET (3172) / BPR6ES / BPR6EIX (иридий)",
+    "denso": "W20EPBR-S / IW20TT (иридий)",
+    "bosch": "WR7LTC+",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 21 мм, зазор 0.8 мм",
+    "intervalNormal": "30 000 км (никель) / 80 000 км (иридий)",
+    "intervalWinter": "15 000 км (никель) / 40 000 км (иридий для -40 °C)",
+    "timing": "1.6/1.8: ремень ГРМ 121 зуб. × 18 мм | 2.0 2E/AGG: ремень 124 зуб. × 18 мм",
+    "belts": "Клиновой 10×950 / поликлиновый 6PK923",
+    "wipers": "Golf I/II: 450 + 450 мм | Golf III: 530 + 480 мм (крючок Hook 9×3)",
+    "id": 280
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Golf",
+    "model": "VW Golf IV (1J1 / 1J5) 1.4 / 1.6 / 2.0",
+    "engine": "AXP / BCA (1.4 16V) / AKL / BFQ (1.6 8V, 100–102 л. с.) / AQY / AZJ (2.0 8V, 115 л. с.)",
+    "years": "1997–2008",
+    "oem": "101 000 033 AA / 101 000 041 AC",
+    "ngk": "BKUR6ET-10 (2397) / BKR6EIX (иридий)",
+    "denso": "K20PBR-S10 / IK20TT (иридий)",
+    "bosch": "FR7LDC+",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.9–1.0 мм",
+    "intervalNormal": "45 000–60 000 км",
+    "intervalWinter": "20 000–30 000 км (в морозы -40 °C)",
+    "timing": "1.4 16V: два ремня (130 + 58 зуб.) | 1.6/2.0 8V: ремень 138 зуб. (06A 109 119 D)",
+    "belts": "Поликлиновый 6PK1120 / 6PK1195 (с конд.)",
+    "wipers": "Передние: 530 + 480 мм (Hook / Aero) | Задний: 330 мм",
+    "id": 281
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Bora",
+    "model": "VW Bora (1J2 / 1J6) 1.6 / 2.0",
+    "engine": "AKL / BFQ (1.6 8V, 100–102 л. с.) / AQY / AZJ (2.0 8V, 115 л. с.)",
     "years": "1998–2005",
-    "oem": "1.6 8V / 2.0 8V: 101 000 033 AA / 101 000 041 AC (3-конт., 0.8–0.9 мм) | 1.4 16V: 101 905 601 F (0.9 мм)",
-    "ngk": "1.6 / 2.0 8V: BKUR6ET-10 (2397, 3-конт., 0.8–0.9 мм) / BKR6EGP (7092, серия G, 0.9 мм) | 1.4 16V: ZFR6T-11G (серия G, 0.9 мм)",
-    "denso": "K20TT (4604, 0.8 мм) / IK20TT (4702, 0.8 мм)",
-    "bosch": "Bosch FR7HC+ / FR78X (1.6/2.0 8V, 0.9 мм) / F7HER02 (1.4 16V, 0.9 мм)",
-    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.8–0.9 мм (единая катушка / DIS; зазор 1.1 мм запрещен!)",
-    "intervalNormal": "30 000–45 000 км (3-конт. / серия G) / 60 000 км (иридий)",
-    "intervalWinter": "15 000–25 000 км (3-конт. / серия G) / 30 000 км (иридий)",
-    "timing": "1.6 / 2.0 8V: ремень 138 зуб. × 23 мм (06A 109 119 D) | 1.4 16V: 2 ремня 130 + 58 зуб.",
-    "belts": "1.6 / 2.0 с конд.: 6PK1195 / 6PK1200 (06A 260 849 B)",
-    "wipers": "Передние: 530 + 480 мм (крючок Hook 9×3, с 2003 г. встречается Pinch Tab) | Задний (Golf IV): 330 / 350 мм"
+    "oem": "101 000 033 AA / 101 000 041 AC",
+    "ngk": "BKUR6ET-10 (2397) / BKR6EIX (иридий)",
+    "denso": "K20PBR-S10 / IK20TT (иридий)",
+    "bosch": "FR7LDC+",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.9–1.0 мм",
+    "intervalNormal": "45 000–60 000 км",
+    "intervalWinter": "20 000–30 000 км (в морозы -40 °C)",
+    "timing": "Ремень ГРМ 138 зуб. × 23 мм | OEM 06A 109 119 D",
+    "belts": "Поликлиновый 6PK1120 / 6PK1195",
+    "wipers": "Передние: 530 + 480 мм (крючок Hook 9×3)",
+    "id": 282
   },
   {
-    "id": 281,
     "brand": "Volkswagen",
-    "family": "Golf V / VI / Jetta V 1.6",
-    "model": "VW Golf V / VI / Jetta V (1K) 1.6 BSE / BSF (сборка Калуга / Германия)",
-    "engine": "BSE / BSF / BGU (1.6 л, 8 кл., 102 л. с., МКПП / АКПП 09G / DSG)",
-    "years": "2004–2013",
-    "oem": "101 000 033 AA / 101 000 041 AC (3-конт., зазор 0.8–0.9 мм для единой катушки!)",
-    "ngk": "BKUR6ET-10 (2397, 3-конт., зазор 0.8–0.9 мм) / BKR6EGP (7092, серия G, 0.9 мм) / BKR6EIX (0.8 мм)",
-    "denso": "K20TT (4604, 0.8 мм) / IK20TT (4702, 0.8 мм)",
-    "bosch": "Bosch FR7HC+ (0 242 235 666, 0.9 мм) / FR78X (0.9 мм)",
-    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.8–0.9 мм (единый модуль-катушка; 1.1 мм запрещен!)",
-    "intervalNormal": "30 000–45 000 км (3-конт. / серия G) / 60 000 км (иридий)",
-    "intervalWinter": "15 000–25 000 км (3-конт. / серия G) / 30 000 км (иридий)",
-    "timing": "Ремень ГРМ 138 зуб. × 23 мм (OEM 06A 109 119 D)",
-    "belts": "Без конд.: 6PK1045 | С конд.: 6PK1050 / 6PK1054 (06F 260 849 E)",
-    "wipers": "Передние: Golf V/VI / Jetta V — 600 + 480 мм (Pinch Tab / Push Button 19 мм) | Задний (Golf): 330 / 350 мм"
+    "family": "VW Golf",
+    "model": "VW Golf V / VI (1K1 / 5K1) 1.6 MPI (BSE / BSF)",
+    "engine": "BSE / BSF / BGU (1.6 л, 8 кл., 102 л. с., ремень ГРМ)",
+    "years": "2003–2014",
+    "oem": "101 000 033 AA / 101 000 041 AC",
+    "ngk": "BKUR6ET-10 (2397) / BKR6EIX (иридий)",
+    "denso": "K20PBR-S10 / IK20TT (иридий)",
+    "bosch": "FR7LDC+",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 1.0 мм",
+    "intervalNormal": "45 000–60 000 км",
+    "intervalWinter": "20 000–30 000 км (в морозы -40 °C)",
+    "timing": "Ремень ГРМ 138 зуб. × 23 мм | OEM 06A 109 119 D",
+    "belts": "Поликлиновый 6PK1045 / 6PK1195",
+    "wipers": "Передние: 600 + 480 мм (Pinch Tab / Push Button) | Задний: 330 мм",
+    "id": 283
   },
   {
-    "id": 282,
     "brand": "Volkswagen",
-    "family": "Golf V/VI / Jetta 1.4 / 1.2 TSI",
-    "model": "VW Golf V / VI / Jetta V / VI 1.4 TSI / 1.2 TSI (EA111 цепь) (сборка Калуга / Мексика)",
-    "engine": "CAXA (1.4 TSI, 122 л. с.) / CAVD / CTHD (1.4 TSI Twincharger, 150–160 л. с.) / CBZB (1.2 TSI, 105 л. с., единая катушка с ВВ-проводами!)",
+    "family": "VW Golf",
+    "model": "VW Golf V / VI 1.2 TSI (CBZB)",
+    "engine": "CBZB / CBZA (1.2 TSI EA111, 86–105 л. с., цепь ГРМ, ВВ-провода)",
+    "years": "2009–2014",
+    "oem": "03F 905 600 A",
+    "ngk": "IZFR6P7 (97153, иридий)",
+    "denso": "IK20TT (иридий)",
+    "bosch": "0 242 240 665",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.7 мм",
+    "intervalNormal": "60 000 км (иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Цепь ГРМ (1.2 TSI EA111) — ремень ГРМ не применяется",
+    "belts": "Поликлиновый 6PK1695 / 6PK1700",
+    "wipers": "Передние: 600 + 480 мм (Pinch Tab / Push Button)",
+    "id": 284
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Golf",
+    "model": "VW Golf V / VI 1.4 TSI (CAXA / CAVD)",
+    "engine": "CAXA (122 л. с.) / CAVD / CTHD (160 л. с., EA111, цепь ГРМ)",
+    "years": "2007–2014",
+    "oem": "03C 905 601 B / 101 905 626",
+    "ngk": "PZFR6R (5758, платина) / BKR6EIX (иридий)",
+    "denso": "PKJ20CR8 / IK20TT",
+    "bosch": "FR6KPP332S",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.7–0.8 мм",
+    "intervalNormal": "60 000 км (платина/иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Цепь ГРМ (EA111) — ремень ГРМ не применяется",
+    "belts": "Поликлиновый 6PK1695 / 6PK1700",
+    "wipers": "Передние: 600 + 480 мм (Pinch Tab / Push Button)",
+    "id": 285
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Golf",
+    "model": "VW Golf VII (5G1 / AU1) 1.4 TSI / 1.6 MPI (EA211)",
+    "engine": "CWVA (1.6 MPI, 110 л. с.) / CXSA / CZCA / CZDA (1.4 TSI, 122–150 л. с., ремень, M12)",
+    "years": "2012–2020",
+    "oem": "1.6: 04E 905 612 | 1.4 TSI: 04E 905 612 C",
+    "ngk": "1.6: PZKER7A8EGS (94968) | 1.4 TSI: PKER7A8EGS (95463)",
+    "denso": "IXUH22FTT / VXUH22I (иридий)",
+    "bosch": "0 241 145 515",
+    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм, зазор 0.7–1.0 мм",
+    "intervalNormal": "60 000 км (платина/иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Ремень ГРМ 163 зуб. × 20 мм (EA211) | OEM 04E 109 119 F",
+    "belts": "Поликлиновый 6PK975 / 6PK1000",
+    "wipers": "Передние: 650 + 450 мм (Push Button 16 мм) | Задний: 280 мм",
+    "id": 286
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Golf",
+    "model": "VW Golf VIII (CD1 / CG5) 1.4 / 1.5 / 2.0 TSI",
+    "engine": "CZCA (1.4 TSI) / DPCA / DXDB (1.5 eTSI, 130–150 л. с.) / DNPA (2.0 TSI GTI/R)",
+    "years": "2019–н.в.",
+    "oem": "1.5: 05E 905 602 | 2.0T: 06K 905 601 B",
+    "ngk": "1.5: ILKER7A8EGS (95929) | 2.0T: PLFER7A8EG (94833)",
+    "denso": "VXUH22I (1.5) / IK22FTT (2.0T)",
+    "bosch": "0 241 145 523",
+    "thread": "1.5 TSI: M12×26.5 мм (ключ 16) | 2.0 TSI: M14×19 мм (ключ 16)",
+    "intervalNormal": "60 000 км (иридий/платина)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "1.4 / 1.5 TSI: ремень 163 зуб. | 2.0 TSI: цепь ГРМ",
+    "belts": "1.5: 6PK975 | 2.0: 6PK1130",
+    "wipers": "Передние: 650 + 450 мм (Push Button 16 мм) | Задний: 280 мм",
+    "id": 287
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Jetta",
+    "model": "VW Jetta V (1K2) 1.6 MPI (BSE / BSF)",
+    "engine": "BSE / BSF (1.6 л, 8 кл., 102 л. с., ремень ГРМ)",
+    "years": "2005–2010",
+    "oem": "101 000 033 AA / 101 000 041 AC",
+    "ngk": "BKUR6ET-10 (2397) / BKR6EIX (иридий)",
+    "denso": "K20PBR-S10 / IK20TT (иридий)",
+    "bosch": "FR7LDC+",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 1.0 мм",
+    "intervalNormal": "45 000–60 000 км",
+    "intervalWinter": "20 000–30 000 км (в морозы -40 °C)",
+    "timing": "Ремень ГРМ 138 зуб. × 23 мм | OEM 06A 109 119 D",
+    "belts": "Поликлиновый 6PK1045 / 6PK1195",
+    "wipers": "Передние: 600 + 480 мм (Pinch Tab / Push Button)",
+    "id": 288
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Jetta",
+    "model": "VW Jetta VI (162) 1.6 CFNA (цепь ГРМ)",
+    "engine": "CFNA / CLRA (1.6 л, 16 кл., 105 л. с., цепь ГРМ, резьба M14)",
+    "years": "2011–2015",
+    "oem": "101 905 601 F / 101 905 617 C",
+    "ngk": "ZFR6T-11G (5960) / ZFR6FIX-11 (иридий)",
+    "denso": "KJ20CR-L11 / IK20TT (иридий)",
+    "bosch": "FR7HC+",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 1.0–1.1 мм",
+    "intervalNormal": "30 000 км (никель) / 90 000 км (иридий)",
+    "intervalWinter": "15 000 км (никель) / 45 000 км (иридий для -40 °C)",
+    "timing": "Цепь ГРМ (CFNA / CLRA) — ремень ГРМ не применяется",
+    "belts": "Поликлиновый 6PK1733 / 6PK1750",
+    "wipers": "Передние: 600 + 480 мм (кнопка Push Button 19 мм)",
+    "id": 289
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Jetta",
+    "model": "VW Jetta VI (162) / VII (BU3) 1.6 MPI CWVA (ремень ГРМ)",
+    "engine": "CWVA (1.6 MPI EA211, 110 л. с., ремень ГРМ, длинная свеча M12)",
+    "years": "2015–н.в.",
+    "oem": "04E 905 612 / 04E 905 601",
+    "ngk": "PZKER7A8EGS (94968) / ZKER6A-10EG (96596)",
+    "denso": "IXUH22FTT / VXUH22I (иридий)",
+    "bosch": "0 241 135 515",
+    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм, зазор 0.9–1.0 мм",
+    "intervalNormal": "30 000–60 000 км",
+    "intervalWinter": "15 000–30 000 км (в морозы -40 °C)",
+    "timing": "Ремень ГРМ 163 зуб. × 20 мм (EA211) | OEM 04E 109 119 F",
+    "belts": "Поликлиновый 6PK975 / 6PK1000",
+    "wipers": "Jetta VI: 600 + 480 мм | Jetta VII: 650 + 480 мм (Push Button)",
+    "id": 290
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Jetta",
+    "model": "VW Jetta VI / VII (BU3) 1.4 TSI (CAXA / CZCA / CZDA)",
+    "engine": "CAXA (до 2015, цепь M14) / CZCA / CZDA (с 2015, ремень EA211, M12)",
+    "years": "2011–н.в.",
+    "oem": "CAXA: 03C 905 601 B | CZCA/CZDA: 04E 905 612 C",
+    "ngk": "CAXA: PZFR6R (5758) | CZCA/CZDA: PKER7A8EGS (95463)",
+    "denso": "IK20TT (CAXA) / IXUH22FTT (CZCA)",
+    "bosch": "FR6KPP332S / 0 241 145 515",
+    "thread": "CAXA: M14×19 мм | CZCA/CZDA: M12×26.5 мм (ключ 16 мм)",
+    "intervalNormal": "60 000 км (платина/иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "CAXA: цепь ГРМ | CZCA/CZDA: ремень 163 зуб. (OEM 04E 109 119 F)",
+    "belts": "CAXA: 6PK1695 | CZCA/CZDA: 6PK975",
+    "wipers": "Jetta VI: 600 + 480 мм | Jetta VII: 650 + 480 мм (Push Button)",
+    "id": 291
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Passat",
+    "model": "VW Passat B1–B4 / Santana (32 / 312 / 3A2)",
+    "engine": "EZ / RF (1.6) / RP / ABS / ADZ / PF (1.8) / 2E / AGG (2.0)",
+    "years": "1973–1997",
+    "oem": "101 000 005 AB / 101 000 036 AA",
+    "ngk": "BUR6ET (3172) / BPR6ES / BPR6EIX (иридий)",
+    "denso": "W20EPBR-S / IW20TT (иридий)",
+    "bosch": "WR7LTC+",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 21 мм, зазор 0.8 мм",
+    "intervalNormal": "30 000 км (никель) / 80 000 км (иридий)",
+    "intervalWinter": "15 000 км (никель) / 40 000 км (иридий для -40 °C)",
+    "timing": "Ремень ГРМ 121 зуб. (1.6/1.8) / 124 зуб. (2.0)",
+    "belts": "Клиновой 10×950 / поликлиновый 6PK923",
+    "wipers": "B3/B4: 530 + 530 мм (крючок Hook 9×3)",
+    "id": 292
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Passat",
+    "model": "VW Passat B5 / B5+ (3B / 3BG) 1.6 / 1.8 / 1.8T / 2.0",
+    "engine": "AHL / ALZ (1.6) / ADR (1.8) / AEB / AWT (1.8T, 150 л. с.) / ALT / AZM (2.0)",
+    "years": "1996–2005",
+    "oem": "1.6/2.0: 101 000 033 AA | 1.8T: 101 000 063 AA",
+    "ngk": "1.6/2.0: BKUR6ET-10 (2397) | 1.8T: PFR6Q (6458, платина)",
+    "denso": "K20PBR-S10 / PK20PR-P8 / IK20TT",
+    "bosch": "FR7LDC+ / FR7KPP33+",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.8–1.0 мм",
+    "intervalNormal": "50 000–60 000 км",
+    "intervalWinter": "25 000–30 000 км (в морозы -40 °C)",
+    "timing": "1.6/2.0: ремень 138 зуб. | 1.8T: ремень 150 зуб. (06B 109 119 F)",
+    "belts": "Поликлиновый 6PK1590 / 6PK1570",
+    "wipers": "Передние: 530 + 530 мм (Hook / Aero) | Задний: 380 мм",
+    "id": 293
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Passat",
+    "model": "VW Passat B6 / B7 (3C / 36) 1.4 TSI (CAXA)",
+    "engine": "CAXA (1.4 TSI EA111, 122 л. с., цепь ГРМ)",
     "years": "2007–2015",
-    "oem": "1.4 TSI CAXA/CAVD: 101 905 626 (платина, 0.8 мм) | 1.2 TSI CBZB: 03F 905 600 A (иридий, 0.75–0.8 мм)",
-    "ngk": "1.4 TSI: PZFR6R (5758, серия G, платина, 0.8 мм) | 1.2 TSI CBZB: IZFR6P7 (97153, иридий, 0.75 мм)",
-    "denso": "1.4 TSI: IK20TT (0.8 мм) / VK20 | 1.2 TSI: IK20TT (зазор 0.8 мм)",
-    "bosch": "Bosch 0 242 240 665 (FR6HI332, платина, 0.8 мм)",
-    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.75–0.8 мм (на 1.2 TSI CBZB единая катушка — 0.8 мм!)",
-    "intervalNormal": "60 000 км (платина / иридий)",
-    "intervalWinter": "30 000 км (при −40 °C)",
-    "timing": "Цепь ГРМ (03C 109 158 A / 03F 109 158 G) — ремень ГРМ не применяется",
-    "belts": "1.4 TSI CAXA: 6PK1735 / 6PK1740 | 1.2 TSI CBZB: 6PK1690 / 6PK1693",
-    "wipers": "Передние: Golf VI — 600 + 480 мм (Push Button 19 мм); Jetta VI — 600 + 480 мм (Push Button 19 мм) | Задний (Golf): 330 / 350 мм"
+    "oem": "03C 905 601 B / 101 905 626",
+    "ngk": "PZFR6R (5758, платина) / BKR6EIX (иридий)",
+    "denso": "PKJ20CR8 / IK20TT",
+    "bosch": "FR6KPP332S",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.7–0.8 мм",
+    "intervalNormal": "60 000 км (платина/иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Цепь ГРМ (EA111 CAXA) — ремень ГРМ не применяется",
+    "belts": "Поликлиновый 6PK1695 / 6PK1700",
+    "wipers": "Передние: 600 + 480 мм (Pinch Tab / Push Button)",
+    "id": 294
   },
   {
-    "id": 283,
     "brand": "Volkswagen",
-    "family": "Jetta VI (162) 1.6",
-    "model": "VW Jetta VI (162) 1.6 CFNA / CWVA (сборка Нижний Новгород / Мексика)",
-    "engine": "CFNA / CLRA (1.6 цепь, 105 л. с., до 2015, резьба M14!) / CWVA (1.6 MPI EA211 ремень, 110 л. с., с 2015, резьба M12!)",
-    "years": "2011–2019",
-    "oem": "CFNA (цепь): 101 905 601 F (M14, 19 мм, 0.9 мм) | CWVA (ремень): 04E 905 612 C (M12, 26.5 мм, 0.9 мм)",
-    "ngk": "CFNA: ZFR6T-11G (серия G, 0.9 мм) | CWVA: ZKER6A-10EG (серия G, 0.9 мм)",
-    "denso": "CFNA: IK20TT (0.8 мм) | CWVA: VXU22 (0.9 мм)",
-    "bosch": "CFNA: Bosch F7HER02 (0.9 мм) | CWVA: Bosch Y7LER02 (0.9 мм)",
-    "thread": "CFNA: M14x1.25, 19 мм, ключ 16 мм, 0.9 мм | CWVA: M12x1.25, 26.5 мм, ключ 16 мм, 0.9 мм",
-    "intervalNormal": "30 000–45 000 км (CFNA ZFR6T-11G) / 60 000 км (CWVA)",
-    "intervalWinter": "15 000–25 000 км (CFNA) / 30 000 км (CWVA, −40 °C)",
-    "timing": "CFNA: цепь ГРМ | CWVA: ремень 163 зуб. × 20 мм (04E 109 119 F)",
-    "belts": "CFNA: 6PK1735 / 6PK1740 | CWVA: 6PK1070",
-    "wipers": "Передние: 600 + 480 мм (Push Button / кнопка 19 мм) | Задний: нет (седан)"
+    "family": "VW Passat",
+    "model": "VW Passat B6 / B7 / CC 1.8 / 2.0 TSI (BZB / CDAB / CCZA)",
+    "engine": "BZB / CDAA / CDAB (1.8 TSI, 152–160 л. с.) / CAWB / CCZA / CCZB (2.0 TSI, 200–211 л. с., цепь)",
+    "years": "2007–2016",
+    "oem": "06H 905 601 A / 06H 905 611",
+    "ngk": "PFR7S8EG (1675, платина, 0.8 мм) / BKR7EIX (2667, иридий)",
+    "denso": "IK22FTT / VK22 (иридий)",
+    "bosch": "FR5KPP332S",
+    "thread": "Резьба M14x1.25, длина 19 мм, плоское седло, ключ 16 мм, зазор 0.7–0.8 мм",
+    "intervalNormal": "60 000 км (платина/иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Цепь ГРМ (EA888 Gen1/Gen2) — ремень ГРМ не применяется",
+    "belts": "Поликлиновый 6PK1115 / 6PK1120 (OEM 06J 260 849 D)",
+    "wipers": "Передние: 600 + 480 мм (Pinch Tab / Push Button)",
+    "id": 295
   },
   {
-    "id": 284,
     "brand": "Volkswagen",
-    "family": "Golf VII / Jetta VII (BU)",
-    "model": "VW Golf VII / Jetta VII (BU) 1.4 TSI / 1.6 MPI (EA211) (поставки РФ)",
-    "engine": "CWVA (1.6 MPI, 110 л. с.) / CMBA / CXSA / CZCA (1.4 TSI, 122–125 л. с.) / CHPA / CZDA (1.4 TSI, 140–150 л. с.)",
-    "years": "2013–2021",
-    "oem": "1.6 MPI: 04E 905 612 C (0.9 мм) | 1.4 TSI EA211: 04E 905 602 / 04E 905 612 D (0.8 мм)",
-    "ngk": "1.6 MPI: ZKER6A-10EG (96596, серия G, 0.9 мм) | 1.4 TSI: PZKER7A8EGS (94968, серия G, 0.8 мм)",
-    "denso": "VXU22 (1.6 MPI, 0.9 мм) / VXU24 (1.4 TSI, 0.8 мм)",
-    "bosch": "Bosch Y7LER02 (1.6, 0.9 мм) / Y5KPP332 (1.4 TSI, 0.8 мм)",
-    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм (тонкостенный!) (1.6: 0.9 мм; 1.4 TSI: 0.75–0.8 мм)",
-    "intervalNormal": "60 000 км (EA211)",
-    "intervalWinter": "30 000 км (при −40 °C)",
-    "timing": "Ремень ГРМ 163 зуб. × 20 мм (OEM 04E 109 119 F)",
-    "belts": "6PK1070 / 6PK1075 (04E 145 933 A)",
-    "wipers": "Передние: Golf VII — 650 + 450 мм (Push Button 19 мм); Jetta VII — 650 + 480 мм (Push Button 19 мм) | Задний (Golf VII): 280 / 300 мм"
-  },
-  {
-    "id": 285,
-    "brand": "Volkswagen",
-    "family": "Passat B5 / B5+ (3B / 3BG)",
-    "model": "VW Passat B5 / B5+ (3B / 3BG) 1.6 / 1.8 / 1.8T / 2.0 (поставки РФ)",
-    "engine": "AHL / ARM / ANA / ALZ (1.6 8V, 101–102 л. с., единая катушка!) / ADR / APT / ARG (1.8 20V) / AEB / APU / AWT (1.8 Turbo, 150 л. с.) / ALT / AZM (2.0)",
-    "years": "1997–2005",
-    "oem": "1.6 8V / 2.0 AZM: 101 000 033 AA (0.8–0.9 мм) | 1.8T AWT: 101 000 063 AA (платина, 0.8 мм)",
-    "ngk": "1.6 / 2.0 8V: BKUR6ET-10 (3-конт., 0.8–0.9 мм) / BKR6EGP (серия G, 0.9 мм) | 1.8T: PFR6Q (6458, платина, 0.8 мм)",
-    "denso": "1.6 / 2.0: K20TT / IK20TT (0.8 мм) | 1.8T: IK20TT (4702, 0.8 мм)",
-    "bosch": "Bosch FR7HC+ (1.6/2.0, 0.9 мм) / FR7KPP33+ (1.8T, 0.8 мм)",
-    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.8–0.9 мм (единая катушка на 1.6/2.0; 1.1 мм запрещен!)",
-    "intervalNormal": "30 000–45 000 км (3-конт. / серия G) / 60 000 км (платина / иридий)",
-    "intervalWinter": "15 000–25 000 км (3-конт. / серия G) / 30 000 км (платина / иридий)",
-    "timing": "1.6 / 2.0 8V: 138 зуб. × 23 мм | 1.8 / 1.8T: 150 зуб. × 23 мм (06B 109 119 F)",
-    "belts": "1.6 / 2.0: 5PK1300 (ген.) + 4PK855 (конд.) | 1.8T: 5PK1300 + 4PK855",
-    "wipers": "Передние: B5 (до 2001) — 530 + 500 / 530 мм (Hook 9×3); B5+ (с 2001) — 530 + 530 мм (Pinch Tab) | Задний (Variant): 380 / 400 мм"
-  },
-  {
-    "id": 286,
-    "brand": "Volkswagen",
-    "family": "Passat B6 / B7 / CC (3C / 36)",
-    "model": "VW Passat B6 / B7 / CC (3C / 36) 1.4 / 1.8 / 2.0 TSI (EA888 Gen1/2) (сборка Калуга / Германия)",
-    "engine": "CAXA (1.4 TSI, 122 л. с.) / BZB / CDAA / CDAB (1.8 TSI, 152–160 л. с., цепь) / CAWB / CCZA / CCZB (2.0 TSI, 200–211 л. с., цепь) / BLY / BVY (2.0 FSI, ремень)",
-    "years": "2005–2015",
-    "oem": "1.8 / 2.0 TSI: 06H 905 601 A / 06H 905 611 (платина / иридий, 0.8 мм) | 1.4 TSI CAXA: 101 905 626 (0.8 мм) | 2.0 FSI BVY: 101 905 620",
-    "ngk": "1.8 / 2.0 TSI: PFR7S8EG (1675, серия G, платина, 0.8 мм) | 1.4 TSI: PZFR6R (5758, серия G, 0.8 мм)",
-    "denso": "1.8 / 2.0 TSI: IK22FTT (4705, 0.8 мм) / VK22 | 1.4 TSI: IK20TT (0.8 мм)",
-    "bosch": "Bosch 0 241 245 670 (FR5KPP332S, платина, 0.8 мм)",
-    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.75–0.8 мм",
-    "intervalNormal": "60 000 км (платина / иридий)",
-    "intervalWinter": "30 000 км (при −40 °C)",
-    "timing": "1.4 / 1.8 / 2.0 TSI: цепь ГРМ (06K 109 158 AD) | 2.0 FSI BVY: ремень 148 зуб. × 23 мм (06D 109 119 B)",
-    "belts": "1.8 / 2.0 TSI: 6PK1115 / 6PK1120 (06J 260 849 D) | 1.4 TSI: 6PK1735",
-    "wipers": "Передние: B6/B7 — 600 + 480 мм (Pinch Tab / Push Button 19 мм); Passat CC — 600 + 480 мм (Push Button 19 мм) | Задний (Variant): 280 / 330 мм"
-  },
-  {
-    "id": 287,
-    "brand": "Volkswagen",
-    "family": "Passat B8 (3G) 1.4/1.8/2.0",
-    "model": "VW Passat B8 (3G) 1.4 / 1.8 / 2.0 TSI (EA211 / EA888 Gen3) (поставки РФ)",
-    "engine": "CZCA / CZDA (1.4 TSI EA211, 125–150 л. с., ремень) / CJSA (1.8 TSI EA888 Gen3, 180 л. с., цепь) / CHHB / CZPB (2.0 TSI Gen3, 190–220 л. с.)",
+    "family": "VW Passat",
+    "model": "VW Passat B8 (3G) 1.4 TSI (CZCA / CZDA)",
+    "engine": "CZCA / CZDA (1.4 TSI EA211, 125–150 л. с., ремень ГРМ, M12)",
     "years": "2015–2022",
-    "oem": "1.4 TSI EA211: 04E 905 602 / 04E 905 612 D | 1.8 / 2.0 TSI Gen3: 06K 905 601 B / 06K 905 601 D (иридий, 0.8 мм)",
-    "ngk": "1.4 TSI: PZKER7A8EGS (94968, серия G, 0.8 мм) | 1.8 / 2.0 Gen3: PLFER7A8EG (94833, серия G, платина, 0.8 мм)",
-    "denso": "1.4 TSI: VXU24 (0.8 мм) | 1.8 / 2.0 Gen3: IKH22FTT (4704, иридий, 0.8 мм)",
-    "bosch": "Bosch 0 241 145 515 (FQ5NPP332S, 1.8/2.0 Gen3, 0.8 мм)",
-    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм (тонкостенный!), зазор 0.75–0.8 мм",
-    "intervalNormal": "60 000 км (EA211 / Gen3)",
-    "intervalWinter": "30 000 км (при −40 °C)",
-    "timing": "1.4 TSI: ремень 163 зуб. × 20 мм (04E 109 119 F) | 1.8 / 2.0 TSI Gen3: цепь ГРМ (06K 109 158 BE)",
-    "belts": "1.4 TSI: 6PK1070 | 1.8 / 2.0 TSI Gen3: 6PK1125 / 6PK1130 (06L 903 137 A)",
-    "wipers": "Передние: 650 + 480 мм (Push Button / кнопка 19 мм) | Задний (Variant / Alltrack): 330 / 350 мм"
+    "oem": "04E 905 612 C",
+    "ngk": "PKER7A8EGS (95463, платина)",
+    "denso": "IXUH22FTT / VXUH22I (иридий)",
+    "bosch": "0 241 145 515",
+    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм, зазор 0.7–0.8 мм",
+    "intervalNormal": "60 000 км (платина/иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Ремень ГРМ 163 зуб. × 20 мм (EA211) | OEM 04E 109 119 F",
+    "belts": "Поликлиновый 6PK975 / 6PK1000",
+    "wipers": "Передние: 650 + 480 мм (Push Button 16 мм)",
+    "id": 296
   },
   {
-    "id": 288,
     "brand": "Volkswagen",
-    "family": "Tiguan I (5N) 1.4 / 2.0 TSI",
-    "model": "VW Tiguan I (5N) 1.4 / 2.0 TSI (кроссовер, сборка Калуга)",
-    "engine": "CAXA (1.4 TSI, 122 л. с.) / BWK / CAVA / CTHA (1.4 TSI Twincharger, 150 л. с.) / CAWA / CAWB / CCZD (2.0 TSI EA888 Gen1/2, 170–200 л. с.)",
+    "family": "VW Passat",
+    "model": "VW Passat B8 (3G) / B9 (CJ5) 1.8 / 2.0 TSI (CJSA / CHHB / CZPB)",
+    "engine": "CJSA (1.8 TSI, 180 л. с.) / CHHB / CZPB / DNPA (2.0 TSI, 190–265 л. с., цепь)",
+    "years": "2015–н.в.",
+    "oem": "06K 905 601 B / 06K 905 601 D",
+    "ngk": "PLFER7A8EG (94833, платина, 0.8 мм)",
+    "denso": "IK22FTT (иридий)",
+    "bosch": "FQ5NPP332S",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.7–0.8 мм",
+    "intervalNormal": "60 000 км (платина)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Цепь ГРМ (EA888 Gen3/4) — ремень ГРМ не применяется",
+    "belts": "Поликлиновый 6PK1130",
+    "wipers": "Передние: 650 + 480 мм (Push Button 16 мм)",
+    "id": 297
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Arteon",
+    "model": "VW Arteon (3H7 / 3H8 / 3H9) 1.5 / 2.0 TSI",
+    "engine": "DPCA (1.5 TSI, 150 л. с., ремень) / CZPB / DKZA / DJHC (2.0 TSI, 190–280 л. с., цепь)",
+    "years": "2017–н.в.",
+    "oem": "1.5: 05E 905 602 | 2.0T: 06K 905 601 B",
+    "ngk": "1.5: ILKER7A8EGS (95929) | 2.0T: PLFER7A8EG (94833)",
+    "denso": "VXUH22I (1.5) / IK22FTT (2.0T)",
+    "bosch": "0 241 145 523 / FQ5NPP332S",
+    "thread": "1.5 TSI: M12×26.5 мм | 2.0 TSI: M14×19 мм (ключ 16 мм)",
+    "intervalNormal": "60 000 км (платина/иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "1.5 TSI: ремень 163 зуб. | 2.0 TSI: цепь ГРМ",
+    "belts": "1.5: 6PK975 | 2.0: 6PK1130",
+    "wipers": "Передние: 650 + 480 мм (Push Button 16 мм)",
+    "id": 298
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Tiguan",
+    "model": "VW Tiguan I (5N) 1.4 TSI (CAXA / BWK / CAVA)",
+    "engine": "CAXA (122 л. с.) / BWK / CAVA / CTHA (150 л. с., EA111, цепь ГРМ)",
+    "years": "2007–2016",
+    "oem": "03C 905 601 B / 101 905 626",
+    "ngk": "PZFR6R (5758, платина) / BKR6EIX (иридий)",
+    "denso": "PKJ20CR8 / IK20TT",
+    "bosch": "FR6KPP332S",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.7–0.8 мм",
+    "intervalNormal": "60 000 км (платина/иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Цепь ГРМ (EA111) — ремень ГРМ не применяется",
+    "belts": "Поликлиновый 6PK1695 / 6PK1700",
+    "wipers": "Передние: 600 + 530 мм (Push Button 19 мм) | Задний: 330 мм",
+    "id": 299
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Tiguan",
+    "model": "VW Tiguan I (5N) 2.0 TSI (CAWA / CAWB / CCZD)",
+    "engine": "CAWA / CAWB / CCZD (2.0 TSI EA888 Gen1/2, 170–200 л. с., цепь ГРМ)",
     "years": "2008–2016",
-    "oem": "2.0 TSI: 06H 905 601 A / 06H 905 611 (платина, 0.8 мм) | 1.4 TSI: 101 905 626 (0.8 мм)",
-    "ngk": "2.0 TSI: PFR7S8EG (1675, серия G, 0.8 мм) | 1.4 TSI: PZFR6R (5758, серия G, 0.8 мм)",
-    "denso": "2.0 TSI: IK22FTT (4705, 0.8 мм) | 1.4 TSI: IK20TT (0.8 мм)",
-    "bosch": "Bosch 0 241 245 670 (2.0 TSI, 0.8 мм) / 0 242 240 665 (1.4 TSI, 0.8 мм)",
-    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.75–0.8 мм",
-    "intervalNormal": "60 000 км (платина / иридий)",
-    "intervalWinter": "30 000 км (при −40 °C)",
-    "timing": "Цепь ГРМ (06K 109 158 AD для 2.0 TSI; 03C 109 158 A для 1.4 TSI)",
-    "belts": "2.0 TSI: 6PK1115 / 6PK1120 (06J 260 849 D) | 1.4 TSI: 6PK1735 / 6PK1740",
-    "wipers": "Передние: 600 + 530 мм (Push Button / кнопка 19 мм) | Задний: 330 / 350 мм, пластиковое крепление"
+    "oem": "06H 905 601 A / 06H 905 611",
+    "ngk": "PFR7S8EG (1675, платина, 0.8 мм) / BKR7EIX (2667, иридий)",
+    "denso": "IK22FTT / VK22 (иридий)",
+    "bosch": "FR5KPP332S",
+    "thread": "Резьба M14x1.25, длина 19 мм, плоское седло, ключ 16 мм, зазор 0.7–0.8 мм",
+    "intervalNormal": "60 000 км (платина/иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Цепь ГРМ (EA888 Gen1/2) — ремень ГРМ не применяется",
+    "belts": "Поликлиновый 6PK1115 / 6PK1120 (OEM 06J 260 849 D)",
+    "wipers": "Передние: 600 + 530 мм (Push Button 19 мм) | Задний: 330 мм",
+    "id": 300
   },
   {
-    "id": 289,
     "brand": "Volkswagen",
-    "family": "Tiguan II (AD1) / Taos (CP)",
-    "model": "VW Tiguan II (AD1) / Taos (CP) 1.4 / 2.0 TSI / 1.6 MPI (кроссовер, сборка Калуга / Н. Новгород)",
-    "engine": "CZCA / CZDA (1.4 TSI EA211, 125–150 л. с.) / CZPA / CHHB (2.0 TSI EA888 Gen3, 180–220 л. с.) / CWVA (Taos 1.6 MPI, 110 л. с.)",
-    "years": "2017–2022",
-    "oem": "1.4 TSI: 04E 905 602 / 04E 905 612 D | 2.0 TSI Gen3: 06K 905 601 B / 06K 905 601 D | Taos 1.6 MPI: 04E 905 612 C",
-    "ngk": "1.4 TSI: PZKER7A8EGS (94968, серия G, 0.8 мм) | 2.0 TSI: PLFER7A8EG (94833, серия G, 0.8 мм) | 1.6 MPI: ZKER6A-10EG (серия G, 0.9 мм)",
-    "denso": "1.4 TSI: VXU24 | 2.0 TSI: IKH22FTT (4704) | 1.6 MPI: VXU22",
-    "bosch": "Bosch Y5KPP332 (1.4 TSI) / FQ5NPP332S (2.0 TSI) / Y7LER02 (1.6 MPI)",
-    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм (тонкостенный!) (TSI: 0.75–0.8 мм; 1.6 MPI: 0.9 мм)",
-    "intervalNormal": "60 000 км (EA211 / Gen3)",
-    "intervalWinter": "30 000 км (при −40 °C)",
-    "timing": "1.4 TSI / 1.6 MPI: ремень 163 зуб. × 20 мм (04E 109 119 F) | 2.0 TSI Gen3: цепь ГРМ",
-    "belts": "1.4 TSI / 1.6: 6PK1070 | 2.0 TSI: 6PK1125 / 6PK1130 (06L 903 137 A)",
-    "wipers": "Передние: Tiguan II — 650 + 530 / 550 мм (Push Button 19 мм); Taos — 650 + 450 мм (Push Button 19 мм) | Задний: 380 мм (Tiguan II) / 330 мм (Taos)"
+    "family": "VW Tiguan",
+    "model": "VW Tiguan II (AD1) 1.4 TSI (CZCA / CZDA)",
+    "engine": "CZCA / CZDA (1.4 TSI EA211, 125–150 л. с., ремень ГРМ, M12)",
+    "years": "2016–2023",
+    "oem": "04E 905 612 C",
+    "ngk": "PKER7A8EGS (95463, платина)",
+    "denso": "IXUH22FTT / VXUH22I (иридий)",
+    "bosch": "0 241 145 515",
+    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм, зазор 0.7–0.8 мм",
+    "intervalNormal": "60 000 км (платина/иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Ремень ГРМ 163 зуб. × 20 мм (EA211) | OEM 04E 109 119 F",
+    "belts": "Поликлиновый 6PK975 / 6PK1000",
+    "wipers": "Передние: 650 + 530 мм (Push Button 16 мм) | Задний: 380 мм",
+    "id": 301
   },
   {
-    "id": 290,
     "brand": "Volkswagen",
-    "family": "Touareg I/II/III 3.0 TDI / 3.6 / 2.0T",
-    "model": "VW Touareg I (7L) / II (7P) / III (CR) 3.0 TDI / 3.6 FSI / 2.0 TSI (кроссовер, сборка Калуга / Словакия)",
-    "engine": "CASA / CRCA / CVWA (3.0 V6 TDI дизель, 204–249 л. с., 6 шт.) / CGRA / CMTA (3.6 V6 FSI бензин, 249–280 л. с., 6 шт.) / CYRB (Touareg III 2.0 TSI, 249 л. с.)",
-    "years": "2007–2022",
-    "oem": "3.0 V6 TDI: 059 963 319 AB / 03L 963 319 (свеча накала 4.4V, 6 шт.) | 3.6 V6 FSI: 101 905 622 / 03H 905 601 A (6 шт.) | 2.0 TSI CR: 06K 905 601 D",
-    "ngk": "3.0 TDI: накала NGK Y1002AS (8888, 6 шт.) | 3.6 FSI: IZKR7B (7563, 6 шт.) | 2.0 TSI: PLFER7A8EG (серия G, 0.8 мм)",
-    "denso": "3.0 TDI: накала Denso DG-601 (6 шт.) | 3.6 FSI: VXU22 | 2.0 TSI: IKH22FTT (0.8 мм)",
-    "bosch": "3.0 TDI: Bosch 0 250 403 009 (GLP194, 4.4V, 6 шт.) | 3.6 FSI: Bosch YR6NPP332",
-    "thread": "3.0 TDI: M10x1.0, свеча накала 4.4V | 3.6 FSI / 2.0 TSI: M12x1.25, 26.5 мм, ключ 16 мм, зазор 0.8 мм",
-    "intervalNormal": "По диагностике / 80 000–120 000 км (накала) / 60 000 км (бензин)",
-    "intervalWinter": "Проверка перед зимой (−40 °C) / 30 000 км (бензин)",
-    "timing": "Цепь ГРМ — ремень ГРМ не применяется (на всех 3.0 TDI / 3.6 FSI / 2.0 TSI)",
-    "belts": "3.0 V6 TDI: 6PK2490 / 6PK2495 (059 903 137 T) | 3.6 V6 FSI: 6PK1410 / 6PK1415",
-    "wipers": "Передние: Touareg I/II — 650 + 650 мм (Pinch Tab / Push Button 19 мм); Touareg III — 680 + 530 мм (Push Button 19 мм) | Задний: 350 / 380 мм"
+    "family": "VW Tiguan",
+    "model": "VW Tiguan II / III (AD1 / CT1) 2.0 TSI (CZPA / CHHB / DNPA)",
+    "engine": "CZPA / CHHB / DNPA (2.0 TSI EA888 Gen3/4, 180–265 л. с., цепь ГРМ)",
+    "years": "2016–н.в.",
+    "oem": "06K 905 601 B / 06K 905 601 D",
+    "ngk": "PLFER7A8EG (94833, платина, 0.8 мм)",
+    "denso": "IK22FTT (иридий)",
+    "bosch": "FQ5NPP332S",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.7–0.8 мм",
+    "intervalNormal": "60 000 км (платина)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Цепь ГРМ (EA888 Gen3/4) — ремень ГРМ не применяется",
+    "belts": "Поликлиновый 6PK1130",
+    "wipers": "Передние: 650 + 530 мм (Push Button 16 мм) | Задний: 380 мм",
+    "id": 302
   },
   {
-    "id": 291,
     "brand": "Volkswagen",
-    "family": "1.9 / 2.0 TDI Дизель РФ",
-    "model": "VW Jetta / Golf / Passat / Tiguan / Caddy / Transporter 1.9 / 2.0 TDI (дизель РФ)",
-    "engine": "BKC / BXE / BLS (1.9 TDI, 105 л. с.) / CBAB / CLCA / CFHC / DBGC / CRMB (2.0 TDI Common Rail, 110–150 л. с.)",
-    "years": "2004–2022",
-    "oem": "03L 963 319 / 059 963 319 AB (свеча накала 4.4V) / 03L 905 061 F (свеча с датчиком давления PSG в 3-м цил. на части 2.0 TDI!)",
-    "ngk": "Не применяются (дизель — свечи накала NGK Y1002AS / Y-609AS / CZ104)",
-    "denso": "Не применяются (свечи накала Denso DG-601 / DG-193)",
-    "bosch": "Bosch 0 250 403 009 (GLP194, 4.4V) / 0 250 603 008 (с датчиком PSG)",
-    "thread": "Резьба M10x1.0, свеча накаливания 4.4V, ключ 10 мм (проверять наличие датчика PSG по VIN!)",
-    "intervalNormal": "По диагностике / 80 000–120 000 км (свечи накала)",
-    "intervalWinter": "Проверка перед каждой зимой (−40 °C)",
-    "timing": "1.9 TDI: ремень 120 зуб. × 30 мм (038 109 119 P) | 2.0 TDI CR: ремень 160 зуб. × 25 мм (03L 109 119 E) или 145 зуб. × 25 мм (04L 109 119 D)",
-    "belts": "2.0 TDI CR: 6PK1070 / 6PK1075 (03L 903 137 T)",
-    "wipers": "Передние: Caddy — 600 + 480 мм (Push Button); Transporter T5/T6 — 600 + 600 мм (Pinch Tab / Push Button) | Задний: 350 / 400 мм"
+    "family": "VW Taos",
+    "model": "VW Taos (CP1) 1.6 MPI (CWVA)",
+    "engine": "CWVA (1.6 MPI EA211, 110 л. с., ремень ГРМ, свечи M12)",
+    "years": "2021–2022",
+    "oem": "04E 905 612 / 04E 905 601",
+    "ngk": "PZKER7A8EGS (94968) / ZKER6A-10EG (96596)",
+    "denso": "IXUH22FTT / VXUH22I (иридий)",
+    "bosch": "0 241 135 515",
+    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм, зазор 0.9–1.0 мм",
+    "intervalNormal": "30 000–60 000 км",
+    "intervalWinter": "15 000–30 000 км (в морозы -40 °C)",
+    "timing": "Ремень ГРМ 163 зуб. × 20 мм (EA211) | OEM 04E 109 119 F",
+    "belts": "Поликлиновый 6PK975 / 6PK1000",
+    "wipers": "Передние: 650 + 450 мм (Push Button 16 мм) | Задний: 280 мм",
+    "id": 303
   },
   {
-    "id": 292,
+    "brand": "Volkswagen",
+    "family": "VW Taos",
+    "model": "VW Taos (CP1) 1.4 TSI (CZCA / CZDA)",
+    "engine": "CZCA / CZDA (1.4 TSI EA211, 150 л. с., ремень ГРМ, свечи M12)",
+    "years": "2021–2022",
+    "oem": "04E 905 612 C",
+    "ngk": "PKER7A8EGS (95463, платина)",
+    "denso": "IXUH22FTT / VXUH22I (иридий)",
+    "bosch": "0 241 145 515",
+    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм, зазор 0.7–0.8 мм",
+    "intervalNormal": "60 000 км (платина/иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Ремень ГРМ 163 зуб. × 20 мм (EA211) | OEM 04E 109 119 F",
+    "belts": "Поликлиновый 6PK975 / 6PK1000",
+    "wipers": "Передние: 650 + 450 мм (Push Button 16 мм) | Задний: 280 мм",
+    "id": 304
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Teramont / Atlas",
+    "model": "VW Teramont / Atlas (CA1 / CMC) 2.0 TSI",
+    "engine": "CXDA / DCGA (2.0 TSI EA888 Gen3, 220–238 л. с., цепь ГРМ)",
+    "years": "2017–н.в.",
+    "oem": "06K 905 601 B / 06K 905 601 D",
+    "ngk": "PLFER7A8EG (94833, платина)",
+    "denso": "IK22FTT (иридий)",
+    "bosch": "FQ5NPP332S",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.7–0.8 мм",
+    "intervalNormal": "60 000 км (платина)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Цепь ГРМ (EA888 Gen3) — ремень ГРМ не применяется",
+    "belts": "Поликлиновый 6PK1130",
+    "wipers": "Передние: 650 + 550 мм (Push Button 16 мм) | Задний: 330 мм",
+    "id": 305
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Teramont / Atlas",
+    "model": "VW Teramont / Atlas (CA1 / CMC) 3.6 V6 FSI",
+    "engine": "CDVC (3.6 л VR6 FSI, 249–280 л. с., 6 свечей M12, цепь ГРМ)",
+    "years": "2017–н.в.",
+    "oem": "03H 905 601 A / 101 905 622 (6 шт.)",
+    "ngk": "IZKR7B (7563, иридий, 6 шт.)",
+    "denso": "IXUH22I / VXUH22I (6 шт.)",
+    "bosch": "0 242 135 515",
+    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм, зазор 0.9 мм (6 шт.)",
+    "intervalNormal": "60 000 км (иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Цепь ГРМ (VR6 CDVC) — ремень ГРМ не применяется",
+    "belts": "Поликлиновый 6PK1625 / 6PK1630",
+    "wipers": "Передние: 650 + 550 мм (Push Button 16 мм) | Задний: 330 мм",
+    "id": 306
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Touareg",
+    "model": "VW Touareg (7L / 7P / CR) 3.0 V6 TDI (дизель)",
+    "engine": "CASA / CRCA / CVWA (3.0 л турбодизель V6, 204–249 л. с., 6 свечей накала)",
+    "years": "2007–н.в.",
+    "oem": "059 963 319 M / 059 963 319 AB (4.4V; на CR возможна 1 свеча с датчиком PSG)",
+    "ngk": "Y1002AS (8888, свеча накаливания 4.4V, 6 шт.)",
+    "denso": "DG-193 (свеча накаливания 4.4V)",
+    "bosch": "0 250 403 009 (GLP194, 4.4V)",
+    "thread": "Свеча накаливания M10x1.0 (4.4V — не путать с 11V!)",
+    "intervalNormal": "Проверка свечей накаливания перед зимой",
+    "intervalWinter": "ХМАО (-40 °C): обязательная диагностика свечей накала 4.4V и АКБ",
+    "timing": "Цепь ГРМ (3.0 TDI) — ремень ГРМ не применяется",
+    "belts": "Поликлиновый 6PK2490 / 6PK2535",
+    "wipers": "7L/7P: 650 + 650 мм | CR: 680 + 500 мм | Задний: 350 мм",
+    "id": 307
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Touareg",
+    "model": "VW Touareg (7L / 7P) 3.6 V6 FSI",
+    "engine": "BHK / CGRA / CMTA (3.6 л VR6 FSI, 249–280 л. с., 6 свечей M12, цепь ГРМ)",
+    "years": "2006–2018",
+    "oem": "101 905 622 (6 шт.)",
+    "ngk": "IZKR7B (7563, иридий, 6 шт., 0.9 мм)",
+    "denso": "IXUH22I / VXUH22I (6 шт.)",
+    "bosch": "0 242 135 515",
+    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм, зазор 0.9 мм (6 шт.)",
+    "intervalNormal": "60 000 км (иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Цепь ГРМ (VR6) — ремень ГРМ не применяется",
+    "belts": "Поликлиновый 6PK1625 / 6PK1630",
+    "wipers": "Передние: 650 + 650 мм (Pinch Tab / Push Button) | Задний: 350 мм",
+    "id": 308
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Touareg",
+    "model": "VW Touareg III (CR) 2.0 TSI (CYRB)",
+    "engine": "CYRB / DNJA (2.0 л турбо, EA888 Gen3, 249 л. с., цепь ГРМ)",
+    "years": "2018–н.в.",
+    "oem": "06K 905 601 B / 06K 905 601 D",
+    "ngk": "PLFER7A8EG (94833, платина)",
+    "denso": "IK22FTT (иридий)",
+    "bosch": "FQ5NPP332S",
+    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм, зазор 0.7–0.8 мм",
+    "intervalNormal": "60 000 км (платина)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "Цепь ГРМ (EA888 Gen3) — ремень ГРМ не применяется",
+    "belts": "Поликлиновый 6PK1130",
+    "wipers": "Передние: 680 + 500 мм (Push Button 16 мм) | Задний: 350 мм",
+    "id": 309
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW 1.9 / 2.0 TDI",
+    "model": "VW Golf / Jetta / Passat / Touran 1.9 TDI (BKC / BXE / BLS)",
+    "engine": "BKC / BXE / BLS (1.9 л турбодизель, насос-форсунки, 105 л. с., ремень ГРМ)",
+    "years": "2003–2010",
+    "oem": "N 105 798 02 / N 105 916 02 (свечи накаливания 5V — сверять по VIN)",
+    "ngk": "Y-609AS / YE14 (свеча накаливания)",
+    "denso": "DG-177 / DG-193 (уточнять по VIN)",
+    "bosch": "0 250 402 005 / 0 250 403 009",
+    "thread": "Свеча накаливания M10x1.0 (искровые свечи не используются)",
+    "intervalNormal": "Проверка свечей накаливания перед зимой",
+    "intervalWinter": "ХМАО (-40 °C): обязательная проверка свечей накала и АКБ",
+    "timing": "Ремень ГРМ 120 зуб. × 30 мм | OEM 038 109 119 P",
+    "belts": "Поликлиновый 6PK1050 (с конд.)",
+    "wipers": "Golf/Jetta/Passat: 600 + 480 мм (Pinch Tab)",
+    "id": 310
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW 1.9 / 2.0 TDI",
+    "model": "VW Passat / Tiguan / Golf / Jetta 2.0 TDI (Common Rail)",
+    "engine": "CBAB / CLCA / CFHC / DBGC / CRMB (2.0 TDI, 110–150 л. с., ремень ГРМ)",
+    "years": "2008–2022",
+    "oem": "03L 963 319 / 059 963 319 M (свеча накала 4.4V; на DBGC может быть 1 с PSG)",
+    "ngk": "Y1002AS (8888, свеча накаливания 4.4V)",
+    "denso": "DG-193 (4.4V)",
+    "bosch": "0 250 403 009 (GLP194, 4.4V)",
+    "thread": "Свеча накаливания M10x1.0 (4.4V — не путать с 11V!)",
+    "intervalNormal": "Проверка свечей накаливания перед зимой",
+    "intervalWinter": "ХМАО (-40 °C): обязательная проверка свечей накала 4.4V и топлива",
+    "timing": "Ремень ГРМ 160 зуб. (CBAB/CFHC) / 145 зуб. (DBGC) | OEM 03L 109 119 E",
+    "belts": "Поликлиновый 6PK1070 / 6PK1580",
+    "wipers": "Tiguan: 600 + 530 мм | Passat: 600 + 480 мм",
+    "id": 311
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW T-Roc / T-Cross / Taigo",
+    "model": "VW T-Roc / T-Cross / Taigo / Nivus (1.0 / 1.4 / 1.5 / 2.0 TSI)",
+    "engine": "DKRF (1.0 TSI, 3 свечи) / CZDA (1.4 TSI) / DADA / DPCA (1.5 TSI, M12) / CZPB (2.0 TSI)",
+    "years": "2017–н.в.",
+    "oem": "1.4/1.5: 04E 905 612 C / 05E 905 602 | 2.0T: 06K 905 601 B",
+    "ngk": "1.4: PKER7A8EGS | 1.5: ILKER7A8EGS (95929) | 2.0T: PLFER7A8EG",
+    "denso": "VXUH22I (1.4/1.5) / IK22FTT (2.0T)",
+    "bosch": "0 241 145 523 / FQ5NPP332S",
+    "thread": "1.0/1.4/1.5 TSI: M12×26.5 мм | 2.0 TSI: M14×19 мм (ключ 16 мм)",
+    "intervalNormal": "60 000 км (платина/иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "1.0 / 1.4 / 1.5 TSI: ремень 163 зуб. | 2.0 TSI: цепь ГРМ",
+    "belts": "1.0/1.4/1.5: 6PK975 | 2.0: 6PK1130",
+    "wipers": "T-Roc: 650 + 500 мм | T-Cross: 650 + 450 мм (Push Button 16 мм)",
+    "id": 312
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Tharu / Tayron / Talagon (China)",
+    "model": "VW Tharu / Tayron / Talagon / Tavendor (1.4 / 1.5 / 2.0 TSI)",
+    "engine": "DJS / CSSA (1.4 TSI, ремень) / DSV (1.5 TSI EVO2) / DKX / DPL (2.0 TSI, цепь)",
+    "years": "2018–н.в.",
+    "oem": "1.4: 04E 905 612 C | 1.5 EVO2: 05E 905 602 | 2.0T: 06K 905 601 B",
+    "ngk": "1.4: PKER7A8EGS | 1.5: ILKER7A8EGS | 2.0T: PLFER7A8EG (94833)",
+    "denso": "IXUH22FTT (1.4/1.5) / IK22FTT (2.0T)",
+    "bosch": "0 241 145 523 / FQ5NPP332S",
+    "thread": "1.4/1.5 TSI: M12×26.5 мм | 2.0 TSI: M14×19 мм (ключ 16 мм)",
+    "intervalNormal": "60 000 км (платина/иридий)",
+    "intervalWinter": "30 000 км (в морозы -40 °C)",
+    "timing": "1.4 / 1.5 TSI: ремень ГРМ | 2.0 TSI: цепь ГРМ",
+    "belts": "1.4/1.5: 6PK975 | 2.0: 6PK1130",
+    "wipers": "Tharu: 650 + 450 мм | Tayron: 650 + 530 мм (Push Button 16 мм)",
+    "id": 313
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Lavida / Bora / Magotan (China)",
+    "model": "VW Lavida / Bora (0K2) / Sagitar / Magotan (China)",
+    "engine": "DLF (1.5 MPI, 113 л. с.) / DJS (1.4 TSI) / DSV (1.5 EVO2) / DPL (2.0 TSI)",
+    "years": "2012–н.в.",
+    "oem": "1.5 MPI: 04E 905 612 | 1.4 TSI: 04E 905 612 C | 2.0T: 06K 905 601 B",
+    "ngk": "1.5 MPI: PZKER7A8EGS | 1.4 TSI: PKER7A8EGS | 2.0T: PLFER7A8EG",
+    "denso": "IXUH22FTT / VXUH22I",
+    "bosch": "0 241 135 515 / FQ5NPP332S",
+    "thread": "1.5 MPI / 1.4 / 1.5 TSI: M12×26.5 мм | 2.0 TSI: M14×19 мм",
+    "intervalNormal": "45 000–60 000 км",
+    "intervalWinter": "25 000–30 000 км (в морозы -40 °C)",
+    "timing": "1.5 MPI / 1.4 / 1.5 TSI: ремень ГРМ | 2.0 TSI: цепь ГРМ",
+    "belts": "1.4/1.5: 6PK975 | 2.0: 6PK1130",
+    "wipers": "Lavida/Bora: 600 + 450 мм | Magotan: 650 + 480 мм",
+    "id": 314
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Touran / Sharan / Scirocco / Beetle",
+    "model": "VW Touran / Golf Plus / Sharan / Scirocco / Beetle (1.4 / 1.6 / 2.0)",
+    "engine": "BSE (1.6) / CAXA / CAVD / CZDA (1.4 TSI) / CCZA / CCZB (2.0 TSI)",
+    "years": "2003–2022",
+    "oem": "BSE: 101 000 033 AA | CAXA: 03C 905 601 B | CZDA: 04E 905 612 C | 2.0T: 06H 905 601 A",
+    "ngk": "BSE: BKUR6ET-10 | CAXA: PZFR6R | CZDA: PKER7A8EGS | 2.0T: PFR7S8EG",
+    "denso": "IK20TT / IXUH22FTT / IK22FTT",
+    "bosch": "FR7LDC+ / FR6KPP332S / FR5KPP332S",
+    "thread": "BSE/CAXA/2.0T: M14×19 мм | CZDA: M12×26.5 мм (ключ 16 мм)",
+    "intervalNormal": "50 000–60 000 км",
+    "intervalWinter": "25 000–30 000 км (в морозы -40 °C)",
+    "timing": "BSE: ремень 138 зуб. | CZDA: ремень 163 зуб. | CAXA/2.0T: цепь ГРМ",
+    "belts": "Поликлиновый 6PK1045 / 6PK1120 / 6PK1695",
+    "wipers": "Touran: 600 + 450 мм (распашные 700 + 700 мм у ранних) | Scirocco: 600 + 480 мм",
+    "id": 315
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW ID.3 / ID.4 / ID.5 / ID.6 / ID.7 (EV)",
+    "model": "VW ID.3 / ID.4 / ID.5 / ID.6X / ID.7 (электромобили)",
+    "engine": "Электропривод (APP310 / APP550, 148–340 л. с., без ДВС)",
+    "years": "2019–н.в.",
+    "oem": "Не применяются (электромобиль)",
+    "ngk": "Не применяются",
+    "denso": "Не применяются",
+    "bosch": "Не применяются",
+    "thread": "Свечи зажигания не используются",
+    "intervalNormal": "ТО: салонный фильтр, масло редуктора и тормозная жидкость раз в 30–60 тыс. км",
+    "intervalWinter": "ХМАО (-40 °C): контроль 12V АКБ, теплового насоса и щёток",
+    "timing": "Ремень и цепь ГРМ отсутствуют",
+    "belts": "Приводные ремни отсутствуют",
+    "wipers": "ID.3/ID.4/ID.6: 700 + 450 мм (Push Button 16 мм) | Задний: 280 / 330 мм",
+    "id": 316
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Caddy",
+    "model": "VW Caddy (III / IV) 1.6 MPI / 1.4 TSI / 1.6 / 2.0 TDI",
+    "engine": "BSE (1.6, 102 л. с.) / CWVA (1.6, 110 л. с.) / CZCB (1.4 TSI) / BJB / CFHC (TDI)",
+    "years": "2004–2020",
+    "oem": "BSE: 101 000 033 AA | CWVA/CZCB: 04E 905 612 | TDI: 03L 963 319 (накала 4.4V)",
+    "ngk": "BSE: BKUR6ET-10 | CWVA: PZKER7A8EGS | TDI: накала Y1002AS",
+    "denso": "IK20TT / IXUH22FTT / DG-193 (TDI)",
+    "bosch": "FR7LDC+ / 0 241 135 515 / 0 250 403 009",
+    "thread": "BSE: M14×19 | CWVA/CZCB: M12×26.5 | TDI: накала M10x1.0",
+    "intervalNormal": "45 000–60 000 км (бензин) / проверка накала (дизель)",
+    "intervalWinter": "20 000–30 000 км (бензин) / проверка свечей накала перед -40 °C",
+    "timing": "BSE: ремень 138 зуб. | CWVA/CZCB: ремень 163 зуб. | TDI: ремень ГРМ",
+    "belts": "Поликлиновый 6PK1045 / 6PK975 / 6PK1070",
+    "wipers": "Передние: 600 + 450 мм (Pinch Tab / Push Button) | Задний: 400 мм",
+    "id": 317
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Transporter / Caravelle / Multivan",
+    "model": "VW T5 / T6 (Transporter / Caravelle / Multivan) 2.0 TDI / 2.5 TDI",
+    "engine": "CAAC / CCHA / CXFA (2.0 TDI, ремень) / AXD / AXE / BNZ (2.5 TDI, шестерни)",
+    "years": "2003–2023",
+    "oem": "2.0 TDI: 03L 963 319 (4.4V) | 2.5 TDI: N 105 798 02 (5V)",
+    "ngk": "2.0 TDI: Y1002AS (8888, 4.4V) | 2.5 TDI: Y-609AS (5 шт.)",
+    "denso": "DG-193 (2.0 TDI)",
+    "bosch": "0 250 403 009 (2.0 TDI) / 0 250 402 005 (2.5 TDI)",
+    "thread": "Свеча накаливания M10x1.0 (искровые свечи не используются)",
+    "intervalNormal": "Проверка свечей накаливания и АКБ перед зимой",
+    "intervalWinter": "ХМАО (-40 °C): обязательная проверка свечей накала и предпускового догревателя",
+    "timing": "2.0 TDI: ремень ГРМ 160 зуб. (03L 109 119 E) | 2.5 TDI: шестерни (без ремня и цепи)",
+    "belts": "2.0 TDI: поликлиновый 6PK1555 / 6PK1580",
+    "wipers": "T5: 600 + 600 мм (Hook / Pinch Tab) | T6: 600 + 600 мм (Push Button)",
+    "id": 318
+  },
+  {
+    "brand": "Volkswagen",
+    "family": "VW Amarok",
+    "model": "VW Amarok (2H) 2.0 TDI / 3.0 V6 TDI",
+    "engine": "CDBA / CNFA / CSHA (2.0 TDI, ремень) / DDXA / DDXE (3.0 V6 TDI, цепь)",
+    "years": "2010–2022",
+    "oem": "03L 963 319 / 059 963 319 M (свечи накаливания 4.4V)",
+    "ngk": "Y1002AS (8888, свеча накаливания 4.4V)",
+    "denso": "DG-193 (4.4V)",
+    "bosch": "0 250 403 009 (GLP194, 4.4V)",
+    "thread": "Свеча накаливания M10x1.0 (4.4V — 4 или 6 шт.)",
+    "intervalNormal": "Проверка свечей накаливания перед зимой",
+    "intervalWinter": "ХМАО (-40 °C): обязательная диагностика свечей накала 4.4V и фильтра-сепаратора",
+    "timing": "2.0 TDI: ремень ГРМ 160 зуб. (03L 109 119 E) | 3.0 V6 TDI: цепь ГРМ",
+    "belts": "2.0 TDI: 6PK1555 / 6PK1580 | 3.0 TDI: 6PK2490",
+    "wipers": "Передние: 600 + 600 мм (кнопка Push Button 19 мм)",
+    "id": 319
+  },
+  {
+    "id": 320,
     "brand": "Skoda",
     "family": "Fabia I (6Y) / II (5J)",
     "model": "Skoda Fabia I (6Y) / II (5J) 1.2 / 1.4 / 1.6 (сборка Калуга / Чехия)",
@@ -5256,7 +5760,7 @@
     "wipers": "Передние: Fabia I (6Y) — 530 + 480 мм (Hook 9×3); Fabia II (5J) — 530 + 530 мм (Pinch Tab) | Задний: 350 / 400 мм"
   },
   {
-    "id": 293,
+    "id": 321,
     "brand": "Skoda",
     "family": "Roomster (5J) / Praktik 1.2 / 1.4 / 1.6",
     "model": "Skoda Roomster (5J) / Praktik 1.2 / 1.4 / 1.6 (поставки РФ)",
@@ -5274,7 +5778,7 @@
     "wipers": "Передние: 530 + 530 мм (крепление Pinch Tab) | Задний: 330 / 350 мм"
   },
   {
-    "id": 294,
+    "id": 322,
     "brand": "Skoda",
     "family": "Rapid I (NH3) 1.6 CFNA / 1.2 / 1.4 TSI",
     "model": "Skoda Rapid I (NH3) 1.6 CFNA / 1.2 / 1.4 TSI (сборка Калуга, дорестайл)",
@@ -5292,7 +5796,7 @@
     "wipers": "Передние: 600 + 400 мм (крепление Push Button / кнопка 19 мм) | Задний (лифтбек): 400 мм, пластиковое крепление"
   },
   {
-    "id": 295,
+    "id": 323,
     "brand": "Skoda",
     "family": "Rapid I FL / Rapid II (NK3) 1.6 MPI / 1.4 TSI",
     "model": "Skoda Rapid I FL / Rapid II (NK3) 1.6 MPI / 1.4 TSI (сборка Калуга, рестайл)",
@@ -5310,7 +5814,7 @@
     "wipers": "Передние: 600 + 400 мм (крепление Push Button / кнопка 19 мм) | Задний (лифтбек): 400 мм, пластиковое крепление"
   },
   {
-    "id": 296,
+    "id": 324,
     "brand": "Skoda",
     "family": "Octavia I Tour (1U) 1.4 / 1.6 / 1.8T / 2.0",
     "model": "Skoda Octavia I Tour (1U) 1.4 / 1.6 / 1.8T / 2.0 (сборка Калуга / Чехия)",
@@ -5328,7 +5832,7 @@
     "wipers": "Передние: 530 + 480 мм (крючок Hook 9×3) | Задний (лифтбек / Combi): 450 / 400 мм (Hook 9×3)"
   },
   {
-    "id": 297,
+    "id": 325,
     "brand": "Skoda",
     "family": "Octavia II (A5, 1Z) 1.6 BSE / 1.4 BUD",
     "model": "Skoda Octavia II (A5, 1Z) 1.6 BSE / 1.4 BUD (сборка Калуга)",
@@ -5346,7 +5850,7 @@
     "wipers": "Передние: 600 + 480 мм (Pinch Tab до 2008 / Push Button 19 мм с 2008) | Задний (лифтбек / Combi): 400 мм"
   },
   {
-    "id": 298,
+    "id": 326,
     "brand": "Skoda",
     "family": "Octavia II (A5, 1Z) 1.4 / 1.8 / 2.0 TSI",
     "model": "Skoda Octavia II (A5, 1Z) 1.4 / 1.8 / 2.0 TSI (сборка Калуга)",
@@ -5364,7 +5868,7 @@
     "wipers": "Передние: 600 + 480 мм (Push Button / кнопка 19 мм) | Задний (лифтбек / Combi): 400 мм"
   },
   {
-    "id": 299,
+    "id": 327,
     "brand": "Skoda",
     "family": "Octavia III (A7, 5E) 1.6 MPI / 1.4 / 1.8 / 2.0 TSI",
     "model": "Skoda Octavia III (A7, 5E) 1.6 MPI / 1.4 / 1.8 / 2.0 TSI (сборка Нижний Новгород)",
@@ -5382,7 +5886,7 @@
     "wipers": "Передние: 600 + 450 мм (крепление Push Button / кнопка 19 мм) | Задний (лифтбек / Combi): 400 мм"
   },
   {
-    "id": 300,
+    "id": 328,
     "brand": "Skoda",
     "family": "Octavia IV (A8, NX) 1.6 MPI / 1.4 / 2.0 TSI",
     "model": "Skoda Octavia IV (A8, NX) 1.6 MPI / 1.4 / 2.0 TSI (сборка Нижний Новгород)",
@@ -5400,7 +5904,7 @@
     "wipers": "Передние: 650 + 480 мм (крепление Push Button / кнопка 19 мм) | Задний (Combi): 400 мм"
   },
   {
-    "id": 301,
+    "id": 329,
     "brand": "Skoda",
     "family": "Yeti (5L) 1.2 / 1.4 / 1.8 TSI / 1.6 MPI",
     "model": "Skoda Yeti (5L) 1.2 / 1.4 / 1.8 TSI / 1.6 MPI (кроссовер, сборка Н. Новгород)",
@@ -5418,7 +5922,7 @@
     "wipers": "Передние: 600 + 480 мм (Push Button / кнопка 19 мм) | Задний: 400 мм, пластиковое крепление"
   },
   {
-    "id": 302,
+    "id": 330,
     "brand": "Skoda",
     "family": "Karoq (NU7) 1.6 MPI / 1.4 TSI",
     "model": "Skoda Karoq (NU7) 1.6 MPI / 1.4 TSI (кроссовер, сборка Нижний Новгород)",
@@ -5436,7 +5940,7 @@
     "wipers": "Передние: 650 + 450 мм (крепление Push Button / кнопка 19 мм) | Задний: 330 мм, пластиковое крепление"
   },
   {
-    "id": 303,
+    "id": 331,
     "brand": "Skoda",
     "family": "Kodiaq (NS7) 1.4 / 2.0 TSI",
     "model": "Skoda Kodiaq (NS7) 1.4 / 2.0 TSI (кроссовер, сборка Нижний Новгород)",
@@ -5454,7 +5958,7 @@
     "wipers": "Передние: 600 + 530 мм (крепление Push Button / кнопка 19 мм) | Задний: 330 мм, пластиковое крепление"
   },
   {
-    "id": 304,
+    "id": 332,
     "brand": "Skoda",
     "family": "Superb II (3T) / III (3V) 1.4 / 1.8 / 2.0 TSI",
     "model": "Skoda Superb II (3T) / III (3V) 1.4 / 1.8 / 2.0 TSI (поставки РФ)",
@@ -5472,7 +5976,7 @@
     "wipers": "Передние: Superb II — 600 + 450 / 480 мм (Push Button 19 мм); Superb III — 650 + 450 мм (Push Button 19 мм) | Задний (Combi): 400 мм"
   },
   {
-    "id": 305,
+    "id": 333,
     "brand": "Skoda",
     "family": "Octavia / Yeti / Kodiaq / Superb 1.9 / 2.0 TDI",
     "model": "Skoda Octavia / Yeti / Kodiaq / Superb 1.9 / 2.0 TDI (дизель РФ)",
@@ -5490,7 +5994,7 @@
     "wipers": "Передние: Octavia A5 — 600 + 480 мм; Octavia A7 — 600 + 450 мм; Kodiaq — 600 + 530 мм (Push Button 19 мм) | Задний: 330 / 400 мм"
   },
   {
-    "id": 306,
+    "id": 334,
     "brand": "Toyota",
     "family": "Corolla (E110–E180)",
     "model": "Toyota Corolla (E110 / E120 / E150 / E160 / E180) 1.3 / 1.4 / 1.6 (РФ и Япония)",
@@ -5508,7 +6012,7 @@
     "wipers": "Передние: E120 — 600 + 400 мм; E150/E180 — 650 + 350 мм (Hook 9×3) | Задний (универсал / хэтчбек): 350 / 400 мм | Нет (седан)"
   },
   {
-    "id": 307,
+    "id": 335,
     "brand": "Toyota",
     "family": "Avensis II (T250) / III (T270)",
     "model": "Toyota Avensis II (T250) / III (T270) 1.6 / 1.8 / 2.0 / 2.2 D-4D (поставки РФ)",
@@ -5526,7 +6030,7 @@
     "wipers": "Передние: T250 — 600 + 400 мм; T270 — 650 + 400 мм (Hook 9×3) | Задний (универсал / лифтбек): 350 / 400 мм | Нет (седан)"
   },
   {
-    "id": 308,
+    "id": 336,
     "brand": "Toyota",
     "family": "Camry (XV20 / XV30)",
     "model": "Toyota Camry (XV20 / XV30) 2.2 / 2.4 / 3.0 V6 (РФ и Япония)",
@@ -5544,7 +6048,7 @@
     "wipers": "Передние: XV20 — 550 + 500 мм; XV30 — 600 + 500 мм (Hook 9×3) | Задний: нет (седан)"
   },
   {
-    "id": 309,
+    "id": 337,
     "brand": "Toyota",
     "family": "Camry (XV40 / XV50 / XV70)",
     "model": "Toyota Camry (XV40 / XV50 / XV70) 2.0 / 2.4 / 2.5 / 3.5 V6 (сборка СПб / Япония)",
@@ -5562,7 +6066,7 @@
     "wipers": "Передние: XV40 — 600 + 500 мм; XV50/XV70 — 650 + 450 мм (Hook 9×3) | Задний: нет (седан)"
   },
   {
-    "id": 310,
+    "id": 338,
     "brand": "Toyota",
     "family": "RAV4 II (XA20) / III (XA30)",
     "model": "Toyota RAV4 II (XA20) / III (XA30) 2.0 / 2.4 (кроссовер, РФ и Япония)",
@@ -5580,7 +6084,7 @@
     "wipers": "Передние: XA20 — 550 + 480 мм; XA30 — 600 + 430 / 450 мм (Hook 9×3) | Задний: XA20 — 300 / 350 мм; XA30 — 250 / 280 мм (Hook 9×3)"
   },
   {
-    "id": 311,
+    "id": 339,
     "brand": "Toyota",
     "family": "RAV4 IV (XA40) / V (XA50)",
     "model": "Toyota RAV4 IV (XA40) / V (XA50) 2.0 / 2.5 (кроссовер, поставки РФ и Япония)",
@@ -5598,7 +6102,7 @@
     "wipers": "Передние: XA40 — 650 + 400 мм; XA50 — 650 + 400 / 430 мм (Hook 9×3) | Задний: 350 мм (Hook 9×3)"
   },
   {
-    "id": 312,
+    "id": 340,
     "brand": "Toyota",
     "family": "Land Cruiser Prado 120 / 150",
     "model": "Toyota Land Cruiser Prado 120 / 150 2.7 / 4.0 V6 / 2.8 / 3.0 D-4D (внедорожник, РФ и Япония)",
@@ -5616,7 +6120,7 @@
     "wipers": "Передние: Prado 120 — 550 + 500 мм; Prado 150 — 600 + 500 мм (Hook 9×3) | Задний: 350 / 400 мм (Hook 9×3)"
   },
   {
-    "id": 313,
+    "id": 341,
     "brand": "Toyota",
     "family": "Land Cruiser 100 / 200 / LX",
     "model": "Toyota Land Cruiser 100 / 200 / Lexus LX 4.5 / 4.7 / 4.6 V8 / 4.5 D-4D (внедорожник, РФ и Япония)",
@@ -5634,7 +6138,7 @@
     "wipers": "Передние: LC 100 — 600 + 550 мм; LC 200 — 600 + 550 / 600 мм (Hook 9×3) | Задний: 400 мм (Hook 9×3)"
   },
   {
-    "id": 314,
+    "id": 342,
     "brand": "Toyota",
     "family": "Yaris / Vitz / Auris / C-HR",
     "model": "Toyota Yaris / Vitz / Auris / C-HR 1.2T / 1.33 / 1.5 / 1.6 / 1.8 (РФ и Япония)",
@@ -5652,7 +6156,7 @@
     "wipers": "Передние: Auris — 650 + 350 мм; C-HR — 650 + 380 / 400 мм; Yaris — 600 + 350 мм (Hook 9×3) | Задний: 300 / 350 мм (Hook 9×3)"
   },
   {
-    "id": 315,
+    "id": 343,
     "brand": "Toyota",
     "family": "Highlander / Venza 2.7 / 3.5 V6",
     "model": "Toyota Highlander / Venza 2.7 / 3.5 V6 (кроссовер, РФ и США)",
@@ -5670,7 +6174,7 @@
     "wipers": "Передние: Highlander — 650 + 500 мм; Venza — 650 + 480 / 500 мм (Hook 9×3) | Задний: 350 мм (Hook 9×3)"
   },
   {
-    "id": 316,
+    "id": 344,
     "brand": "Toyota",
     "family": "Hilux / Fortuner 2.7 / 2.4 / 2.8 D-4D",
     "model": "Toyota Hilux / Fortuner 2.7 / 2.4 / 2.8 D-4D (рамный внедорожник / пикап, РФ)",
@@ -5688,7 +6192,7 @@
     "wipers": "Передние: Hilux / Fortuner — 600 + 450 мм (Hook 9×3) | Задний (Fortuner): 350 мм (Hook 9×3)"
   },
   {
-    "id": 317,
+    "id": 345,
     "brand": "Toyota",
     "family": "Alphard / Vellfire / Estima / Previa",
     "model": "Toyota Alphard / Vellfire / Estima / Previa 2.4 / 3.5 V6 (минивэн, РФ и Япония)",
@@ -5706,7 +6210,7 @@
     "wipers": "Передние: Alphard / Vellfire — 700 + 400 мм; Estima — 650 + 380 / 400 мм (Hook 9×3) | Задний: 350 / 400 мм (Hook 9×3)"
   },
   {
-    "id": 318,
+    "id": 346,
     "brand": "Toyota",
     "family": "Prius (XW20 / XW30 / XW40) Hybrid",
     "model": "Toyota Prius (XW20 / XW30 / XW40) 1.5 / 1.8 Hybrid (гибрид, РФ и Япония)",
@@ -5724,7 +6228,7 @@
     "wipers": "Передние: XW20 — 650 + 400 мм; XW30 — 650 + 400 / 450 мм (Hook 9×3) | Задний: 350 / 400 мм (Hook 9×3)"
   },
   {
-    "id": 319,
+    "id": 347,
     "brand": "Toyota",
     "family": "Carina E / Corona / Caldina / Mark II / Chaser",
     "model": "Toyota Carina E / Corona / Caldina / Mark II / Chaser / Cresta (Япония и Европа)",
@@ -5742,7 +6246,7 @@
     "wipers": "Передние: Carina E — 530 + 480 мм; Mark II X100 — 530 + 480 мм (Hook 9×3) | Задний (универсал / хэтчбек): 350 / 400 мм"
   },
   {
-    "id": 320,
+    "id": 348,
     "brand": "Toyota",
     "family": "Funcargo / bB / Platz / Passo / Ist / Wish",
     "model": "Toyota Funcargo / bB / Platz / Passo / Ist / Wish (японский парк РФ)",
@@ -5760,7 +6264,7 @@
     "wipers": "Передние: Wish — 650 + 350 мм; bB / Funcargo — 530 + 450 мм (Hook 9×3) | Задний: 300 / 350 мм (Hook 9×3)"
   },
   {
-    "id": 321,
+    "id": 349,
     "brand": "Toyota",
     "family": "Hiace / Town Ace / Lite Ace (бенз. / дизель)",
     "model": "Toyota Hiace / Town Ace / Lite Ace 2.4 / 2.7 / D-4D (микроавтобус / фургон, РФ)",
@@ -5778,7 +6282,7 @@
     "wipers": "Передние: Hiace — 600 + 550 мм (Hook 9×3) | Задний: 350 / 400 мм (Hook 9×3)"
   },
   {
-    "id": 322,
+    "id": 350,
     "brand": "Mitsubishi",
     "family": "Carisma / Space Star / Colt (1.3 / 1.6 / 1.8 GDI)",
     "model": "Mitsubishi Carisma / Space Star / Colt (1.3 / 1.6 / 1.8 GDI) (Европа и РФ)",
@@ -5796,7 +6300,7 @@
     "wipers": "Передние: Carisma / Space Star — 530 + 480 мм (Hook 9×3); Colt Z30 — 650 + 300 мм (Pinch Tab / Hook) | Задний: 350 / 400 мм"
   },
   {
-    "id": 323,
+    "id": 351,
     "brand": "Mitsubishi",
     "family": "Lancer IX (CS) 1.3 / 1.6 / 2.0",
     "model": "Mitsubishi Lancer IX (CS) 1.3 / 1.6 / 2.0 (поставки РФ)",
@@ -5814,7 +6318,7 @@
     "wipers": "Передние: 600 + 450 мм (крючок Hook 9×3) | Задний (универсал Wagon): 350 мм (Hook 9×3) | Нет (седан)"
   },
   {
-    "id": 324,
+    "id": 352,
     "brand": "Mitsubishi",
     "family": "Lancer X (CY / CX) / ASX (GA) 1.5 / 1.6 / 1.8 / 2.0",
     "model": "Mitsubishi Lancer X (CY / CX) / ASX (GA) 1.5 / 1.6 / 1.8 / 2.0 (поставки РФ)",
@@ -5832,7 +6336,7 @@
     "wipers": "Передние: Lancer X — 600 + 400 / 430 мм; ASX — 600 + 530 мм (Hook 9×3) | Задний: ASX — 250 мм; Lancer X Sportback — 400 мм | Нет (седан)"
   },
   {
-    "id": 325,
+    "id": 353,
     "brand": "Mitsubishi",
     "family": "Galant VIII (EA) / IX (DJ) 2.0 / 2.4 / 2.5 V6",
     "model": "Mitsubishi Galant VIII (EA) / IX (DJ) 2.0 / 2.4 / 2.5 V6 (Европа, Япония и США)",
@@ -5850,7 +6354,7 @@
     "wipers": "Передние: Galant VIII — 550 + 450 / 480 мм (Hook 9×3); Galant IX — 600 + 480 мм (Hook 9×3) | Задний (универсал VIII): 400 мм | Нет (седан)"
   },
   {
-    "id": 326,
+    "id": 354,
     "brand": "Mitsubishi",
     "family": "Outlander I (CU) 2.0 / 2.4 / 2.0 Turbo",
     "model": "Mitsubishi Outlander I (CU) 2.0 / 2.4 / 2.0 Turbo (поставки РФ)",
@@ -5868,7 +6372,7 @@
     "wipers": "Передние: 550 + 480 мм (крючок Hook 9×3) | Задний: 350 мм (Hook 9×3)"
   },
   {
-    "id": 327,
+    "id": 355,
     "brand": "Mitsubishi",
     "family": "Outlander XL (CW) / III (GF) 2.0 / 2.4 / 3.0 V6",
     "model": "Mitsubishi Outlander XL (CW) / III (GF) 2.0 / 2.4 / 3.0 V6 (сборка Калуга / Япония)",
@@ -5886,7 +6390,7 @@
     "wipers": "Передние: Outlander XL — 600 + 530 мм (Hook 9×3); Outlander III — 650 + 450 мм (Hook 9×3) | Задний: 300 / 350 мм (пластиковое крепление / Hook)"
   },
   {
-    "id": 328,
+    "id": 356,
     "brand": "Mitsubishi",
     "family": "Eclipse Cross (GK) 1.5 Turbo",
     "model": "Mitsubishi Eclipse Cross (GK) 1.5 Turbo (кроссовер, поставки РФ и Япония)",
@@ -5904,7 +6408,7 @@
     "wipers": "Передние: 650 + 400 мм (крючок Hook 9×3) | Задний: 250 / 280 мм (пластиковое крепление)"
   },
   {
-    "id": 329,
+    "id": 357,
     "brand": "Mitsubishi",
     "family": "Pajero Sport I (K90) / II (KH) / III (KS) 3.0 V6 / 2.5 / 2.4 DI-D",
     "model": "Mitsubishi Pajero Sport I (K90) / II (KH) / III (KS) 3.0 V6 / 2.5 / 2.4 DI-D (сборка Калуга / Таиланд)",
@@ -5922,7 +6426,7 @@
     "wipers": "Передние: Pajero Sport I — 500 + 500 мм; II — 550 + 450 мм; III — 550 + 450 мм (Hook 9×3) | Задний: 350 / 400 мм (Hook 9×3)"
   },
   {
-    "id": 330,
+    "id": 358,
     "brand": "Mitsubishi",
     "family": "Pajero III (V60/V70) / IV (V80/V90) 3.0 / 3.5 / 3.8 V6 / 3.2 DI-D",
     "model": "Mitsubishi Pajero III (V60/V70) / IV (V80/V90) 3.0 / 3.5 / 3.8 V6 / 3.2 DI-D (внедорожник, РФ и Япония)",
@@ -5940,7 +6444,7 @@
     "wipers": "Передние: 500 + 500 мм (крючок Hook 9×3) | Задний: 350 мм (Hook 9×3)"
   },
   {
-    "id": 331,
+    "id": 359,
     "brand": "Mitsubishi",
     "family": "L200 IV (KB) / V (KJ) 2.5 / 2.4 DI-D (дизель РФ)",
     "model": "Mitsubishi L200 IV (KB) / V (KJ) 2.5 / 2.4 DI-D (пикап, поставки РФ и Таиланд)",
@@ -5958,7 +6462,7 @@
     "wipers": "Передние: L200 IV — 550 + 480 мм (Hook 9×3); L200 V — 550 + 450 мм (Hook 9×3) | Задний: нет (пикап)"
   },
   {
-    "id": 332,
+    "id": 360,
     "brand": "Mazda",
     "family": "Mazda2 (DY / DE) / Demio",
     "model": "Mazda2 (DY / DE) / Demio 1.3 / 1.5 (поставки РФ и Япония)",
@@ -5976,7 +6480,7 @@
     "wipers": "Передние: DY — 600 + 400 мм (Hook 9×3); DE — 600 + 350 мм (Hook 9×3) | Задний: 300 / 350 мм"
   },
   {
-    "id": 333,
+    "id": 361,
     "brand": "Mazda",
     "family": "Mazda3 I (BK) 1.4 / 1.6 / 2.0 / 2.3 MPS",
     "model": "Mazda3 I (BK) 1.4 / 1.6 / 2.0 / 2.3 MPS (поставки РФ)",
@@ -5994,7 +6498,7 @@
     "wipers": "Передние: 530 + 480 мм (крючок Hook 9×3) | Задний (хэтчбек): 350 мм (пластиковое крепление) | Нет (седан)"
   },
   {
-    "id": 334,
+    "id": 362,
     "brand": "Mazda",
     "family": "Mazda3 II (BL) 1.6 / 2.0 / 2.3 MPS",
     "model": "Mazda3 II (BL) 1.6 / 2.0 / 2.3 MPS (поставки РФ)",
@@ -6012,7 +6516,7 @@
     "wipers": "Передние: 600 + 480 мм (крючок Hook 9×3) | Задний (хэтчбек): 350 мм | Нет (седан)"
   },
   {
-    "id": 335,
+    "id": 363,
     "brand": "Mazda",
     "family": "Mazda3 III (BM / BN) / IV (BP) 1.5 / 1.6 / 2.0",
     "model": "Mazda3 III (BM / BN) / IV (BP) 1.5 / 1.6 / 2.0 (РФ и Япония)",
@@ -6030,7 +6534,7 @@
     "wipers": "Передние: BM/BN — 600 + 450 мм (Hook 9×3); BP — 650 + 430 мм (спец. кнопка / Pinch) | Задний (хэтчбек): 330 / 350 мм | Нет (седан)"
   },
   {
-    "id": 336,
+    "id": 364,
     "brand": "Mazda",
     "family": "Mazda6 I (GG / GY) 1.8 / 2.0 / 2.3",
     "model": "Mazda6 I (GG / GY) 1.8 / 2.0 / 2.3 (поставки РФ)",
@@ -6048,7 +6552,7 @@
     "wipers": "Передние: 550 + 450 мм (крючок Hook 9×3) | Задний (лифтбек / универсал): 450 мм / 350 мм (Hook 9×3) | Нет (седан)"
   },
   {
-    "id": 337,
+    "id": 365,
     "brand": "Mazda",
     "family": "Mazda6 II (GH) 1.8 / 2.0 / 2.5",
     "model": "Mazda6 II (GH) 1.8 / 2.0 / 2.5 (поставки РФ)",
@@ -6066,7 +6570,7 @@
     "wipers": "Передние: 600 + 400 / 430 мм (крючок Hook 9×3) | Задний (лифтбек / универсал): 450 мм / 350 мм | Нет (седан)"
   },
   {
-    "id": 338,
+    "id": 366,
     "brand": "Mazda",
     "family": "Mazda6 III (GJ / GL) 2.0 / 2.5 / 2.5 Turbo",
     "model": "Mazda6 III (GJ / GL) 2.0 / 2.5 / 2.5 Turbo (сборка Владивосток / Япония)",
@@ -6084,7 +6588,7 @@
     "wipers": "Передние: 600 + 450 мм (крючок Hook 9×3) | Задний (универсал Wagon): 350 мм | Нет (седан)"
   },
   {
-    "id": 339,
+    "id": 367,
     "brand": "Mazda",
     "family": "Mazda CX-5 I (KE) / II (KF) 2.0 / 2.5 / 2.5T / 2.2D",
     "model": "Mazda CX-5 I (KE) / II (KF) 2.0 / 2.5 / 2.5 Turbo / 2.2 Skyactiv-D (сборка Владивосток / Япония)",
@@ -6102,7 +6606,7 @@
     "wipers": "Передние: CX-5 I (KE) — 600 + 450 мм (Hook 9×3); CX-5 II (KF) — 600 + 450 мм (Push Button 19 мм / кнопка с 2017 г.!) | Задний: 350 мм (пластиковое крепление)"
   },
   {
-    "id": 340,
+    "id": 368,
     "brand": "Mazda",
     "family": "Mazda CX-7 (ER) 2.3 Turbo / 2.5",
     "model": "Mazda CX-7 (ER) 2.3 Turbo / 2.5 (кроссовер, поставки РФ)",
@@ -6120,7 +6624,7 @@
     "wipers": "Передние: 650 + 400 мм (крючок Hook 9×3) | Задний: 350 мм (пластиковое крепление)"
   },
   {
-    "id": 341,
+    "id": 369,
     "brand": "Mazda",
     "family": "Mazda CX-9 I (TB) / II (TC) / Mazda5 (CR / CW)",
     "model": "Mazda CX-9 I (TB) 3.5 / 3.7 V6 / CX-9 II (TC) 2.5 Turbo / Mazda5 (CR / CW) (поставки РФ)",
@@ -6138,7 +6642,7 @@
     "wipers": "Передние: CX-9 I — 650 + 430 мм (Hook 9×3); CX-9 II — 600 + 450 мм (Pinch Tab); Mazda5 — 650 + 400 мм (Hook 9×3) | Задний: 350 мм"
   },
   {
-    "id": 342,
+    "id": 370,
     "brand": "Chevrolet",
     "family": "Spark (M200 / M300) / Matiz 0.8 / 1.0 / 1.2",
     "model": "Chevrolet Spark (M200 / M300) 0.8 / 1.0 / 1.2 (Узбекистан / Корея, поставки РФ)",
@@ -6156,7 +6660,7 @@
     "wipers": "Передние: M200 — 550 + 350 мм (Hook 9×3); M300 — 600 + 350 мм (Hook 9×3) | Задний: 300 / 330 мм (Hook 9×3)"
   },
   {
-    "id": 343,
+    "id": 371,
     "brand": "Chevrolet",
     "family": "Aveo I (T200 / T250) 1.2 / 1.4 / 1.5",
     "model": "Chevrolet Aveo I (T200 / T250) 1.2 / 1.4 / 1.5 (Корея / Калининград)",
@@ -6174,7 +6678,7 @@
     "wipers": "Передние: 550 + 400 мм (крючок Hook 9×3) | Задний (хэтчбек): 350 мм (Hook 9×3) | Нет (седан)"
   },
   {
-    "id": 344,
+    "id": 372,
     "brand": "Chevrolet",
     "family": "Aveo II (T300) / Cobalt 1.5 / 1.6",
     "model": "Chevrolet Aveo II (T300) 1.6 / Cobalt 1.5 (сборка ГАЗ / Узбекистан)",
@@ -6192,7 +6696,7 @@
     "wipers": "Передние: Aveo T300 — 650 + 380 / 400 мм (Pinch Tab / кнопка); Cobalt — 550 + 480 мм (Hook 9×3) | Задний (Aveo хэтчбек): 250 / 280 мм"
   },
   {
-    "id": 345,
+    "id": 373,
     "brand": "Chevrolet",
     "family": "Lanos (T100 / T150) / Rezzo / Viva",
     "model": "Chevrolet Lanos (ЗАЗ / Корея) / Rezzo (Калининград) / Viva 1.5 / 1.6 / 1.8",
@@ -6210,7 +6714,7 @@
     "wipers": "Передние: Lanos — 480 + 480 мм (Hook 9×3); Rezzo — 600 + 480 мм (Hook 9×3); Viva — 500 + 480 мм (Hook 9×3) | Задний: 350 / 400 мм"
   },
   {
-    "id": 346,
+    "id": 374,
     "brand": "Chevrolet",
     "family": "Lacetti (J200) 1.4 / 1.6 / 1.8",
     "model": "Chevrolet Lacetti (J200) 1.4 / 1.6 / 1.8 (седан, хэтчбек, универсал, сборка Калининград)",
@@ -6228,7 +6732,7 @@
     "wipers": "Передние: 550 + 480 мм (крючок Hook 9×3) | Задний (хэтчбек / универсал): 450 мм (хэтчбек) / 350 мм (универсал) | Нет (седан)"
   },
   {
-    "id": 347,
+    "id": 375,
     "brand": "Chevrolet",
     "family": "Cruze (J300) / Orlando (J309) 1.6 / 1.8 / 1.4T",
     "model": "Chevrolet Cruze (J300) / Orlando (J309) 1.6 / 1.8 / 1.4 Turbo (сборка Шушары / Калининград)",
@@ -6246,7 +6750,7 @@
     "wipers": "Передние: Cruze — 600 + 450 мм (крючок Hook 9×3); Orlando — 600 + 480 мм (Hook 9×3) | Задний: Cruze хэтчбек — 300 мм; Orlando — 280 / 300 мм | Нет (седан)"
   },
   {
-    "id": 348,
+    "id": 376,
     "brand": "Chevrolet",
     "family": "Epica (V250) 2.0 / 2.5 R6",
     "model": "Chevrolet Epica (V250) 2.0 / 2.5 (рядная шестерка 6 цил., сборка Калининград)",
@@ -6264,7 +6768,7 @@
     "wipers": "Передние: 600 + 450 / 480 мм (крючок Hook 9×3) | Задний: нет (седан)"
   },
   {
-    "id": 349,
+    "id": 377,
     "brand": "Chevrolet",
     "family": "Captiva (C100 / C140) 2.4 / 3.0 / 3.2 V6 / 2.2D",
     "model": "Chevrolet Captiva (C100 / C140) 2.4 / 3.0 / 3.2 V6 / 2.2 D (сборка Шушары)",
@@ -6282,7 +6786,7 @@
     "wipers": "Передние: 600 + 400 мм (крючок Hook 9×3) | Задний: 300 / 350 мм (пластиковое крепление)"
   },
   {
-    "id": 350,
+    "id": 378,
     "brand": "Chevrolet",
     "family": "Niva (2123) 1.7 (GM-АВТОВАЗ)",
     "model": "Chevrolet Niva (2123 / Бертоне) 1.7 (GM-АВТОВАЗ, сдвоенный модуль зажигания!)",
@@ -6300,7 +6804,7 @@
     "wipers": "Передние: 500 + 500 мм (крючок Hook 9×3) | Задний: 330 / 350 мм (Hook 9×3)"
   },
   {
-    "id": 351,
+    "id": 379,
     "brand": "Chevrolet",
     "family": "Tahoe (GMT840 / GMT900 / K2UC) / TrailBlazer 4.2 / 5.3 / 6.2 V8",
     "model": "Chevrolet Tahoe (GMT840 / GMT900 / K2UC) / TrailBlazer I / II 4.2 / 5.3 / 6.2 V8 (сборка Калининград / США)",
@@ -6318,7 +6822,7 @@
     "wipers": "Передние: Tahoe — 550 + 550 мм (Hook 9×3 / Pinch Tab); TrailBlazer — 550 + 550 мм (Hook 9×3) | Задний: 300 / 350 мм"
   },
   {
-    "id": 352,
+    "id": 380,
     "brand": "Infiniti",
     "family": "G25 / G35 / G37 (V35 / V36)",
     "model": "Infiniti G25 / G35 / G37 (V35 / V36) 2.5 / 3.5 / 3.7 V6 (седан / купе, РФ и США)",
@@ -6336,7 +6840,7 @@
     "wipers": "Передние: G35 V35 — 600 + 430 / 450 мм (Hook 9×3); G25/G35/G37 V36 — 650 + 400 мм (Hook 9×3) | Задний: нет (седан / купе)"
   },
   {
-    "id": 353,
+    "id": 381,
     "brand": "Infiniti",
     "family": "Q50 (V37) / Q60 (CV37) 2.0T / 3.0TT / 3.5h / 2.2d",
     "model": "Infiniti Q50 (V37) / Q60 (CV37) 2.0 Turbo / 3.0 Twin-Turbo / 3.5 Hybrid / 2.2d (поставки РФ и США)",
@@ -6354,7 +6858,7 @@
     "wipers": "Передние: Q50 — 650 + 430 / 450 мм (Hook 9×3); Q60 — 650 + 400 мм (Hook 9×3) | Задний: нет (седан / купе)"
   },
   {
-    "id": 354,
+    "id": 382,
     "brand": "Infiniti",
     "family": "M25 / M35 / M37 / M45 / M56 / Q70 (Y50 / Y51)",
     "model": "Infiniti M25 / M35 / M37 / M45 / M56 / Q70 (Y50 / Y51) (бизнес-седан, РФ)",
@@ -6372,7 +6876,7 @@
     "wipers": "Передние: M35/M45 Y50 — 600 + 480 мм (Hook 9×3); M25/M37/Q70 Y51 — 650 + 450 мм (Hook 9×3) | Задний: нет (седан)"
   },
   {
-    "id": 355,
+    "id": 383,
     "brand": "Infiniti",
     "family": "Q30 / QX30 (H15) 1.6T / 2.0T / 2.2d",
     "model": "Infiniti Q30 / QX30 (H15) 1.6 Turbo / 2.0 Turbo / 2.2d (платформа Mercedes MFA, РФ)",
@@ -6390,7 +6894,7 @@
     "wipers": "Передние: 600 + 480 мм (крепление Side Pin / боковой штырь 19/22 мм — сверять по году выпуска!) | Задний: 280 / 300 мм (спец. крепление)"
   },
   {
-    "id": 356,
+    "id": 384,
     "brand": "Infiniti",
     "family": "EX25 / EX35 / EX37 / QX50 I (J50) 2.5 / 3.5 / 3.7",
     "model": "Infiniti EX25 / EX35 / EX37 / QX50 I (J50) 2.5 / 3.5 / 3.7 V6 (кроссовер, поставки РФ)",
@@ -6408,7 +6912,7 @@
     "wipers": "Передние: 600 + 450 мм (крючок Hook 9×3) | Задний: 300 / 350 мм (пластиковое крепление)"
   },
   {
-    "id": 357,
+    "id": 385,
     "brand": "Infiniti",
     "family": "QX50 II (J55) / QX55 (FJ55) 2.0 VC-Turbo",
     "model": "Infiniti QX50 II (J55) / QX55 (FJ55) 2.0 VC-Turbo (кроссовер, поставки РФ и США)",
@@ -6426,7 +6930,7 @@
     "wipers": "Передние: 650 + 430 / 450 мм (крючок Hook 9×3) | Задний: QX50 — 300 / 330 мм (пластиковое крепление); QX55 — нет (купе-кроссовер)"
   },
   {
-    "id": 358,
+    "id": 386,
     "brand": "Infiniti",
     "family": "FX35 / FX45 (S50) / FX35 / FX37 / FX50 / QX70 (S51)",
     "model": "Infiniti FX35 / FX45 (S50) / FX35 / FX37 / FX50 / QX70 (S51) 3.5 / 3.7 / 4.5 / 5.0 / 3.0d (кроссовер, РФ)",
@@ -6444,7 +6948,7 @@
     "wipers": "Передние: S50 — 550 + 500 мм (Hook 9×3); S51 (FX / QX70) — 600 + 480 мм (Hook 9×3) | Задний: S50 — 350 мм; S51 — 300 / 350 мм (пластиковое крепление)"
   },
   {
-    "id": 359,
+    "id": 387,
     "brand": "Infiniti",
     "family": "QX56 (JA60 / Z62) / QX80 (Z62) / QX60 (L50)",
     "model": "Infiniti QX56 (JA60 / Z62) / QX80 (Z62) 5.6 V8 / QX60 (L50) 3.5 V6 / 2.5h (внедорожник, РФ)",
@@ -6477,7 +6981,7 @@
     "timing": "Zetec: ремень ГРМ 131 зуб. × 25 мм (OEM 1 004 300) | 1.3 OHV: цепь ГРМ",
     "belts": "Поликлиновый 6PK1650 / 6PK1750 (с ГУР и конд.)",
     "wipers": "Передние: 500 + 500 мм (крючок Hook 9×3) | Задний: 450 мм",
-    "id": 360
+    "id": 388
   },
   {
     "brand": "Ford",
@@ -6495,7 +6999,7 @@
     "timing": "OHC: ремень ГРМ 122 зуб. × 19 мм | DOHC: цепь ГРМ",
     "belts": "DOHC: поликлиновый 6PK1740 / 6PK1865",
     "wipers": "Sierra: 500 + 500 мм | Scorpio: 530 + 530 мм (крючок Hook 9×3)",
-    "id": 361
+    "id": 389
   },
   {
     "brand": "Ford",
@@ -6513,7 +7017,7 @@
     "timing": "Ремень ГРМ 117 зуб. × 22 мм | OEM 1 376 164 / 1 672 144",
     "belts": "Эластичный поликлиновый 6PK1029 / 6PK1059 (без ролика)",
     "wipers": "Mk5: 550 + 400 мм (Hook) | Mk6: 650 + 400 мм (Pinch Tab)",
-    "id": 362
+    "id": 390
   },
   {
     "brand": "Ford",
@@ -6531,7 +7035,7 @@
     "timing": "Ремень ГРМ 117 зуб. × 22 мм | OEM 1 672 144",
     "belts": "Эластичный поликлиновый 6PK1029 / 6PK1059",
     "wipers": "Mk5: 550 + 400 мм | Mk6: 650 + 400 мм | Задний: 300 мм",
-    "id": 363
+    "id": 391
   },
   {
     "brand": "Ford",
@@ -6549,7 +7053,7 @@
     "timing": "Ремень ГРМ в масляной ванне 116 зуб. | OEM 1 762 477",
     "belts": "Эластичный поликлиновый 6PK1030",
     "wipers": "Mk6: 650 + 400 мм | Mk7: 680 + 430 мм (Pinch Tab)",
-    "id": 364
+    "id": 392
   },
   {
     "brand": "Ford",
@@ -6567,7 +7071,7 @@
     "timing": "Ремень ГРМ 117 зуб. × 22 мм | OEM 1 376 164 / 1 672 144",
     "belts": "Эластичный поликлиновый 6PK1029 / 6PK1059",
     "wipers": "Передние: 550 + 400 мм (крючок Hook 9×3) | Задний: 280 мм",
-    "id": 365
+    "id": 393
   },
   {
     "brand": "Ford",
@@ -6585,7 +7089,7 @@
     "timing": "Ремень ГРМ (1.0T: 116 зуб. в масле | 1.4/1.6: 117 зуб.)",
     "belts": "Поликлиновый 6PK1029 / 6PK1059",
     "wipers": "Передние: 750 + 650 мм (Pinch Tab)",
-    "id": 366
+    "id": 394
   },
   {
     "brand": "Ford",
@@ -6603,7 +7107,7 @@
     "timing": "Ремень ГРМ 117 зуб. × 22 мм | OEM 1 135 554 / 1 376 164",
     "belts": "Поликлиновый 6PK1890 / 6PK1930 (с конд.)",
     "wipers": "Передние: 550 + 480 мм (крючок Hook 9×3) | Задний: 380 мм",
-    "id": 367
+    "id": 395
   },
   {
     "brand": "Ford",
@@ -6621,7 +7125,7 @@
     "timing": "Ремень ГРМ 129 зуб. × 25 мм | OEM 1 088 041",
     "belts": "Поликлиновый 6PK2080 / 6PK2100 (с конд. и ГУР)",
     "wipers": "Передние: 550 + 480 мм (крючок Hook 9×3) | Задний: 380 мм",
-    "id": 368
+    "id": 396
   },
   {
     "brand": "Ford",
@@ -6639,7 +7143,7 @@
     "timing": "Ремень ГРМ 117 зуб. × 22 мм | OEM 1 672 144",
     "belts": "Эластичный поликлиновый 6PK1029 + 5PK868 (ГУР)",
     "wipers": "Передние: 650 + 430 мм (кнопка Push Button 19 мм / Side Pin)",
-    "id": 369
+    "id": 397
   },
   {
     "brand": "Ford",
@@ -6657,7 +7161,7 @@
     "timing": "Цепь ГРМ (Duratec HE) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1305 / 6PK1310 + 5PK692 (конд.)",
     "wipers": "Передние: 650 + 430 мм (кнопка Push Button 19 мм / Side Pin)",
-    "id": 370
+    "id": 398
   },
   {
     "brand": "Ford",
@@ -6675,7 +7179,7 @@
     "timing": "Ремень ГРМ 117 зуб. × 22 мм | OEM 1 672 144",
     "belts": "Эластичный поликлиновый 6PK1029 / 6PK1042",
     "wipers": "Передние: 730 + 730 мм (распашные, Pinch Tab)",
-    "id": 371
+    "id": 399
   },
   {
     "brand": "Ford",
@@ -6693,7 +7197,7 @@
     "timing": "Цепь ГРМ (2.0 GDI) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1305 / 6PK1310",
     "wipers": "Передние: 730 + 730 мм (распашные, Pinch Tab)",
-    "id": 372
+    "id": 400
   },
   {
     "brand": "Ford",
@@ -6711,7 +7215,7 @@
     "timing": "Ремень ГРМ 117 зуб. | OEM 1 805 632",
     "belts": "Поликлиновый 6PK1045 / 6PK1050",
     "wipers": "Focus III: 730 + 730 мм | Focus IV: 650 + 500 мм (Pinch Tab)",
-    "id": 373
+    "id": 401
   },
   {
     "brand": "Ford",
@@ -6729,7 +7233,7 @@
     "timing": "1.6: ремень 117 зуб. | 1.8 / 2.0 Duratec HE: цепь ГРМ",
     "belts": "1.6: 6PK1029 | 1.8/2.0: 6PK1305",
     "wipers": "DM2: 650 + 480 мм | BH_ (II): 730 + 730 мм (распашные, Pinch Tab)",
-    "id": 374
+    "id": 402
   },
   {
     "brand": "Ford",
@@ -6747,7 +7251,7 @@
     "timing": "Цепь ГРМ (Duratec HE) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK2225 / 6PK2255 (с конд.)",
     "wipers": "Передние: 550 + 500 мм (крючок Hook 9×3) | Задний: 350 мм",
-    "id": 375
+    "id": 403
   },
   {
     "brand": "Ford",
@@ -6765,7 +7269,7 @@
     "timing": "Две цепи ГРМ (Duratec V6) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK2100 + 3PK695 (помпа)",
     "wipers": "Передние: 550 + 500 мм (крючок Hook 9×3)",
-    "id": 376
+    "id": 404
   },
   {
     "brand": "Ford",
@@ -6783,7 +7287,7 @@
     "timing": "Ремень ГРМ 117 зуб. | OEM 1 685 739",
     "belts": "Поликлиновый 6PK1045 / 6PK1050",
     "wipers": "Передние: 650 + 480 мм (кнопка Push Button 19 мм / Pinch Tab)",
-    "id": 377
+    "id": 405
   },
   {
     "brand": "Ford",
@@ -6801,7 +7305,7 @@
     "timing": "Цепь ГРМ (Duratec HE) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK2225 / 6PK2240",
     "wipers": "Передние: 650 + 480 мм (кнопка Push Button 19 мм / Pinch Tab)",
-    "id": 378
+    "id": 406
   },
   {
     "brand": "Ford",
@@ -6819,7 +7323,7 @@
     "timing": "Цепь ГРМ (2.0 EcoBoost) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1640 / 6PK1650",
     "wipers": "Передние: 650 + 480 мм (кнопка Push Button 19 мм / Pinch Tab)",
-    "id": 379
+    "id": 407
   },
   {
     "brand": "Ford",
@@ -6837,7 +7341,7 @@
     "timing": "Цепь ГРМ (Duratec 2.5) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK2225 / 6PK2240",
     "wipers": "Передние: 700 + 700 мм (распашные, Pinch Tab)",
-    "id": 380
+    "id": 408
   },
   {
     "brand": "Ford",
@@ -6855,7 +7359,7 @@
     "timing": "Цепь ГРМ (2.0 EcoBoost) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1640 / 6PK1650",
     "wipers": "Передние: 700 + 700 мм (распашные, Pinch Tab)",
-    "id": 381
+    "id": 409
   },
   {
     "brand": "Ford",
@@ -6873,7 +7377,7 @@
     "timing": "Цепь ГРМ (Duratec HE / EcoBoost) — ремень ГРМ не применяется",
     "belts": "2.0/2.3: 6PK2225 | 2.0 EcoBoost: 6PK1640",
     "wipers": "Передние: 750 + 650 мм (распашные, Pinch Tab) | Задний: 300 мм",
-    "id": 382
+    "id": 410
   },
   {
     "brand": "Ford",
@@ -6891,7 +7395,7 @@
     "timing": "Ремень ГРМ 117 зуб. × 22 мм | OEM 1 672 144",
     "belts": "Эластичный поликлиновый 6PK1029 / 6PK1059",
     "wipers": "Передние: 550 + 400 мм (Pinch Tab / Push Button) | Задний: 280 мм",
-    "id": 383
+    "id": 411
   },
   {
     "brand": "Ford",
@@ -6909,7 +7413,7 @@
     "timing": "Цепь ГРМ (2.0 Duratec) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1305 / 6PK1310",
     "wipers": "Передние: 550 + 400 мм (Pinch Tab / Push Button) | Задний: 280 мм",
-    "id": 384
+    "id": 412
   },
   {
     "brand": "Ford",
@@ -6927,7 +7431,7 @@
     "timing": "Ремень ГРМ 142 зуб. × 23 мм | OEM 1 433 148",
     "belts": "Поликлиновый 5PK875 (генератор) + 5PK618 (конд.)",
     "wipers": "Передние: 600 + 400 мм (Pinch Tab) | Задний: 330 мм",
-    "id": 385
+    "id": 413
   },
   {
     "brand": "Ford",
@@ -6945,7 +7449,7 @@
     "timing": "Ремень ГРМ 117 зуб. | OEM 1 685 739 / 1 805 632",
     "belts": "Поликлиновый 6PK1045 / 6PK1050",
     "wipers": "Передние: 700 + 700 мм (распашные, Pinch Tab) | Задний: 280 мм",
-    "id": 386
+    "id": 414
   },
   {
     "brand": "Ford",
@@ -6963,7 +7467,7 @@
     "timing": "Цепь ГРМ (Duratec 2.5) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK2225 / 6PK2240",
     "wipers": "Передние: 700 + 700 мм (распашные, Pinch Tab) | Задний: 280 мм",
-    "id": 387
+    "id": 415
   },
   {
     "brand": "Ford",
@@ -6981,7 +7485,7 @@
     "timing": "Ремень ГРМ 116 зуб. × 25.4 мм | OEM 1 231 978 / 1 684 447",
     "belts": "Поликлиновый 6PK1215 / 6PK1217",
     "wipers": "Kuga I: 600 + 400 мм | Kuga II: 700 + 700 мм | Задний: 280 / 330 мм",
-    "id": 388
+    "id": 416
   },
   {
     "brand": "Ford",
@@ -6999,7 +7503,7 @@
     "timing": "2.0 Zetec: ремень 129 зуб. | 2.3 / 3.0 V6: цепь ГРМ",
     "belts": "2.3: 6PK2225 | 3.0 V6: 6PK2080",
     "wipers": "Передние: 480 + 480 мм (крючок Hook 9×3) | Задний: 300 мм",
-    "id": 389
+    "id": 417
   },
   {
     "brand": "Ford",
@@ -7017,7 +7521,7 @@
     "timing": "Цепь ГРМ (JX4G15) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK (уточнять по VIN)",
     "wipers": "Передние: 600 + 450 мм (крючок Hook 9×3 / Push Button)",
-    "id": 390
+    "id": 418
   },
   {
     "brand": "Ford",
@@ -7035,7 +7539,7 @@
     "timing": "Цепь ГРМ (Cyclone 3.5 V6) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1140 / 4PK860 (конд.)",
     "wipers": "Передние: 650 + 550 мм (Pinch Tab) | Задний: 280 мм",
-    "id": 391
+    "id": 419
   },
   {
     "brand": "Ford",
@@ -7053,7 +7557,7 @@
     "timing": "Цепь ГРМ (EcoBoost 3.5 V6) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1140 + 4PK860",
     "wipers": "Передние: 650 + 550 мм (Pinch Tab) | Задний: 280 мм",
-    "id": 392
+    "id": 420
   },
   {
     "brand": "Ford",
@@ -7071,7 +7575,7 @@
     "timing": "2.5 TDCi (WLAA): ремень ГРМ 102 зуб. | 2.2 / 3.2 TDCi: цепь ГРМ",
     "belts": "2.2/3.2 TDCi: 6PK2620 / 6PK2870 (сверять по VIN)",
     "wipers": "Ranger II: 450 + 450 мм (Hook) | Ranger III: 600 + 400 мм (Pinch Tab)",
-    "id": 393
+    "id": 421
   },
   {
     "brand": "Ford",
@@ -7089,7 +7593,7 @@
     "timing": "Цепь ГРМ (2.2 TDCi Puma) — ремень ГРМ не применяется",
     "belts": "Передний привод: 6PK1640 / 6PK2120 | Задний привод: 6PK2620",
     "wipers": "Передние: 650 + 550 мм (крючок Hook 9×3 / Pinch Tab)",
-    "id": 394
+    "id": 422
   },
   {
     "brand": "Ford",
@@ -7107,7 +7611,7 @@
     "timing": "Цепь ГРМ (2.4 TDCi Puma) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK2620 / 6PK2870 (с конд.)",
     "wipers": "Передние: 650 + 550 мм (крючок Hook 9×3)",
-    "id": 395
+    "id": 423
   },
   {
     "brand": "Audi",
@@ -7125,7 +7629,7 @@
     "timing": "Ремень ГРМ 121 зуб. × 18 мм | OEM 026 109 119 C",
     "belts": "Клиновой ремень 10×950 (генератор) + 10×730 (ГУР)",
     "wipers": "Передние: 530 + 530 мм (крючок Hook 9×3)",
-    "id": 396
+    "id": 424
   },
   {
     "brand": "Audi",
@@ -7143,7 +7647,7 @@
     "timing": "2.0: ремень 121 зуб. | 2.3 AAR: ремень 120 зуб. (OEM 054 109 119 G)",
     "belts": "2.3 AAR: поликлиновый 6PK1675 / 6PK1690",
     "wipers": "Передние: 550 + 550 мм (крючок Hook 9×3)",
-    "id": 397
+    "id": 425
   },
   {
     "brand": "Audi",
@@ -7161,7 +7665,7 @@
     "timing": "Ремень ГРМ 239 зуб. × 25.4 мм | OEM 078 109 119 C",
     "belts": "Поликлиновый 6PK2260 / 6PK2275 (с конд.)",
     "wipers": "Передние: 550 + 550 мм (крючок Hook 9×3)",
-    "id": 398
+    "id": 426
   },
   {
     "brand": "Audi",
@@ -7179,7 +7683,7 @@
     "timing": "Ремень ГРМ 138 зуб. × 23 мм | OEM 06A 109 119 D",
     "belts": "Поликлиновый 6PK1045 (без конд.) / 6PK1195 (с конд.)",
     "wipers": "Передние: 600 + 480 мм (кнопка Push Button 19 мм) | Задний: 330 мм",
-    "id": 399
+    "id": 427
   },
   {
     "brand": "Audi",
@@ -7197,7 +7701,7 @@
     "timing": "Цепь ГРМ (EA111 CAXC) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1695 / 6PK1700 (с конд.)",
     "wipers": "Передние: 600 + 480 мм (кнопка Push Button 19 мм)",
-    "id": 400
+    "id": 428
   },
   {
     "brand": "Audi",
@@ -7215,7 +7719,7 @@
     "timing": "Ремень ГРМ 163 зуб. × 20 мм (EA211) | OEM 04E 109 119 F",
     "belts": "Поликлиновый 6PK975 / 6PK1000",
     "wipers": "Передние: 650 + 450 мм (кнопка Push Button 19 мм / 16 мм)",
-    "id": 401
+    "id": 429
   },
   {
     "brand": "Audi",
@@ -7233,7 +7737,7 @@
     "timing": "Ремень ГРМ 163 зуб. × 20 мм (EA211 evo) | OEM 04E 109 119 L",
     "belts": "Поликлиновый 6PK975 / 6PK1000",
     "wipers": "Передние: 650 + 450 мм (кнопка Push Button 16 мм)",
-    "id": 402
+    "id": 430
   },
   {
     "brand": "Audi",
@@ -7251,7 +7755,7 @@
     "timing": "Ремень ГРМ 138 зуб. (ALZ) / 147 зуб. (ALT) | OEM 06B 109 119 A",
     "belts": "Поликлиновый 6PK1570 / 6PK1590",
     "wipers": "Передние: 550 + 550 мм (Aero Twin / Pinch Tab)",
-    "id": 403
+    "id": 431
   },
   {
     "brand": "Audi",
@@ -7269,7 +7773,7 @@
     "timing": "Ремень ГРМ 150 зуб. × 23 мм | OEM 06B 109 119 F",
     "belts": "Поликлиновый 6PK1590 / 6PK1570 (генератор, конд.)",
     "wipers": "B5: 530 + 530 мм (Hook) | B6/B7: 550 + 550 мм (Pinch Tab)",
-    "id": 404
+    "id": 432
   },
   {
     "brand": "Audi",
@@ -7287,7 +7791,7 @@
     "timing": "Ремень ГРМ 148 зуб. × 23 мм | OEM 06D 109 119 B",
     "belts": "Поликлиновый 6PK1570 / 6PK1590",
     "wipers": "Передние: 550 + 550 мм (боковой штырь / Pinch Tab)",
-    "id": 405
+    "id": 433
   },
   {
     "brand": "Audi",
@@ -7305,7 +7809,7 @@
     "timing": "Цепь ГРМ (EA888 Gen2) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1110 / 6PK1113 (OEM 06H 903 137 C)",
     "wipers": "Передние: 600 + 500 мм (кнопка Push Button 19 мм)",
-    "id": 406
+    "id": 434
   },
   {
     "brand": "Audi",
@@ -7323,7 +7827,7 @@
     "timing": "Цепь ГРМ (EA888 Gen3) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1110 / 6PK1113 (OEM 06H 903 137 C)",
     "wipers": "Передние: 600 + 500 мм (кнопка Push Button 19 мм)",
-    "id": 407
+    "id": 435
   },
   {
     "brand": "Audi",
@@ -7341,7 +7845,7 @@
     "timing": "Ремень ГРМ 163 зуб. × 20 мм (EA211) | OEM 04E 109 119 F",
     "belts": "Поликлиновый 6PK975 / 6PK1000",
     "wipers": "Передние: 600 + 500 мм (кнопка Push Button 16 мм)",
-    "id": 408
+    "id": 436
   },
   {
     "brand": "Audi",
@@ -7359,7 +7863,7 @@
     "timing": "Цепь ГРМ (EA888 Gen3) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1110 / 6PK1130",
     "wipers": "Передние: 600 + 500 мм (кнопка Push Button 16 мм)",
-    "id": 409
+    "id": 437
   },
   {
     "brand": "Audi",
@@ -7377,7 +7881,7 @@
     "timing": "Цепь ГРМ (EA888 Gen2) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1110 / 6PK1113 (OEM 06H 903 137 C)",
     "wipers": "Передние: 600 + 500 мм (кнопка Push Button 19 мм)",
-    "id": 410
+    "id": 438
   },
   {
     "brand": "Audi",
@@ -7395,7 +7899,7 @@
     "timing": "Цепь ГРМ (EA888 Gen3) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1110 / 6PK1130",
     "wipers": "Передние: 600 + 500 мм (кнопка Push Button)",
-    "id": 411
+    "id": 439
   },
   {
     "brand": "Audi",
@@ -7413,7 +7917,7 @@
     "timing": "Ремень ГРМ 150 зуб. × 23 мм | OEM 06B 109 119 F",
     "belts": "Поликлиновый 6PK1590 / 6PK1570",
     "wipers": "Передние: 550 + 550 мм (крючок Hook 9×3 / Pinch Tab)",
-    "id": 412
+    "id": 440
   },
   {
     "brand": "Audi",
@@ -7431,7 +7935,7 @@
     "timing": "Ремень ГРМ 253 зуб. × 30 мм | OEM 078 109 119 H",
     "belts": "Поликлиновый 6PK1880 / 6PK1885",
     "wipers": "Передние: 550 + 550 мм (крючок Hook 9×3 / Pinch Tab)",
-    "id": 413
+    "id": 441
   },
   {
     "brand": "Audi",
@@ -7449,7 +7953,7 @@
     "timing": "Цепь ГРМ (BDW) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK2415 / 6PK2460",
     "wipers": "Передние: 550 + 550 мм (кнопка Push Button 19 мм)",
-    "id": 414
+    "id": 442
   },
   {
     "brand": "Audi",
@@ -7467,7 +7971,7 @@
     "timing": "Цепь ГРМ (2.8 FSI) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK2415 / 6PK2460",
     "wipers": "C6: 550 + 550 мм | C7: 650 + 530 мм (Push Button 19 мм)",
-    "id": 415
+    "id": 443
   },
   {
     "brand": "Audi",
@@ -7485,7 +7989,7 @@
     "timing": "Цепь ГРМ (EA888) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1110 / 6PK1113",
     "wipers": "Передние: 650 + 530 мм (кнопка Push Button 19 мм)",
-    "id": 416
+    "id": 444
   },
   {
     "brand": "Audi",
@@ -7503,7 +8007,7 @@
     "timing": "Цепь ГРМ (3.0 TFSI) — ремень ГРМ не применяется",
     "belts": "Генератор: 6PK1270 | Компрессор: 7PK1270",
     "wipers": "C6: 550 + 550 мм | C7: 650 + 530 мм (Push Button 19 мм)",
-    "id": 417
+    "id": 445
   },
   {
     "brand": "Audi",
@@ -7521,7 +8025,7 @@
     "timing": "Цепь ГРМ (3.0 TDI) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK2490 / 6PK2535",
     "wipers": "C6: 550 + 550 мм | C7: 650 + 530 мм (Push Button 19 мм)",
-    "id": 418
+    "id": 446
   },
   {
     "brand": "Audi",
@@ -7539,7 +8043,7 @@
     "timing": "Цепь ГРМ (A6 C8) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1130 (2.0 TFSI)",
     "wipers": "Передние: 650 + 530 мм (кнопка Push Button 16 мм)",
-    "id": 419
+    "id": 447
   },
   {
     "brand": "Audi",
@@ -7557,7 +8061,7 @@
     "timing": "Ремень ГРМ 163 зуб. × 20 мм (EA211) | OEM 04E 109 119 F",
     "belts": "Поликлиновый 6PK975 / 6PK1000",
     "wipers": "Передние: 600 + 530 мм (кнопка Push Button 19 мм) | Задний: 350 мм",
-    "id": 420
+    "id": 448
   },
   {
     "brand": "Audi",
@@ -7575,7 +8079,7 @@
     "timing": "Цепь ГРМ (EA888) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1115 / 6PK1130",
     "wipers": "Передние: 600 + 530 мм (Push Button) | Задний: 350 мм",
-    "id": 421
+    "id": 449
   },
   {
     "brand": "Audi",
@@ -7593,7 +8097,7 @@
     "timing": "Цепь ГРМ (EA888 Gen2) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1110 / 6PK1113 (OEM 06H 903 137 C)",
     "wipers": "Передние: 600 + 500 мм (кнопка Push Button 19 мм) | Задний: 330 мм",
-    "id": 422
+    "id": 450
   },
   {
     "brand": "Audi",
@@ -7611,7 +8115,7 @@
     "timing": "Цепь ГРМ (EA888 Gen3) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1110 / 6PK1130",
     "wipers": "Передние: 600 + 500 мм (Push Button) | Задний: 330 / 350 мм",
-    "id": 423
+    "id": 451
   },
   {
     "brand": "Audi",
@@ -7629,7 +8133,7 @@
     "timing": "Ремень ГРМ 160 зуб. × 25 мм | OEM 03L 109 119 E",
     "belts": "Поликлиновый 6PK1580",
     "wipers": "Передние: 600 + 500 мм (Push Button 19 мм) | Задний: 330 мм",
-    "id": 424
+    "id": 452
   },
   {
     "brand": "Audi",
@@ -7647,7 +8151,7 @@
     "timing": "Цепь ГРМ (3.0 TDI) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK2490 / 6PK2535",
     "wipers": "Передние: 600 + 500 мм (Push Button) | Задний: 330 / 350 мм",
-    "id": 425
+    "id": 453
   },
   {
     "brand": "Audi",
@@ -7665,7 +8169,7 @@
     "timing": "Цепь ГРМ (VR6 BHK) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1625 / 6PK1630",
     "wipers": "Передние: 650 + 650 мм (кнопка Push Button / Pinch Tab) | Задний: 350 мм",
-    "id": 426
+    "id": 454
   },
   {
     "brand": "Audi",
@@ -7683,7 +8187,7 @@
     "timing": "Цепь ГРМ (4.2 FSI BAR) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK2460 / 6PK2490",
     "wipers": "Передние: 650 + 650 мм (Push Button / Pinch Tab) | Задний: 350 мм",
-    "id": 427
+    "id": 455
   },
   {
     "brand": "Audi",
@@ -7701,7 +8205,7 @@
     "timing": "Цепь ГРМ (3.0 TFSI) — ремень ГРМ не применяется",
     "belts": "Генератор: 6PK1270 | Компрессор: 7PK1270",
     "wipers": "4L: 650 + 650 мм | 4M: 680 + 500 мм (Push Button 16 мм) | Задний: 350 мм",
-    "id": 428
+    "id": 456
   },
   {
     "brand": "Audi",
@@ -7719,7 +8223,7 @@
     "timing": "Цепь ГРМ (3.0 TDI) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK2490 / 6PK2535",
     "wipers": "4L: 650 + 650 мм | 4M: 680 + 500 мм | Задний: 350 мм",
-    "id": 429
+    "id": 457
   },
   {
     "brand": "Audi",
@@ -7737,7 +8241,7 @@
     "timing": "Цепь ГРМ (EA839) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK (уточнять по VIN)",
     "wipers": "Передние: 680 + 500 мм (кнопка Push Button 16 мм) | Задний: 350 мм",
-    "id": 430
+    "id": 458
   },
   {
     "brand": "Audi",
@@ -7755,7 +8259,7 @@
     "timing": "Цепь ГРМ (3.0 TDI) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK (уточнять по VIN)",
     "wipers": "Передние: 680 + 500 мм (кнопка Push Button 16 мм) | Задний: 350 мм",
-    "id": 431
+    "id": 459
   },
   {
     "brand": "Audi",
@@ -7773,7 +8277,7 @@
     "timing": "Ремень ГРМ 120 зуб. × 18 мм | OEM 054 109 119 G",
     "belts": "Клиновой ремень 10×875 / 10×950",
     "wipers": "Передние: 530 + 530 мм (крючок Hook 9×3)",
-    "id": 432
+    "id": 460
   },
   {
     "brand": "Audi",
@@ -7791,7 +8295,7 @@
     "timing": "Цепь ГРМ (EA111) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1695 / 6PK1700",
     "wipers": "Передние: 600 + 380 мм (кнопка Push Button 19 мм) | Задний: 330 мм",
-    "id": 433
+    "id": 461
   },
   {
     "brand": "Audi",
@@ -7809,7 +8313,7 @@
     "timing": "Ремень ГРМ 163 зуб. × 20 мм (EA211) | OEM 04E 109 119 F",
     "belts": "Поликлиновый 6PK975 / 6PK1000",
     "wipers": "8X: 600 + 380 мм | GBA: 650 + 450 мм (Push Button)",
-    "id": 434
+    "id": 462
   },
   {
     "brand": "Audi",
@@ -7827,7 +8331,7 @@
     "timing": "Два ремня ГРМ: 130 зуб. + 58 зуб. | OEM 036 198 119 E",
     "belts": "Поликлиновый 6PK1070 / 6PK1080",
     "wipers": "Передние: 750 мм (один рычаг, специализированное крепление)",
-    "id": 435
+    "id": 463
   },
   {
     "brand": "Audi",
@@ -7845,7 +8349,7 @@
     "timing": "1.6: ремень 138 зуб. | 1.8T: ремень 150 зуб. (OEM 06A 109 119 D)",
     "belts": "Поликлиновый 6PK1120 / 6PK1195 (с конд.)",
     "wipers": "Передние: 530 + 480 мм (крючок Hook 9×3) | Задний: 350 мм",
-    "id": 436
+    "id": 464
   },
   {
     "brand": "Audi",
@@ -7863,7 +8367,7 @@
     "timing": "Ремень ГРМ 253 зуб. × 30 мм | OEM 078 109 119 H",
     "belts": "Поликлиновый 6PK1850 / 6PK1855",
     "wipers": "Передние: 550 + 550 мм (крючок Hook 9×3 / Pinch Tab) | Задний: 400 мм",
-    "id": 437
+    "id": 465
   },
   {
     "brand": "Audi",
@@ -7881,7 +8385,7 @@
     "timing": "Цепь ГРМ (A7) — ремень ГРМ не применяется",
     "belts": "3.0 TFSI (4GA): 6PK1270 (ген.) + 7PK1270 (компрессор)",
     "wipers": "4GA: 600 + 500 мм | 4KA: 650 + 530 мм (Push Button)",
-    "id": 438
+    "id": 466
   },
   {
     "brand": "Audi",
@@ -7899,7 +8403,7 @@
     "timing": "Цепь ГРМ (3.0 TDI) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK2490 / 6PK2535",
     "wipers": "4GA: 600 + 500 мм | 4KA: 650 + 530 мм (Push Button)",
-    "id": 439
+    "id": 467
   },
   {
     "brand": "Audi",
@@ -7917,7 +8421,7 @@
     "timing": "D2/BFM: ремень ГРМ 253 зуб. | BVJ (FSI): цепь ГРМ",
     "belts": "Поликлиновый 6PK2460 / 6PK2490",
     "wipers": "D2: 550 + 550 мм | D3: 680 + 680 мм (спец. крепление)",
-    "id": 440
+    "id": 468
   },
   {
     "brand": "Audi",
@@ -7935,7 +8439,7 @@
     "timing": "Цепь ГРМ — ремень ГРМ не применяется",
     "belts": "3.0 TFSI (D4): 6PK1270 + 7PK1270 | 3.0 TDI: 6PK2490",
     "wipers": "Передние: 680 + 500 мм (или 650 + 530 мм, Push Button)",
-    "id": 441
+    "id": 469
   },
   {
     "brand": "Audi",
@@ -7953,7 +8457,7 @@
     "timing": "Ремень ГРМ 163 зуб. × 20 мм (EA211) | OEM 04E 109 119 F",
     "belts": "Поликлиновый 6PK975 / 6PK1000",
     "wipers": "Передние: 650 + 480 мм (кнопка Push Button 16 мм) | Задний: 330 мм",
-    "id": 442
+    "id": 470
   },
   {
     "brand": "Audi",
@@ -7971,7 +8475,7 @@
     "timing": "Цепь ГРМ (EA888 Gen4) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1130 (уточнять по VIN)",
     "wipers": "Передние: 650 + 500 мм (кнопка Push Button 16 мм) | Задний: 350 мм",
-    "id": 443
+    "id": 471
   },
   {
     "brand": "Audi",
@@ -7989,7 +8493,7 @@
     "timing": "Ремень и цепь ГРМ отсутствуют",
     "belts": "Приводные ремни отсутствуют",
     "wipers": "E-tron (GEN/GEG): 650 + 530 мм | Q4 E-tron: 680 + 480 мм (Push Button 16 мм)",
-    "id": 444
+    "id": 472
   },
   {
     "brand": "Audi",
@@ -8007,7 +8511,7 @@
     "timing": "Ремень ГРМ 150 зуб. × 23 мм | OEM 06A 109 119 D",
     "belts": "Поликлиновый 6PK1195 (с конд.)",
     "wipers": "Передние: 530 + 530 мм (крючок Hook 9×3)",
-    "id": 445
+    "id": 473
   },
   {
     "brand": "Audi",
@@ -8025,10 +8529,10 @@
     "timing": "BWA: ремень 148 зуб. (06D 109 119 B) | CCZA/CHHC: цепь ГРМ",
     "belts": "Поликлиновый 6PK1110 / 6PK1130",
     "wipers": "8J: 550 + 530 мм | FV: 550 + 530 мм (Push Button)",
-    "id": 446
+    "id": 474
   },
   {
-    "id": 447,
+    "id": 475,
     "brand": "Lexus",
     "family": "RX 350 (AL10 / AL20) 3.5 V6",
     "model": "Lexus RX 350 (AL10 / AL20) 3.5 V6 (поставки РФ и США)",
@@ -8046,7 +8550,7 @@
     "wipers": "Передние: RX AL10 / AL20 — 650 + 550 мм (крепление Hook 9×3 / крючок) | Задний: RX AL10 — 350 мм; RX AL20 — 350 / 400 мм (пластиковое крепление)"
   },
   {
-    "id": 448,
+    "id": 476,
     "brand": "Lexus",
     "family": "NX 200t / NX 300 (AGZ10 / AGZ15) 2.0 Turbo",
     "model": "Lexus NX 200t / NX 300 (AGZ10 / AGZ15) 2.0 Turbo (поставки РФ)",
@@ -8064,7 +8568,7 @@
     "wipers": "Передние: 650 + 400 мм (крепление Hook 9×3 / крючок) | Задний: 300 мм (пластиковое крепление)"
   },
   {
-    "id": 449,
+    "id": 477,
     "brand": "Volvo",
     "family": "XC90 (I) / S80 (II) / XC70 (II) 2.5T / 3.2 / D5",
     "model": "Volvo XC90 (I) / S80 (II) / XC70 (II) 2.5T / 3.2 / 2.4 D5 (поставки РФ и Европа)",
@@ -8082,7 +8586,7 @@
     "wipers": "Передние: XC90 I (2003–2014) — 600 + 550 мм (Hook 9×3 до 2004 / Pinch Tab с 2005!); S80 II / XC70 II (2006–2016) — 650 + 500 мм (Pinch Tab / кнопка) | Задний: XC90 I — 380 / 400 мм; XC70 II — 350 мм; S80 II — нет"
   },
   {
-    "id": 450,
+    "id": 478,
     "brand": "Volvo",
     "family": "XC60 (I) / S60 (II) / V60 (I) 2.0T / T5 / T6 / D4 / D5",
     "model": "Volvo XC60 (I) / S60 (II) / V60 (I) 2.0T / T5 / T6 / D4 / D5 (поставки РФ и Европа)",
@@ -8100,7 +8604,7 @@
     "wipers": "Передние: 650 + 500 мм (крепление Pinch Tab / кнопка!) | Задний: XC60 I / V60 I — 350 мм (спец. крепление); S60 II — нет"
   },
   {
-    "id": 451,
+    "id": 479,
     "brand": "Volvo",
     "family": "XC90 (II) / XC60 (II) / S90 (II) 2.0 T5 / T6 / D4 / D5 (SPA Drive-E)",
     "model": "Volvo XC90 (II) / XC60 (II) / S90 (II) / V90 CC 2.0 T5 / T6 / D4 / D5 (платформа SPA Drive-E, РФ)",
@@ -8133,7 +8637,7 @@
     "timing": "Цепь ГРМ (N45 / N46) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1870 / 6PK1873 (с конд.)",
     "wipers": "Передние: 500 + 500 мм (кнопка Push Button 19 мм / Pinch Tab) | Задний: 300 мм",
-    "id": 452
+    "id": 480
   },
   {
     "brand": "BMW",
@@ -8151,7 +8655,7 @@
     "timing": "Цепь ГРМ (N13B16) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK905 / 6PK908",
     "wipers": "Передние: 550 + 450 мм (кнопка Push Button 19 мм) | Задний: 300 мм",
-    "id": 453
+    "id": 481
   },
   {
     "brand": "BMW",
@@ -8169,7 +8673,7 @@
     "timing": "Цепь ГРМ (B38) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1255 / 6PK1260",
     "wipers": "F20: 550 + 450 мм | F40: 650 + 430 мм (Push Button)",
-    "id": 454
+    "id": 482
   },
   {
     "brand": "BMW",
@@ -8187,7 +8691,7 @@
     "timing": "Цепь ГРМ (B38 / B48) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1255 / 6PK1360",
     "wipers": "F22: 550 + 450 мм | F45 Active Tourer: 650 + 480 мм (Push Button)",
-    "id": 455
+    "id": 483
   },
   {
     "brand": "BMW",
@@ -8205,7 +8709,7 @@
     "timing": "M40: ремень ГРМ 110 зуб. × 24 мм (11 31 1 721 577) | M43: цепь ГРМ",
     "belts": "M40: клин 10×1000 | M43: 6PK1660 / 6PK1730",
     "wipers": "E30: 500 + 500 мм | E36: 530 + 500 мм (крючок Hook 9×3)",
-    "id": 456
+    "id": 484
   },
   {
     "brand": "BMW",
@@ -8223,7 +8727,7 @@
     "timing": "Цепь ГРМ (M50 / M52 / M54) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1538 / 6PK1555 (с конд.)",
     "wipers": "E36: 530 + 500 мм | E46: 580 + 480 мм (крючок Hook 9×3)",
-    "id": 457
+    "id": 485
   },
   {
     "brand": "BMW",
@@ -8241,7 +8745,7 @@
     "timing": "Цепь ГРМ (N42 / N46) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1870 / 6PK1873",
     "wipers": "E46: 580 + 480 мм (Hook) | E90: 600 + 480 мм (Pinch Tab / Side Pin)",
-    "id": 458
+    "id": 486
   },
   {
     "brand": "BMW",
@@ -8259,7 +8763,7 @@
     "timing": "Цепь ГРМ (N52) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1990 (с ГУР и конд.)",
     "wipers": "Передние: 600 + 480 мм (Pinch Tab / Side Pin)",
-    "id": 459
+    "id": 487
   },
   {
     "brand": "BMW",
@@ -8277,7 +8781,7 @@
     "timing": "Цепь ГРМ (N13B16) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK905 / 6PK908",
     "wipers": "Передние: 600 + 480 мм (кнопка Push Button 19 мм / Pinch Tab)",
-    "id": 460
+    "id": 488
   },
   {
     "brand": "BMW",
@@ -8295,7 +8799,7 @@
     "timing": "Цепь ГРМ (N20B20) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1003 / 6PK1005 (OEM 11 28 7 618 848)",
     "wipers": "Передние: 600 + 480 мм (кнопка Push Button 19 мм / Pinch Tab)",
-    "id": 461
+    "id": 489
   },
   {
     "brand": "BMW",
@@ -8313,7 +8817,7 @@
     "timing": "Цепь ГРМ (B48) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1360 / 6PK1370",
     "wipers": "F30: 600 + 480 мм | G20: 600 + 480 мм (Push Button 19 мм)",
-    "id": 462
+    "id": 490
   },
   {
     "brand": "BMW",
@@ -8331,7 +8835,7 @@
     "timing": "Цепь ГРМ (N47 / B47) — ремень ГРМ не применяется",
     "belts": "N47: 6PK1836 / 6PK1840 | B47: 6PK1640",
     "wipers": "Передние: 600 + 480 мм (Pinch Tab / Push Button)",
-    "id": 463
+    "id": 491
   },
   {
     "brand": "BMW",
@@ -8349,7 +8853,7 @@
     "timing": "Цепь ГРМ (N20 / B48 / B58) — ремень ГРМ не применяется",
     "belts": "B48: 6PK1360 | B58: 6PK1520",
     "wipers": "F32/F36: 600 + 480 мм | G22/G26: 600 + 480 мм (Push Button)",
-    "id": 464
+    "id": 492
   },
   {
     "brand": "BMW",
@@ -8367,7 +8871,7 @@
     "timing": "Цепь ГРМ (M50 / M52 / M54) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1538 / 6PK1555 (с конд.)",
     "wipers": "E34: 600 + 600 мм (Hook) | E39: 650 + 550 мм (спец. крепление E39)",
-    "id": 465
+    "id": 493
   },
   {
     "brand": "BMW",
@@ -8385,7 +8889,7 @@
     "timing": "Цепь ГРМ (N52) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1990 / 6PK1855",
     "wipers": "E60: 600 + 580 мм (Pinch Tab) | F10: 650 + 450 мм (Push Button)",
-    "id": 466
+    "id": 494
   },
   {
     "brand": "BMW",
@@ -8403,7 +8907,7 @@
     "timing": "Цепь ГРМ (N20B20) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1003 / 6PK1005",
     "wipers": "Передние: 650 + 450 мм (кнопка Push Button 19 мм)",
-    "id": 467
+    "id": 495
   },
   {
     "brand": "BMW",
@@ -8421,7 +8925,7 @@
     "timing": "Цепь ГРМ (B48) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1360 / 6PK1370",
     "wipers": "G30: 650 + 480 мм | G60: 650 + 480 мм (Push Button 16 мм)",
-    "id": 468
+    "id": 496
   },
   {
     "brand": "BMW",
@@ -8439,7 +8943,7 @@
     "timing": "Цепь ГРМ (B58) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1520 / 6PK1530",
     "wipers": "Передние: 650 + 480 мм (кнопка Push Button)",
-    "id": 469
+    "id": 497
   },
   {
     "brand": "BMW",
@@ -8457,7 +8961,7 @@
     "timing": "Цепь ГРМ (N47 / B47) — ремень ГРМ не применяется",
     "belts": "N47: 6PK1836 | B47: 6PK1640",
     "wipers": "E60: 600 + 580 мм | F10: 650 + 450 мм | G30: 650 + 480 мм",
-    "id": 470
+    "id": 498
   },
   {
     "brand": "BMW",
@@ -8475,7 +8979,7 @@
     "timing": "Цепь ГРМ (M57 / N57 / B57) — ремень ГРМ не применяется",
     "belts": "M57: 6PK2080 | N57: 6PK1698 | B57: 6PK1640",
     "wipers": "E60: 600 + 580 мм | F10: 650 + 450 мм | G30: 650 + 480 мм",
-    "id": 471
+    "id": 499
   },
   {
     "brand": "BMW",
@@ -8493,7 +8997,7 @@
     "timing": "Цепь ГРМ — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK (уточнять по VIN)",
     "wipers": "E63: 600 + 580 мм | F06/F13: 650 + 450 мм | G32: 650 + 480 мм",
-    "id": 472
+    "id": 500
   },
   {
     "brand": "BMW",
@@ -8511,7 +9015,7 @@
     "timing": "Цепь ГРМ (M52 / M62 / N62) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1635 / 6PK1555 (с конд.)",
     "wipers": "E38: 600 + 600 мм (Hook) | E65: 650 + 580 мм (Pinch Tab)",
-    "id": 473
+    "id": 501
   },
   {
     "brand": "BMW",
@@ -8529,7 +9033,7 @@
     "timing": "Цепь ГРМ — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK (уточнять по VIN)",
     "wipers": "F01/G11: 650 + 480 мм (Push Button / спец. форсунка)",
-    "id": 474
+    "id": 502
   },
   {
     "brand": "BMW",
@@ -8547,7 +9051,7 @@
     "timing": "Цепь ГРМ — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1520 (B58)",
     "wipers": "Передние: 650 + 480 мм (кнопка Push Button)",
-    "id": 475
+    "id": 503
   },
   {
     "brand": "BMW",
@@ -8565,7 +9069,7 @@
     "timing": "Цепь ГРМ (N46 / N20) — ремень ГРМ не применяется",
     "belts": "N46: 6PK1870 | N20: 6PK1003",
     "wipers": "Передние: 600 + 480 мм (Pinch Tab) | Задний: 300 мм",
-    "id": 476
+    "id": 504
   },
   {
     "brand": "BMW",
@@ -8583,7 +9087,7 @@
     "timing": "Цепь ГРМ (B38 / B48) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1255 / 6PK1360",
     "wipers": "Передние: 650 + 400 мм (Push Button 16 мм) | Задний: 330 мм",
-    "id": 477
+    "id": 505
   },
   {
     "brand": "BMW",
@@ -8601,7 +9105,7 @@
     "timing": "Цепь ГРМ (N47 / B47) — ремень ГРМ не применяется",
     "belts": "N47: 6PK1836 | B47: 6PK1640",
     "wipers": "E84: 600 + 480 мм | F48: 650 + 400 мм | Задний: 300 / 330 мм",
-    "id": 478
+    "id": 506
   },
   {
     "brand": "BMW",
@@ -8619,7 +9123,7 @@
     "timing": "Цепь ГРМ (B38 / B48) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1255 / 6PK1360",
     "wipers": "Передние: 650 + 400 мм (Push Button 16 мм) | Задний: 330 мм",
-    "id": 479
+    "id": 507
   },
   {
     "brand": "BMW",
@@ -8637,7 +9141,7 @@
     "timing": "Цепь ГРМ (M54 / N52) — ремень ГРМ не применяется",
     "belts": "M54: 6PK1538 | N52: 6PK1990",
     "wipers": "Передние: 550 + 500 мм (крючок Hook 9×3) | Задний: 350 мм",
-    "id": 480
+    "id": 508
   },
   {
     "brand": "BMW",
@@ -8655,7 +9159,7 @@
     "timing": "Цепь ГРМ (N20 / N55) — ремень ГРМ не применяется",
     "belts": "N20: 6PK1003 | N55: 7PK1855",
     "wipers": "Передние: 650 + 500 мм (Push Button 19 мм) | Задний: 330 мм",
-    "id": 481
+    "id": 509
   },
   {
     "brand": "BMW",
@@ -8673,7 +9177,7 @@
     "timing": "Цепь ГРМ (B48 / B58) — ремень ГРМ не применяется",
     "belts": "B48: 6PK1360 | B58: 6PK1520",
     "wipers": "Передние: 650 + 500 мм (Push Button 16 мм) | Задний: 350 мм",
-    "id": 482
+    "id": 510
   },
   {
     "brand": "BMW",
@@ -8691,7 +9195,7 @@
     "timing": "Цепь ГРМ (N47 / B47 / N57 / B57) — ремень ГРМ не применяется",
     "belts": "N47: 6PK1836 | B47/B57: 6PK1640",
     "wipers": "E83: 550 + 500 мм | F25/G01: 650 + 500 мм | Задний: 330 / 350 мм",
-    "id": 483
+    "id": 511
   },
   {
     "brand": "BMW",
@@ -8709,7 +9213,7 @@
     "timing": "Цепь ГРМ — ремень ГРМ не применяется",
     "belts": "B48: 6PK1360 | B58: 6PK1520 | B47/B57: 6PK1640",
     "wipers": "Передние: 650 + 500 мм (кнопка Push Button)",
-    "id": 484
+    "id": 512
   },
   {
     "brand": "BMW",
@@ -8727,7 +9231,7 @@
     "timing": "Цепь ГРМ (M54B30) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1538 / 6PK1555",
     "wipers": "Передние: 600 + 550 мм (крючок Hook 9×3) | Задний: 450 мм",
-    "id": 485
+    "id": 513
   },
   {
     "brand": "BMW",
@@ -8745,7 +9249,7 @@
     "timing": "Цепь ГРМ (M62 / N62) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1635 / 6PK1890",
     "wipers": "E53: 600 + 550 мм (Hook) | E70: 600 + 500 мм (Pinch Tab) | Задний: 400 мм",
-    "id": 486
+    "id": 514
   },
   {
     "brand": "BMW",
@@ -8763,7 +9267,7 @@
     "timing": "Цепь ГРМ (N52B30) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1990",
     "wipers": "Передние: 600 + 500 мм (Pinch Tab) | Задний: 400 мм",
-    "id": 487
+    "id": 515
   },
   {
     "brand": "BMW",
@@ -8781,7 +9285,7 @@
     "timing": "Цепь ГРМ (N55B30) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 7PK1855 / 7PK1860",
     "wipers": "Передние: 600 + 500 мм (Pinch Tab / Push Button) | Задний: 380 / 400 мм",
-    "id": 488
+    "id": 516
   },
   {
     "brand": "BMW",
@@ -8799,7 +9303,7 @@
     "timing": "Цепь ГРМ (B58B30) — ремень ГРМ не применяется",
     "belts": "Поликлиновый 6PK1520 / 6PK1530",
     "wipers": "Передние: 650 + 500 мм (Push Button 16 мм) | Задний: 330 мм",
-    "id": 489
+    "id": 517
   },
   {
     "brand": "BMW",
@@ -8817,7 +9321,7 @@
     "timing": "Цепь ГРМ (M57 / N57 / B57) — ремень ГРМ не применяется",
     "belts": "M57: 6PK2080 | N57: 6PK1698 | B57: 6PK1640",
     "wipers": "E70/F15: 600 + 500 мм | G05: 650 + 500 мм | Задний: 330 / 400 мм",
-    "id": 490
+    "id": 518
   },
   {
     "brand": "BMW",
@@ -8835,7 +9339,7 @@
     "timing": "Цепь ГРМ — ремень ГРМ не применяется",
     "belts": "N55: 7PK1855 | B58: 6PK1520 | N57/B57: 6PK1698 / 6PK1640",
     "wipers": "E71/F16: 600 + 500 мм | G06: 650 + 500 мм (Push Button)",
-    "id": 491
+    "id": 519
   },
   {
     "brand": "BMW",
@@ -8853,7 +9357,7 @@
     "timing": "Цепь ГРМ — ремень ГРМ не применяется",
     "belts": "B58: 6PK1520 | B57: 6PK1640",
     "wipers": "Передние: 650 + 500 мм (Push Button 16 мм) | Задний: 330 мм",
-    "id": 492
+    "id": 520
   },
   {
     "brand": "BMW",
@@ -8871,7 +9375,7 @@
     "timing": "Цепь ГРМ — ремень ГРМ не применяется",
     "belts": "M54: 6PK1538 | N52: 6PK1990 | B48: 6PK1360",
     "wipers": "E85: 530 + 500 мм | E89: 550 + 500 мм | G29: 550 + 480 мм",
-    "id": 493
+    "id": 521
   },
   {
     "brand": "BMW",
@@ -8889,10 +9393,10 @@
     "timing": "Ремень и цепь ГРМ отсутствуют",
     "belts": "Приводные ремни отсутствуют",
     "wipers": "i3: 750 + 500 мм | i4: 600 + 480 мм | iX1/iX3: 650 + 450 мм",
-    "id": 494
+    "id": 522
   },
   {
-    "id": 495,
+    "id": 523,
     "brand": "Subaru",
     "family": "Forester (SH / SJ / SK) 2.0 / 2.5 / 2.0 XT",
     "model": "Subaru Forester (SH / SJ / SK) 2.0 / 2.5 / 2.0 XT (поставки РФ и Япония)",
@@ -8910,7 +9414,7 @@
     "wipers": "Передние: SH / SJ (2008–2018) — 600 + 450 мм (Hook 9×3 / крючок); SK (2018–2023) — 650 + 425 / 430 мм (кнопка Push Button / спец. крепление) | Задний: 350 мм (пластиковое крепление)"
   },
   {
-    "id": 496,
+    "id": 524,
     "brand": "Subaru",
     "family": "Outback (BR / BS / BT) / Legacy (BM / BN) 2.5 / 3.6 / 2.4 Turbo",
     "model": "Subaru Outback (BR / BS / BT) / Legacy (BM / BN) 2.5 / 3.6 / 2.4 Turbo (поставки РФ и США)",
@@ -8928,7 +9432,7 @@
     "wipers": "Передние: BR / BM (2009–2014) — 650 + 480 мм (Hook 9×3 / крючок); BS / BN (2014–2019) — 650 + 425 / 430 мм (Hook 9×3); BT (2019+) — 650 + 450 мм (спец. крепление) | Задний (Outback): 350 мм; Legacy седан — нет"
   },
   {
-    "id": 497,
+    "id": 525,
     "brand": "Subaru",
     "family": "XV (GP / GT) / Impreza 1.6 / 2.0",
     "model": "Subaru XV (GP / GT) / Impreza (GJ / GK) 1.6 / 2.0 (поставки РФ и Япония)",
@@ -8946,7 +9450,7 @@
     "wipers": "Передние: XV GP / Impreza GJ (2011–2017) — 650 + 400 мм (Hook 9×3 / крючок); XV GT / Impreza GK (2017–2023) — 650 + 400 мм (кнопка Push Button / спец. крепление!) | Задний (хэтчбек / XV): 300 мм; Impreza седан — нет"
   },
   {
-    "id": 498,
+    "id": 526,
     "brand": "Changan",
     "family": "Changan CS35 / CS55 / UNI-T / UNI-V",
     "model": "CS35 Plus / CS55 Plus / UNI-T / UNI-V (1.4T / 1.5T)",
@@ -8964,7 +9468,7 @@
     "wipers": "Передние: CS35 Plus — 550 + 450 мм (Push Button 19 мм); CS55 Plus — 600 + 420 / 430 мм (Push Button 19 мм); UNI-T — 600 + 450 мм (Push Button 19 мм) | Задний: 280 / 300 мм, пластиковое крепление"
   },
   {
-    "id": 499,
+    "id": 527,
     "brand": "Changan",
     "family": "Changan UNI-K / CS75 Plus",
     "model": "UNI-K / CS75 Plus / CS85 Coupe (2.0T)",
@@ -8982,7 +9486,7 @@
     "wipers": "Передние: UNI-K — 600 + 500 мм (Push Button 19 мм); CS75 Plus — 600 + 450 мм (Push Button 19 мм) | Задний: 300 мм, пластиковое крепление"
   },
   {
-    "id": 500,
+    "id": 528,
     "brand": "Changan",
     "family": "Changan Alsvin / Eado Plus",
     "model": "Alsvin (1.5) / Eado Plus (1.4T) (седан)",
@@ -9000,7 +9504,7 @@
     "wipers": "Передние: Alsvin — 600 + 400 мм (крючок Hook 9×3); Eado Plus — 600 + 450 мм (Push Button 19 мм) | Задний: нет (седан)"
   },
   {
-    "id": 501,
+    "id": 529,
     "brand": "Tank",
     "family": "Tank 300",
     "model": "Tank 300 (2.0T, 4WD)",
@@ -9018,7 +9522,7 @@
     "wipers": "450 + 450 мм (AeroClip), задний 250 мм (OEM 6310105XKM01A)"
   },
   {
-    "id": 502,
+    "id": 530,
     "brand": "Tank",
     "family": "Tank 500",
     "model": "Tank 500 (3.0T V6, 4WD)",
@@ -9036,7 +9540,7 @@
     "wipers": "550 + 450 мм (AeroClip)"
   },
   {
-    "id": 503,
+    "id": 531,
     "brand": "Jetour",
     "family": "Jetour Dashing",
     "model": "Jetour Dashing (1.5T)",
@@ -9054,7 +9558,7 @@
     "wipers": "600 + 450 мм (кнопка Push Button), задний 300 мм"
   },
   {
-    "id": 504,
+    "id": 532,
     "brand": "Jetour",
     "family": "Jetour Dashing / T2",
     "model": "Jetour Dashing / T2 (1.6 TGDI)",
@@ -9072,7 +9576,7 @@
     "wipers": "Dashing: 600 + 450 мм (кнопка Push Button), задний 300 мм | T2: 550 + 530 мм (кнопка Push Button)"
   },
   {
-    "id": 505,
+    "id": 533,
     "brand": "Jaecoo",
     "family": "Jaecoo J7",
     "model": "Jaecoo J7 (1.6 TGDI, 2WD / 4WD)",
@@ -9090,7 +9594,7 @@
     "wipers": "600 + 400 мм (кнопка Push Button 19 мм)"
   },
   {
-    "id": 506,
+    "id": 534,
     "brand": "Jaecoo",
     "family": "Jaecoo J8 / Jetour T2",
     "model": "Jaecoo J8 / Jetour T2 (2.0 TGDI, 4WD)",
@@ -9108,313 +9612,7 @@
     "wipers": "J8: 600 + 450 мм (кнопка Push Button 19 мм) | T2: 550 + 530 мм (кнопка Push Button)"
   },
   {
-    "id": 507,
-    "brand": "Volkswagen",
-    "family": "Arteon (3H7 / 3H9)",
-    "model": "VW Arteon (3H7, 3H8 лифтбек / 3H9 универсал)",
-    "engine": "CZPB / DKZA (2.0 TSI, 190 л. с.) / DJHC / DNUA (2.0 TSI 4Motion, 272–280 л. с.) / DPCA (1.5 TSI, 150 л. с.)",
-    "years": "2017–н.в.",
-    "oem": "2.0 TSI: 06K905601B / 06K905611C | 1.5 TSI: 05E905602",
-    "ngk": "2.0 TSI: PLFER7A8EG (94833) / ILR8H8I (91678, иридий) | 1.5 TSI: ILKER7A8EGS (95929)",
-    "denso": "2.0 TSI: VKH22 / VFXEH22 | 1.5 TSI: IXEH22TT",
-    "bosch": "2.0 TSI: Bosch FQ5NPP332S (0241145523)",
-    "thread": "Резьба M12x1.25 / M14x1.25 (уточнять по коду ДВС), длина 26.5 мм, ключ 16 мм, зазор 0.7–0.8 мм",
-    "intervalNormal": "45 000–60 000 км (платина / иридий)",
-    "intervalWinter": "30 000 км (рекомендуется для -40 °C)",
-    "timing": "2.0 TSI (EA888 Gen3): цепь ГРМ | 1.5 TSI (EA211): ремень ГРМ 163 зуб.",
-    "belts": "2.0 TSI: 6PK1130 / 6PK1140 (с конд.) | 1.5 TSI: 6PK975 / 6PK1000",
-    "wipers": "Передние: 650 + 475 мм (кнопка Push Button 16 мм, Bosch A863S)"
-  },
-  {
-    "id": 508,
-    "brand": "Volkswagen",
-    "family": "Teramont / Atlas",
-    "model": "VW Teramont / Atlas / Atlas Cross Sport (CA1, CA2, CA3, CMC, CMD) 2.0 TSI",
-    "engine": "CXDA / DCGA (2.0 TSI EA888 Gen3, 220–238 л. с.)",
-    "years": "2017–н.в.",
-    "oem": "06K905601B / 06K905601D / 06K905611C",
-    "ngk": "PLFER7A8EG (94833) / NGK 95899 / ILR8H8I (иридий)",
-    "denso": "VFXEH22 / VKH22",
-    "bosch": "Bosch FQ5NPP332S (0241145523)",
-    "thread": "Резьба M14x1.25, длина 26.5 мм, ключ 16 мм, зазор 0.7–0.8 мм",
-    "intervalNormal": "45 000–60 000 км (платина / иридий)",
-    "intervalWinter": "30 000 км (рекомендуется для -40 °C)",
-    "timing": "Цепь ГРМ (EA888 Gen3) — ремень ГРМ не применяется",
-    "belts": "Поликлиновый 6PK1130 / 6PK1145 (сверять по VIN для рынка РФ/США)",
-    "wipers": "Передние: 600 + 500 мм (кнопка Push Button 19 мм, Bosch A933S / A863S)"
-  },
-  {
-    "id": 509,
-    "brand": "Volkswagen",
-    "family": "Teramont / Atlas",
-    "model": "VW Teramont / Atlas / Atlas Cross Sport (CA1, CMC) 3.6 V6 FSI",
-    "engine": "CDVC (3.6 л VR6 FSI, 249–280 л. с., 6 свечей)",
-    "years": "2017–н.в.",
-    "oem": "03H905601A / 101905622A (комплект 6 шт.)",
-    "ngk": "ILZKR7A (1961, иридий) / LZKR6B-10E",
-    "denso": "VXUH22I / IXUH22FTT",
-    "bosch": "Bosch YR6NI332S (0242140515)",
-    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм, зазор 0.9–1.0 мм",
-    "intervalNormal": "60 000 км (иридий)",
-    "intervalWinter": "30 000–40 000 км (иридий для -40 °C)",
-    "timing": "Цепь ГРМ (VR6) — ремень ГРМ не применяется",
-    "belts": "Поликлиновый 6PK1640 / 6PK1645",
-    "wipers": "Передние: 600 + 500 мм (кнопка Push Button 19 мм)"
-  },
-  {
-    "id": 510,
-    "brand": "Volkswagen",
-    "family": "Golf VIII (CD1 / CG5)",
-    "model": "VW Golf VIII (CD1, CN1, CG5 Variant)",
-    "engine": "DPCA / DXDB (1.5 TSI / eTSI, 130–150 л. с.) / CZCA (1.4 TSI, 150 л. с.) / DNPA (2.0 TSI GTI/R)",
-    "years": "2019–н.в.",
-    "oem": "1.5 TSI: 05E905602 | 1.4 TSI: 04E905612C | 2.0 TSI: 06K905601M",
-    "ngk": "1.5 TSI: ILKER7A8EGS (95929) | 1.4 TSI: PKER7A8EGS (95463) | 2.0 TSI: PLFER7A8EG",
-    "denso": "IXEH22TT (1.4/1.5 TSI) / VFXEH22 (2.0 TSI)",
-    "bosch": "Bosch Y5KPP332 (1.4/1.5 TSI)",
-    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм, зазор 0.7–0.8 мм",
-    "intervalNormal": "60 000 км (иридий / платина)",
-    "intervalWinter": "30 000 км (рекомендуется для -40 °C)",
-    "timing": "1.4 / 1.5 TSI (EA211): ремень ГРМ | 2.0 TSI: цепь ГРМ",
-    "belts": "1.5 TSI: 6PK975 / 6PK1000 | 2.0 TSI: 6PK1130",
-    "wipers": "Передние: 650 + 450 мм (узкая кнопка Push Button 16 мм) | Задний: 280 мм"
-  },
-  {
-    "id": 511,
-    "brand": "Volkswagen",
-    "family": "T-Roc / T-Cross / Taigo / Nivus",
-    "model": "VW T-Roc (A11, AC7) / T-Cross (C11) / Taigo (CS1) / Nivus (CH1) / Taigun (CW1)",
-    "engine": "DKRF / DLAA (1.0 TSI, 110–115 л. с., 3 цил.) / DADA / DPCA (1.5 TSI, 150 л. с.) / CZDA (1.4 TSI) / CZPB (2.0 TSI)",
-    "years": "2017–н.в.",
-    "oem": "1.5 TSI: 05E905602 | 1.0 / 1.4 TSI: 04E905612C / 04C905616D",
-    "ngk": "1.5 TSI: ILKER7A8EGS (95929) | 1.0/1.4 TSI: PKER7A8EGS (95463) / PZKER7B8EGS",
-    "denso": "IXEH22TT / VXUH22I",
-    "bosch": "Bosch 0241145515 (Y5KPP332)",
-    "thread": "Резьба M12x1.25, длина 26.5 мм, ключ 16 мм, зазор 0.7–0.8 мм",
-    "intervalNormal": "60 000 км (иридий / платина)",
-    "intervalWinter": "30 000 км (рекомендуется для -40 °C)",
-    "timing": "1.0 / 1.4 / 1.5 TSI (EA211): ремень ГРМ 163 зуб. | 2.0 TSI: цепь ГРМ",
-    "belts": "1.0 / 1.5 TSI: 6PK975 / 6PK1000",
-    "wipers": "T-Roc: 650 + 500 мм (A929S) | T-Cross / Taigo / Nivus: 600 + 450 мм (Push Button 16 мм)"
-  },
-  {
-    "id": 512,
-    "brand": "Volkswagen",
-    "family": "Tharu / Tayron / Talagon (China)",
-    "model": "VW Tharu (B21, C82) / Tayron (0D1, DN1) / Talagon (0V1) / Tavendor (CX2) / Tacqua (C71)",
-    "engine": "DJS / CSSA (1.4 TSI, 150 л. с.) / DSV / DYZA (1.5 TSI EVO2, 160 л. с.) / DKX / DPL / DTJ (2.0 TSI, 186–220 л. с.)",
-    "years": "2018–н.в.",
-    "oem": "1.4/1.5 TSI: 04E905612C / 05E905602 | 2.0 TSI: 06K905601B / 06K905601D",
-    "ngk": "1.4 TSI: PKER7A8EGS (95463) | 1.5 TSI: ILKER7A8EGS (95929) | 2.0 TSI: ILR8H8I (91678) / PLFER7A8EG",
-    "denso": "IXEH22TT (1.4/1.5) / VFXEH22 (2.0)",
-    "bosch": "Bosch Y5KPP332 (1.4/1.5) / FQ5NPP332S (2.0)",
-    "thread": "Резьба M12x1.25 / M14x1.25 (2.0 TSI), длина 26.5 мм, ключ 16 мм, зазор 0.7–0.8 мм",
-    "intervalNormal": "45 000–60 000 км (платина / иридий)",
-    "intervalWinter": "30 000 км (рекомендуется для -40 °C)",
-    "timing": "1.4 / 1.5 TSI: ремень ГРМ | 2.0 TSI (EA888 Gen3/4): цепь ГРМ",
-    "belts": "1.4 / 1.5 TSI: 6PK975 / 6PK1000 | 2.0 TSI: 6PK1130 (уточнять по VIN)",
-    "wipers": "Tharu / Tayron: 650 + 450/475 мм (Push Button 16 мм / Pinch Tab) | Talagon / Tavendor: 650 + 500 мм"
-  },
-  {
-    "id": 513,
-    "brand": "Volkswagen",
-    "family": "Lavida / Bora / Sagitar / Magotan (China)",
-    "model": "VW Lavida (182, 0C1) / Bora IV (0K2) / Sagitar III (0J3) / Magotan (B6–B9) / Lamando L / Viloran / Passat China",
-    "engine": "DLF / DRZ (1.5 MPI, 113 л. с.) / DJS / CSS (1.4 TSI, 150 л. с.) / DSV (1.5 TSI EVO2, 160 л. с.) / DPL / DKX (2.0 TSI)",
-    "years": "2012–н.в.",
-    "oem": "1.5 MPI/1.4 TSI: 04E905612C / 04E905601B | 2.0 TSI: 06K905601B",
-    "ngk": "1.5 MPI: PZKER7A8EGS | 1.4 TSI: PKER7A8EGS (95463) | 1.5 TSI: ILKER7A8EGS | 2.0 TSI: PLFER7A8EG",
-    "denso": "IXEH20TT (1.5 MPI) / IXEH22TT (1.4/1.5 TSI) / VFXEH22 (2.0 TSI)",
-    "bosch": "Bosch Y5KPP332 / FQ5NPP332S",
-    "thread": "Резьба M12x1.25 / M14x1.25 (2.0 TSI), длина 26.5 мм, ключ 16 мм",
-    "intervalNormal": "45 000–60 000 км (платина / иридий)",
-    "intervalWinter": "30 000 км (рекомендуется для -40 °C)",
-    "timing": "1.5 MPI / 1.4 TSI / 1.5 TSI (EA211): ремень ГРМ | 2.0 TSI: цепь ГРМ",
-    "belts": "EA211: 6PK975 / 6PK1000 | EA888: 6PK1130 (уточнять по VIN)",
-    "wipers": "Lavida / Bora / Sagitar: 600 + 475 мм | Magotan / Passat China / Viloran: 650 + 475/500 мм (Push Button)"
-  },
-  {
-    "id": 514,
-    "brand": "Volkswagen",
-    "family": "Tiguan III / Passat B9",
-    "model": "VW Tiguan III (CT1) / Passat Variant IX B9 (CJ5)",
-    "engine": "DXDB (1.5 eTSI, 150 л. с.) / DNPA / DNNA (2.0 TSI EA888 evo4, 204–265 л. с.)",
-    "years": "2023–н.в.",
-    "oem": "1.5 eTSI: 05E905602 | 2.0 TSI evo4: 06K905601M / 06Q905601",
-    "ngk": "1.5 eTSI: ILKER7A8EGS (95929) | 2.0 TSI: PLFER7A8EG / ILR8H8I",
-    "denso": "IXEH22TT (1.5 eTSI) / VFXEH22 (2.0 TSI)",
-    "bosch": "Уточнять по VIN (заводские платина / иридий)",
-    "thread": "Резьба M12x1.25 / M14x1.25, длина 26.5 мм, ключ 16 мм, зазор 0.7–0.8 мм",
-    "intervalNormal": "60 000 км (иридий / платина)",
-    "intervalWinter": "30 000 км (рекомендуется для -40 °C)",
-    "timing": "1.5 eTSI (EA211 evo2): ремень ГРМ | 2.0 TSI (EA888 evo4): цепь ГРМ",
-    "belts": "6PK975 / 6PK1130 (подбор по VIN)",
-    "wipers": "Tiguan III: 650 + 530 мм | Passat B9: 650 + 475 мм (Push Button 16 мм)"
-  },
-  {
-    "id": 515,
-    "brand": "Volkswagen",
-    "family": "Touran / Golf Plus / Sportsvan",
-    "model": "VW Touran I/II/III (1T1, 1T2, 1T3, 5T1) / Golf Plus V/VI (5M1, 521) / Golf Sportsvan (AM1)",
-    "engine": "BSE / BSF (1.6 MPI, 102 л. с.) / CAXA / CAVC (1.4 TSI) / CZDA (1.4 TSI EA211, 150 л. с.) / CBZB (1.2 TSI)",
-    "years": "2003–н.в.",
-    "oem": "BSE: 101000033AA | CAXA: 03C905601B | CZDA: 04E905612C",
-    "ngk": "BSE: BKUR6ET-10 | CAXA: PZFR6R (5758) | CZDA: PKER7A8EGS (95463)",
-    "denso": "BSE: K20TT / IK20TT | CAXA: VK20Y | CZDA: IXEH22TT",
-    "bosch": "Bosch FR7HE02 / Y5KPP332",
-    "thread": "BSE / CAXA: M14×19 мм (ключ 16) | CZDA (EA211): M12×26.5 мм (ключ 16)",
-    "intervalNormal": "30 000 км (никель BSE) / 60 000 км (платина/иридий TSI)",
-    "intervalWinter": "15 000 км (никель) / 30 000 км (иридий для -40 °C)",
-    "timing": "BSE: ремень 138 зуб. | CAXA: цепь | CZDA (EA211): ремень 163 зуб. (CT1167)",
-    "belts": "BSE: 6PK1045 (с конд.) | TSI: 6PK1698 / 6PK1000 (уточнять по VIN)",
-    "wipers": "Touran I/II: 700 + 700 мм (распашные! Side Pin / Push Button) | Touran III / Sportsvan: 700 + 450 мм"
-  },
-  {
-    "id": 516,
-    "brand": "Volkswagen",
-    "family": "Sharan / Routan",
-    "model": "VW Sharan I/II (7M8, 7M9, 7N1, 7N2) / Routan (7B1)",
-    "engine": "ADY / ATM (2.0, 115 л. с.) / AJH / AWC (1.8T, 150 л. с.) / CAVA / CZDA (1.4 TSI) / CCZA (2.0 TSI)",
-    "years": "1995–2022",
-    "oem": "ATM: 101000033AA | AWC: 101000063AA | CAVA: 03C905601B | CCZA: 06H905601A",
-    "ngk": "ATM: BKUR6ET-10 | AWC: PFR6Q (6458) | CAVA: PZFR6R | CCZA: PFR7S8EG (1675)",
-    "denso": "ATM/AWC: IK20TT | CAVA: VK20Y | CCZA: VK22 / IK22FTT",
-    "bosch": "Bosch FR7DPP33 / FQ5NPP332S",
-    "thread": "Резьба M14x1.25 (M12 у CZDA), длина 19/26.5 мм, ключ 16 мм",
-    "intervalNormal": "30 000 км (никель) / 60 000 км (платина / иридий)",
-    "intervalWinter": "15 000 км (никель) / 30 000 км (иридий для -40 °C)",
-    "timing": "ATM: ремень 138 зуб. | AWC 1.8T: ремень 150 зуб. (CT909) | CAVA/CCZA: цепь ГРМ | CZDA: ремень 163 зуб.",
-    "belts": "ATM/AWC: 6PK1195 / 6PK1660 (уточнять по конд.) | TSI: 6PK1115 / 6PK1698",
-    "wipers": "Sharan I: 700 + 700 мм (Side Pin / Hook) | Sharan II: 700 + 400 мм (распашные, Push Button 19 мм)"
-  },
-  {
-    "id": 517,
-    "brand": "Volkswagen",
-    "family": "Scirocco / Eos / Corrado",
-    "model": "VW Scirocco I/II/III (531, 533, 137, 138) / Eos (1F7, 1F8) / Corrado (509)",
-    "engine": "CAXA / CAVD (1.4 TSI, 122–160 л. с.) / CCZB / CDL (2.0 TSI, 200–265 л. с.) / 2E / PG (Corrado 1.8 G60 / 2.0)",
-    "years": "1987–2017",
-    "oem": "CAXA/CAVD: 03C905601B | CCZB: 06H905601A | Corrado: 101000036AA",
-    "ngk": "CAVD: PZFR6R (5758) / BKR7EIX | CCZB: PFR7S8EG (1675) | Corrado: BUR6ET / W6DPO (G60)",
-    "denso": "VK20Y (1.4 TSI) / VK22 (2.0 TSI) / K20TT",
-    "bosch": "Bosch FR6KPP332S / W6DPO (G60)",
-    "thread": "Резьба M14x1.25, длина 19 мм, ключ 16 мм (Corrado 21 мм), зазор 0.7–0.8 мм",
-    "intervalNormal": "30 000–60 000 км",
-    "intervalWinter": "20 000–30 000 км (для -40 °C)",
-    "timing": "1.4 TSI (EA111) / 2.0 TSI (EA888): цепь ГРМ | Corrado: ремень 121 зуб. (CT637)",
-    "belts": "1.4 TSI: 6PK1698 | 2.0 TSI: 6PK1115",
-    "wipers": "Scirocco III / Eos: 600 + 475 мм (Push Button 19 мм) | Corrado: 480 + 480 мм (Hook)"
-  },
-  {
-    "id": 518,
-    "brand": "Volkswagen",
-    "family": "Beetle / New Beetle",
-    "model": "VW New Beetle (9C1, 1C1, 1Y7) / Beetle II (5C1, 5C2, 5C7) / Kaefer",
-    "engine": "BFS / AVU (1.6, 102 л. с.) / AQY / AZJ (2.0, 115 л. с.) / CBZB (1.2 TSI) / CZDA (1.4 TSI) / CCZA (2.0 TSI)",
-    "years": "1998–2019",
-    "oem": "BFS/AZJ: 101000033AA | CBZB: 03F905600A | CZDA: 04E905612C",
-    "ngk": "BFS/AZJ: BKUR6ET-10 | CBZB: IZFR6P7 (97153) | CZDA: PKER7A8EGS | CCZA: PFR7S8EG",
-    "denso": "K20TT / IK20TT (атмо) / IXEH22TT (EA211)",
-    "bosch": "Bosch FR7HE02 / FR6KPP332S",
-    "thread": "M14×19 мм (атмо/EA111) | M12×26.5 мм (EA211), ключ 16 мм",
-    "intervalNormal": "30 000 км (никель) / 60 000 км (иридий)",
-    "intervalWinter": "15 000 км (никель) / 30 000 км (иридий для -40 °C)",
-    "timing": "BFS/AZJ: ремень 138 зуб. | CBZB: цепь | CZDA: ремень 163 зуб. | CCZA: цепь ГРМ",
-    "belts": "6PK1195 / 6PK1115 (уточнять по VIN и кондиционеру)",
-    "wipers": "New Beetle: 530 + 530 мм (Hook) | Beetle II (5C): 550 + 550 мм (Push Button 19 мм)"
-  },
-  {
-    "id": 519,
-    "brand": "Volkswagen",
-    "family": "Phaeton / Touareg V8 / W12",
-    "model": "VW Phaeton (3D1–3D9) / Touareg V8 & W12 (7LA, 7P5)",
-    "engine": "BGH / CHNA (3.2 / 3.6 VR6, 241–280 л. с.) / AXQ / BGH / BAR (4.2 V8, 310–350 л. с.) / BAP (6.0 W12)",
-    "years": "2002–2016",
-    "oem": "3.2/3.6: 101905622A | 4.2 V8: 101905615A / 101905621B | W12: 101905618A",
-    "ngk": "3.2/3.6: IZKR7B / ILZKR7A (1961) | 4.2 V8: BKR6EQUA / PFR7W-TG (5592) | W12: PFR6W-TG",
-    "denso": "VXUH22I (VR6) / IK20TT (4.2 V8)",
-    "bosch": "Bosch FR7KPP33U+ / YR6NI332S",
-    "thread": "Резьба M14x1.25 / M12x1.25, ключ 16 мм (комплекты 6 / 8 / 12 шт.)",
-    "intervalNormal": "60 000 км (платина / иридий)",
-    "intervalWinter": "30 000 км (для -40 °C)",
-    "timing": "Цепь ГРМ (3.2 / 3.6 / 4.2 FSI / 6.0 W12) | Ранний 4.2 MPI (AXQ): ремень 253 зуб.",
-    "belts": "Поликлиновый 6PK / 7PK (подбор строго по VIN)",
-    "wipers": "Phaeton: 600 + 550 мм (Pinch Tab / Side Pin) | Touareg: 650 + 650 мм (Pinch Tab / Push Button)"
-  },
-  {
-    "id": 520,
-    "brand": "Volkswagen",
-    "family": "Golf I–III / Jetta I–III / Vento",
-    "model": "VW Golf I/II/III (171, 191, 1G1, 1H1, 1H5) / Jetta I–III (161, 165, 1H2) / Vento (1H2)",
-    "engine": "MH / NZ (1.3, 55 л. с.) / EZ / PN (1.6, 70–75 л. с.) / RP / ABS / ADZ (1.8, 90 л. с.) / 2E / AGG (2.0, 115 л. с.)",
-    "years": "1974–2000",
-    "oem": "101000036AA / 101000005AA / 101000041AC",
-    "ngk": "BUR6ET (3172, 3-электр.) / BP6ES / BPR6ES (7822)",
-    "denso": "W20EP-U / W20EPR-U / IW20TT (иридий)",
-    "bosch": "Bosch W7DTC (3-электр.) / WR7DC+",
-    "thread": "Резьба M14x1.25, длина 19 мм, ключ 21 мм, зазор 0.7–0.8 мм",
-    "intervalNormal": "25 000–30 000 км",
-    "intervalWinter": "15 000 км (в морозы -40 °C)",
-    "timing": "1.6 / 1.8 / 2.0 (EA827): ремень ГРМ 121 зуб. × 18 мм (комплект K015016)",
-    "belts": "Клиновой 10×950 (генератор/помпа без ГУР) / 10×730 (ГУР) или поликлиновой 6PK923 / 6PK1145 (с 1993 г.)",
-    "wipers": "Golf II / Jetta II: 450 + 450 мм | Golf III / Vento: 530 + 480 мм (крючок Hook 9×3)"
-  },
-  {
-    "id": 521,
-    "brand": "Volkswagen",
-    "family": "Passat B1–B4 / Santana",
-    "model": "VW Passat B1–B4 (32, 321, 331, 312, 315, 3A2, 3A5) / Santana (327) / Quantum",
-    "engine": "EZ / RF (1.6, 72–75 л. с.) / RP / ABS / ADZ / PF / PB (1.8, 90–112 л. с.) / 2E / AGG (2.0, 115 л. с.)",
-    "years": "1973–1997",
-    "oem": "101000036AA / 101000005AA / 101000041AC",
-    "ngk": "BUR6ET (3172, 3-электр.) / BP6ES / BPR6ES",
-    "denso": "W20EP-U / W20EPR-U / IW20TT (иридий)",
-    "bosch": "Bosch W7DTC / WR7DC+",
-    "thread": "Резьба M14x1.25, длина 19 мм, ключ 21 мм, зазор 0.7–0.8 мм",
-    "intervalNormal": "25 000–30 000 км",
-    "intervalWinter": "15 000 км (в морозы -40 °C)",
-    "timing": "Ремень ГРМ 121 зуб. × 18 мм",
-    "belts": "B3/B4: клин 10×950 + 10×730 (ГУР) или 6PK923 / 6PK1145 (с ГУР и конд.)",
-    "wipers": "Passat B3 / B4: 530 + 530 мм (крючок Hook 9×3) | B1 / B2 / Santana: 450 + 450 мм (Hook)"
-  },
-  {
-    "id": 522,
-    "brand": "Volkswagen",
-    "family": "Lupo / Fox / Pointer / Gol / Up! / Virtus",
-    "model": "VW Lupo (6X1) / Fox (5Z1) / Pointer (5X1, 5X5, 5X9) / Gol / Up! (121) / Ameo / Virtus / Voyage / Parati",
-    "engine": "ALL / AUC (1.0 MPI, 50 л. с.) / CHYA (1.0 MPI, 60–75 л. с.) / AUA / BBY (1.4 16V, 75 л. с.) / BSF / CWVA (1.6)",
-    "years": "1994–н.в.",
-    "oem": "1.0/1.4: 101000033AA | Up! 1.0: 04C905616D | Pointer 1.0/1.8: 101000036AA",
-    "ngk": "1.4 16V: BKUR6ET-10 | Up! 1.0: PZKER7B8EGS | Pointer 1.8: BUR6ET",
-    "denso": "K20TT / IK20TT (1.4) / IXEH22TT (Up! / Virtus)",
-    "bosch": "Bosch FR7HE02 / WR7DC+",
-    "thread": "M14×19 мм (ключ 16/21) | M12×26.5 мм (EA211 Up! / Virtus)",
-    "intervalNormal": "30 000 км (никель) / 60 000 км (иридий)",
-    "intervalWinter": "15 000 км (никель) / 30 000 км (иридий для -40 °C)",
-    "timing": "1.4 16V: двойной ремень ГРМ 130+58 зуб. | Up!/Virtus EA211: ремень 163 зуб.",
-    "belts": "6PK875 / 6PK1070 (уточнять по наличию ГУР и кондиционера)",
-    "wipers": "Lupo / Pointer: 530 + 480 мм (Hook) | Up!: 600 + 400 мм (Push Button) | Fox: 550 + 380 мм"
-  },
-  {
-    "id": 523,
-    "brand": "Volkswagen",
-    "family": "ID.3 / ID.4 / ID.5 / ID.6 / ID.7 (EV)",
-    "model": "VW ID.3 (E11) / ID.4 / ID.4X (E21, E41) / ID.5 (E39) / ID.6X (E51) / ID.7 (ED2, ED5) / ID.Unyx",
-    "engine": "Электропривод (APP310 / APP550, 148–340 л. с., электромобиль)",
-    "years": "2019–н.в.",
-    "oem": "Не применяются (электромобиль — без ДВС)",
-    "ngk": "Не применяются",
-    "denso": "Не применяются",
-    "bosch": "Не применяются",
-    "thread": "Свечи зажигания не используются",
-    "intervalNormal": "ТО: салонный фильтр (HEPA) раз в 20 000–30 000 км, тормозная жидкость раз в 2 года",
-    "intervalWinter": "ХМАО (-40 °C): контроль 12V АКБ, редукторного масла и состояния щёток",
-    "timing": "Ремень и цепь ГРМ отсутствуют (одноступенчатый редуктор электромотора)",
-    "belts": "Приводные ремни отсутствуют (электрический компрессор климата и тепловой насос)",
-    "wipers": "ID.3: 750 + 750 мм («бабочка», узкая кнопка 16 мм) | ID.4 / ID.5: 700 + 450 мм (16 мм) | ID.6X: 700 + 430 мм (16 мм) | Задний ID.3/ID.4: 280 мм"
-  },
-  {
-    "id": 524,
+    "id": 535,
     "brand": "Belgee / Geely",
     "family": "Geely Monjaro / Tugella / Knewstar 001",
     "model": "Geely Monjaro (KX11) / Tugella (FY11) / Knewstar 001 / Preface (2.0T)",
@@ -9432,7 +9630,7 @@
     "wipers": "Monjaro: 600 + 450 мм (или 650 + 500 мм) | Tugella: 600 + 450/480 мм (кнопка Push Button 16 мм)"
   },
   {
-    "id": 525,
+    "id": 536,
     "brand": "Belgee / Geely",
     "family": "Geely Coolray New / Cityray / Atlas New",
     "model": "Geely Coolray рестайлинг (4 цил.) / Cityray / Atlas New 1.5T",
@@ -9450,7 +9648,7 @@
     "wipers": "Coolray New: 600 + 450 мм (Pinch Tab / Push Button) | Atlas New: 650 + 450 мм"
   },
   {
-    "id": 526,
+    "id": 537,
     "brand": "Belgee / Geely",
     "family": "Geely Atlas (NL-3) / Emgrand X7",
     "model": "Geely Atlas I (NL-3) / Emgrand X7 (2.4 атм. / 1.8T / 2.0)",
@@ -9468,7 +9666,7 @@
     "wipers": "Atlas NL-3: 600 + 430 мм (боковой штырь Side Pin 22 мм) | Emgrand X7: 600 + 400 мм (Hook)"
   },
   {
-    "id": 527,
+    "id": 538,
     "brand": "Haval",
     "family": "Haval H9",
     "model": "Haval H9 I / II (2.0T бензин / 2.0D дизель, рамный 4WD)",
@@ -9486,7 +9684,7 @@
     "wipers": "Передние: 600 + 480 мм (или 500 мм, AeroClip / Hook в зависимости от года) | Задний: 300 мм"
   },
   {
-    "id": 528,
+    "id": 539,
     "brand": "Haval",
     "family": "Haval H6 / H5 / Hover",
     "model": "Haval H6 (I/II) / H5 / Great Wall Hover H3 / H5",
@@ -9504,7 +9702,7 @@
     "wipers": "H6 / H5 / Hover: 600 + 450 мм (крючок Hook 9×3, у H6 II Pinch Tab)"
   },
   {
-    "id": 529,
+    "id": 540,
     "brand": "Chery / Tenet",
     "family": "Chery Tiggo T11 / 2 / 3 / 5",
     "model": "Chery Tiggo (T11) / Tiggo 2 / Tiggo 3 / Tiggo 5 (1.5 / 1.6 / 1.8 / 2.0)",
@@ -9522,7 +9720,7 @@
     "wipers": "Tiggo T11 / 3 / 5: 550 + 480 мм (или 550 + 450 мм, крючок Hook 9×3) | Tiggo 2: 550 + 400 мм"
   },
   {
-    "id": 530,
+    "id": 541,
     "brand": "Lexus",
     "family": "Lexus NX 200 / 250 / 300h",
     "model": "Lexus NX 200 / NX 250 / NX 300h (AZ10 / AZ20)",
@@ -9540,7 +9738,7 @@
     "wipers": "Передние: 650 + 400 мм (крючок Hook / на AZ20 DNTL 1.1) | Задний: 300 мм"
   },
   {
-    "id": 531,
+    "id": 542,
     "brand": "Lexus",
     "family": "Lexus ES / IS",
     "model": "Lexus ES 200 / ES 250 / ES 350 / IS 250",
@@ -9558,7 +9756,7 @@
     "wipers": "ES (XV60/XZ10): 650 + 450 мм (Hook / DNTL 1.1) | IS 250: 550 + 500 мм (Hook)"
   },
   {
-    "id": 532,
+    "id": 543,
     "brand": "Lexus",
     "family": "Lexus GX 460 / GX 470",
     "model": "Lexus GX 460 (J150) / GX 470 (J120)",
@@ -9576,7 +9774,7 @@
     "wipers": "GX 460: 650 + 500/550 мм (Hook 9×3) | GX 470: 550 + 530 мм (Hook 9×3)"
   },
   {
-    "id": 533,
+    "id": 544,
     "brand": "Lexus",
     "family": "Lexus LX 570 / LX 470 / LX 450d",
     "model": "Lexus LX 570 / LX 450d (J200) / LX 470 (J100)",
@@ -9594,7 +9792,7 @@
     "wipers": "LX 570 / 450d: 800 + 550 мм (Hook / DNTL 1.1 с 2015 г.) | LX 470: 600 + 550 мм (Hook)"
   },
   {
-    "id": 534,
+    "id": 545,
     "brand": "Subaru",
     "family": "Forester SF / SG",
     "model": "Subaru Forester I/II (SF / SG) 2.0 / 2.5 / Turbo (поставки РФ и Япония)",
@@ -9612,7 +9810,7 @@
     "wipers": "Передние: 550 + 480 мм (или 550 + 450 мм, крючок Hook 9×3) | Задний: 350 / 380 мм"
   },
   {
-    "id": 535,
+    "id": 546,
     "brand": "Subaru",
     "family": "Impreza GD / Legacy BL / Outback BP",
     "model": "Subaru Impreza (GC/GD/GG) / Legacy & Outback (BE/BH/BL/BP) 1.5–3.0",
@@ -9630,7 +9828,7 @@
     "wipers": "Impreza GD: 550 + 430 мм (Hook) | Legacy/Outback BL/BP: 600 + 450 мм (Hook)"
   },
   {
-    "id": 536,
+    "id": 547,
     "brand": "Volvo",
     "family": "Volvo S40 II / V50 / C30",
     "model": "Volvo S40 II / V50 / C30 (1.6 / 1.8 / 2.0 / 2.4 / T5, РФ и Европа)",
@@ -9648,7 +9846,7 @@
     "wipers": "Передние: 650 + 500 мм (кнопка Push Button 19 мм / до 2006 Side Pin)"
   },
   {
-    "id": 537,
+    "id": 548,
     "brand": "Volvo",
     "family": "Volvo XC40",
     "model": "Volvo XC40 (T3 / T4 / T5 / D3 / D4, РФ и Европа)",
@@ -9666,7 +9864,7 @@
     "wipers": "Передние: 600 + 500 мм (боковой штырь Side Pin / Pinch Tab)"
   },
   {
-    "id": 538,
+    "id": 549,
     "brand": "Nissan",
     "family": "Juke (F15) Turbo",
     "model": "Nissan Juke (F15) 1.6 DIG-T (турбо)",
@@ -9684,7 +9882,7 @@
     "wipers": "Передние: 550 + 350 мм (или 600 + 350 мм, крючок Hook 9×3) | Задний: 300 мм"
   },
   {
-    "id": 539,
+    "id": 550,
     "brand": "Nissan",
     "family": "Qashqai / X-Trail 1.6 dCi",
     "model": "Nissan Qashqai II (J11) / X-Trail III (T32) 1.6 dCi (дизель РФ)",
@@ -9702,7 +9900,7 @@
     "wipers": "Qashqai J11 / X-Trail T32: 650 + 425/400 мм (крючок Hook 9×3)"
   },
   {
-    "id": 540,
+    "id": 551,
     "brand": "Nissan",
     "family": "Micra / Note",
     "model": "Nissan Micra (K12 / K13) / Note (E11 / E12) 1.2 / 1.4",
@@ -9720,7 +9918,7 @@
     "wipers": "Micra K12: 530 + 450 мм (Hook) | Micra K13: 530 + 350 мм | Note E11/E12: 600 + 350 мм (Hook)"
   },
   {
-    "id": 541,
+    "id": 552,
     "brand": "Nissan",
     "family": "Maxima QX / Cefiro",
     "model": "Nissan Maxima QX (A32 / A33) / Cefiro 2.0 / 3.0 V6",
@@ -9738,7 +9936,7 @@
     "wipers": "Передние: 650 + 430 мм (или 600 + 450 мм, крючок Hook 9×3)"
   },
   {
-    "id": 542,
+    "id": 553,
     "brand": "Nissan",
     "family": "Sunny / Almera N15 / Bluebird Sylphy",
     "model": "Nissan Almera (N15) / Sunny (B14 / B15) / Bluebird Sylphy (G10)",
@@ -9756,7 +9954,7 @@
     "wipers": "Передние: 530 + 450 мм (Almera N15) / 550 + 400 мм (Sunny B15 / Sylphy, крючок Hook 9×3)"
   },
   {
-    "id": 543,
+    "id": 554,
     "brand": "Toyota",
     "family": "Land Cruiser 300",
     "model": "Toyota Land Cruiser 300 (J300) 3.5 V6 Twin-Turbo / 3.3 D-4D",
@@ -9774,7 +9972,7 @@
     "wipers": "Передние: 600 + 550 мм (крючок Hook 9×3) | Задний: 300 мм"
   },
   {
-    "id": 544,
+    "id": 555,
     "brand": "Toyota",
     "family": "Land Cruiser Prado 250",
     "model": "Toyota Land Cruiser Prado 250 (J250) 2.4T / 2.7 / 2.8 D-4D",
@@ -9792,7 +9990,7 @@
     "wipers": "Передние: 600 + 550 мм (крючок Hook 9×3)"
   },
   {
-    "id": 545,
+    "id": 556,
     "brand": "Toyota",
     "family": "Land Cruiser 80 / 105",
     "model": "Toyota Land Cruiser 80 / 105 (4.5 бензин / 4.2 дизель)",
@@ -9810,7 +10008,7 @@
     "wipers": "Передние: 450 + 450 мм (LC 80 / 105, крючок Hook 9×3)"
   },
   {
-    "id": 546,
+    "id": 557,
     "brand": "Toyota",
     "family": "RAV4 I / Corolla E100 / Avensis I",
     "model": "Toyota RAV4 I (XA10) / Corolla (E100) / Avensis I (T220)",
@@ -9828,7 +10026,7 @@
     "wipers": "RAV4 XA10: 500 + 450 мм | Corolla E100: 500 + 450 мм | Avensis T220: 530 + 450 мм (Hook)"
   },
   {
-    "id": 547,
+    "id": 558,
     "brand": "Toyota",
     "family": "Corolla / C-HR / Harrier Hybrid & Dynamic Force",
     "model": "Toyota Corolla XII (E210) / C-HR / Harrier IV (XU80) 1.8 Hybrid / 2.0 / 2.5",
@@ -9846,7 +10044,7 @@
     "wipers": "Corolla E210 / Harrier XU80: 650 + 400 мм (Hook / DNTL 1.1) | C-HR: 650 + 400 мм (Hook)"
   },
   {
-    "id": 548,
+    "id": 559,
     "brand": "KIA",
     "family": "KIA Sportage II / Carens / Magentis",
     "model": "KIA Sportage II (KM) / Carens II/III (UN) / Magentis (MG) 2.0 / 2.7 V6",
@@ -9864,7 +10062,7 @@
     "wipers": "Sportage KM: 600 + 400 мм (Hook) | Carens UN: 650 + 400 мм | Magentis MG: 600 + 450 мм (Hook)"
   },
   {
-    "id": 549,
+    "id": 560,
     "brand": "KIA",
     "family": "KIA Cerato I / Ceed T-GDI",
     "model": "KIA Cerato I (LD) 1.6 / 2.0 / KIA Ceed & Seltos 1.4 / 1.6 T-GDI",
@@ -9882,7 +10080,7 @@
     "wipers": "Cerato LD: 600 + 400 мм (Hook) | Ceed CD/JD: 650 + 400/350 мм (Hook)"
   },
   {
-    "id": 550,
+    "id": 561,
     "brand": "KIA",
     "family": "KIA Sorento I / Carnival II",
     "model": "KIA Sorento I (BL) 2.4 / 3.5 V6 / 2.5 CRDi / KIA Carnival II (VQ)",
@@ -9900,7 +10098,7 @@
     "wipers": "Sorento BL: 600 + 450 мм (Hook) | Carnival VQ: 650 + 450 мм (Hook)"
   },
   {
-    "id": 551,
+    "id": 562,
     "brand": "Hyundai",
     "family": "Hyundai Santa Fe I / II",
     "model": "Hyundai Santa Fe I (SM) / II (CM) 2.0 / 2.4 / 2.7 V6 / 2.2 CRDi",
@@ -9918,7 +10116,7 @@
     "wipers": "Santa Fe SM: 550 + 500 мм (Hook) | Santa Fe CM: 600 + 450 мм (Hook)"
   },
   {
-    "id": 552,
+    "id": 563,
     "brand": "Hyundai",
     "family": "Hyundai Elantra III / IV / Accent II",
     "model": "Hyundai Accent II (LC) / Elantra III (XD) / Elantra IV (HD) 1.5 / 1.6 / 2.0",
@@ -9936,7 +10134,7 @@
     "wipers": "Accent LC: 500 + 450 мм (Hook) | Elantra XD: 500 + 450 мм | Elantra HD: 600 + 450 мм (Hook)"
   },
   {
-    "id": 553,
+    "id": 564,
     "brand": "Hyundai",
     "family": "Hyundai Grand Starex (H-1) / T-GDI",
     "model": "Hyundai Grand Starex (H-1) 2.5 CRDi / Hyundai Tucson & Elantra 1.6 T-GDI",
@@ -9954,7 +10152,7 @@
     "wipers": "Grand Starex H-1: 600 + 500 мм (Hook 9×3) | Задний: 350 мм"
   },
   {
-    "id": 554,
+    "id": 565,
     "brand": "Renault",
     "family": "Renault Kangoo / Scenic",
     "model": "Renault Kangoo I/II / Scenic I/II/III 1.4 / 1.6 / 2.0",
@@ -9972,7 +10170,7 @@
     "wipers": "Kangoo I: 500 + 500 мм (Hook) | Kangoo II: 600 + 550 мм (Bayonet) | Scenic II/III: 650 + 550 мм (Bayonet) / 750 + 650 мм (Scenic III)"
   },
   {
-    "id": 555,
+    "id": 566,
     "brand": "Renault",
     "family": "Renault Trafic / Master",
     "model": "Renault Trafic II/III / Master II/III (1.6 / 2.0 / 2.3 / 2.5 dCi, коммерческие РФ)",
@@ -9990,7 +10188,7 @@
     "wipers": "Trafic II/III: 600 + 530 мм (или 650 + 500 мм, Hook) | Master II/III: 600 + 600 мм / 650 + 650 мм (Hook)"
   },
   {
-    "id": 556,
+    "id": 567,
     "brand": "Nissan",
     "family": "Qashqai III (J12)",
     "model": "Nissan Qashqai III (J12) / Rogue Sport (J11US)",
@@ -10008,7 +10206,7 @@
     "wipers": "Передние: 600 + 450 мм (или 475 мм, кнопка Push Button 16 мм) | Задний: 300 мм"
   },
   {
-    "id": 557,
+    "id": 568,
     "brand": "Nissan",
     "family": "X-Trail IV (T33) / Rogue III",
     "model": "Nissan X-Trail IV (T33) / Rogue III (T33)",
@@ -10026,7 +10224,7 @@
     "wipers": "Передние: 650 + 425/450 мм (Push Button / Hook в зависимости от рынка) | Задний: 300 мм"
   },
   {
-    "id": 558,
+    "id": 569,
     "brand": "Nissan",
     "family": "Juke II / Kicks / Magnite",
     "model": "Nissan Juke II (F16) / Kicks (P15, P16) / Magnite",
@@ -10044,7 +10242,7 @@
     "wipers": "Juke F16: 650 + 400 мм (Push Button) | Kicks P15: 650 + 400 мм (Hook 9×3)"
   },
   {
-    "id": 559,
+    "id": 570,
     "brand": "Nissan",
     "family": "Note II / III / Aura e-POWER",
     "model": "Nissan Note II (E12) / Note III (E13) / Aura (E13) / e-POWER",
@@ -10062,7 +10260,7 @@
     "wipers": "Note E12: 600 + 350 мм (Hook 9×3) | Note E13 / Aura: 650 + 325 мм (Push Button / Hook)"
   },
   {
-    "id": 560,
+    "id": 571,
     "brand": "Nissan",
     "family": "Serena V / VI / Lafesta",
     "model": "Nissan Serena V (C27) / Serena VI (C28) / Lafesta II (B35)",
@@ -10080,7 +10278,7 @@
     "wipers": "Serena C27/C28: 700 + 350 мм (Hook / Push Button) | Lafesta B35: 650 + 400 мм"
   },
   {
-    "id": 561,
+    "id": 572,
     "brand": "Nissan",
     "family": "AD / Wingroad / Cube / Livina",
     "model": "Nissan AD IV (VY12) / Wingroad III (Y12) / Cube III (Z12) / Livina (L10)",
@@ -10098,7 +10296,7 @@
     "wipers": "AD / Wingroad Y12: 600 + 350 мм (Hook) | Cube Z12: 500 + 450 мм (Hook) | Livina: 600 + 350 мм"
   },
   {
-    "id": 562,
+    "id": 573,
     "brand": "Nissan",
     "family": "Sylphy / Almera N17 / Pulsar / Versa",
     "model": "Nissan Bluebird Sylphy II (G11) / Sylphy (B17/B18) / Almera IV (N17) / Versa / Pulsar (C13)",
@@ -10116,7 +10314,7 @@
     "wipers": "Sylphy G11/B17: 650 + 400 мм (Hook) | Almera N17 / Versa: 550 + 400 мм (Hook) | Pulsar C13: 650 + 350 мм"
   },
   {
-    "id": 563,
+    "id": 574,
     "brand": "Nissan",
     "family": "Altima / Sentra VIII / Teana IV / Maxima VII",
     "model": "Nissan Altima V/VI (L33, L34) / Sentra VIII/IX (B18X, B19X) / Teana IV (L34) / Maxima VII (A36)",
@@ -10134,7 +10332,7 @@
     "wipers": "Altima / Teana L33/L34: 700 + 400 мм (Hook) | Sentra B18: 650 + 400 мм (Hook) | Maxima A36: 700 + 430 мм"
   },
   {
-    "id": 564,
+    "id": 575,
     "brand": "Nissan",
     "family": "Murano IV / Pathfinder V / Armada / Elgrand",
     "model": "Nissan Murano IV (Z53) / Pathfinder V (R53) / Armada II (Y62) / Elgrand III / Quest IV (E52)",
@@ -10152,7 +10350,7 @@
     "wipers": "Pathfinder R53 / Armada Y62: 650 + 450/400 мм (Hook) | Elgrand / Quest E52: 700 + 400 мм"
   },
   {
-    "id": 565,
+    "id": 576,
     "brand": "Nissan",
     "family": "Navara / Terra / NP300 / Frontier / Titan",
     "model": "Nissan Navara IV (D23) / Terra (JD23) / NP300 (D22) / Frontier (D40/D41) / Titan II (A61) / Xterra (N50)",
@@ -10170,7 +10368,7 @@
     "wipers": "Navara D23 / Terra: 600 + 450 мм (Hook) | NP300 D22: 480 + 480 мм | Frontier / Titan: 600 + 450/550 мм"
   },
   {
-    "id": 566,
+    "id": 577,
     "brand": "Nissan",
     "family": "Dayz / Roox / Moco / Pixo (Kei)",
     "model": "Nissan Dayz (B21W) / Dayz Roox (B21A) / Roox II / Moco III (MG33S) / Pixo (UA0)",
@@ -10188,7 +10386,7 @@
     "wipers": "Dayz B21W / Roox: 600 + 330 мм (крючок Hook 9×3) | Задний: 300 мм"
   },
   {
-    "id": 567,
+    "id": 578,
     "brand": "Nissan",
     "family": "GT-R / 370Z",
     "model": "Nissan GT-R (R35) / 370Z (Z34 купе, родстер) / Fairlady Z",
@@ -10206,7 +10404,7 @@
     "wipers": "GT-R R35: 550 + 500 мм (Hook) | 370Z Z34: 530 + 480 мм (Hook 9×3)"
   },
   {
-    "id": 568,
+    "id": 579,
     "brand": "Nissan",
     "family": "Skyline XIII / Fuga II / Cima V",
     "model": "Nissan Skyline XIII (V37) / Fuga II (Y51) / Cima V (Y51)",
@@ -10224,7 +10422,7 @@
     "wipers": "Skyline V37: 650 + 400 мм (Hook) | Fuga / Cima Y51: 650 + 480 мм (Hook)"
   },
   {
-    "id": 569,
+    "id": 580,
     "brand": "Nissan",
     "family": "Leaf II / Ariya / Sakura (EV)",
     "model": "Nissan Leaf II (ZE1) / Ariya (FE0) / Sakura (EV)",
@@ -10242,7 +10440,7 @@
     "wipers": "Leaf ZE1: 650 + 400 мм (крючок Hook 9×3, задний 350 мм) | Ariya FE0: 650 + 450 мм (Hook 9×3)"
   },
   {
-    "id": 570,
+    "id": 581,
     "brand": "Suzuki",
     "family": "Grand Vitara II (JT)",
     "model": "Suzuki Grand Vitara II (JT) 1.6 / 2.0 (поставки РФ и Япония)",
@@ -10260,7 +10458,7 @@
     "wipers": "Передние: 480 + 450 мм (или 500 + 450 мм, крючок Hook 9×3) | Задний: 280 / 300 мм"
   },
   {
-    "id": 571,
+    "id": 582,
     "brand": "Suzuki",
     "family": "Grand Vitara II (JT)",
     "model": "Suzuki Grand Vitara II (JT) 2.4 / 2.7 / 3.2 V6 (поставки РФ и США)",
@@ -10278,7 +10476,7 @@
     "wipers": "Передние: 480 + 450 мм (крючок Hook 9×3) | Задний: 280 / 300 мм"
   },
   {
-    "id": 572,
+    "id": 583,
     "brand": "Suzuki",
     "family": "Grand Vitara I (FT/GT) / XL-7",
     "model": "Suzuki Grand Vitara I (FT, GT) / XL-7 (TX, TY) / Escudo I/II",
@@ -10296,7 +10494,7 @@
     "wipers": "Передние: 480 + 480 мм (или 480 + 450 мм, крючок Hook 9×3)"
   },
   {
-    "id": 573,
+    "id": 584,
     "brand": "Suzuki",
     "family": "Vitara (LY) / Escudo IV",
     "model": "Suzuki Vitara (LY) / Escudo IV (LY) 1.6 / 1.4 Boosterjet",
@@ -10314,7 +10512,7 @@
     "wipers": "Передние: 650 + 350 мм (или 600 + 400 мм, крючок Hook 9×3) | Задний: 250 мм"
   },
   {
-    "id": 574,
+    "id": 585,
     "brand": "Suzuki",
     "family": "SX4 I (GY / EY)",
     "model": "Suzuki SX4 I (GY седан / EY хэтчбек) 1.6 / 2.0",
@@ -10332,7 +10530,7 @@
     "wipers": "Передние: 600 + 350 мм (или 650 + 350 мм, крючок Hook 9×3) | Задний: 250 мм"
   },
   {
-    "id": 575,
+    "id": 586,
     "brand": "Suzuki",
     "family": "SX4 II (JY) / S-Cross",
     "model": "Suzuki SX4 II (JY) / S-Cross (1.6 / 1.4 Boosterjet / 1.0T)",
@@ -10350,7 +10548,7 @@
     "wipers": "Передние: 650 + 350 мм (или 380 мм, крючок Hook 9×3) | Задний: 250 мм"
   },
   {
-    "id": 576,
+    "id": 587,
     "brand": "Suzuki",
     "family": "Jimny III (FJ / JB43)",
     "model": "Suzuki Jimny III (FJ / JB43 / JB33) 1.3 / 0.66T",
@@ -10368,7 +10566,7 @@
     "wipers": "Передние: 450 + 400 мм (крючок Hook 9×3) | Задний: 300 мм"
   },
   {
-    "id": 577,
+    "id": 588,
     "brand": "Suzuki",
     "family": "Jimny IV (GJ / JB74)",
     "model": "Suzuki Jimny IV (GJ / JB74 / JB64)",
@@ -10386,7 +10584,7 @@
     "wipers": "Передние: 450 + 300/330 мм (крючок Hook 9×3) | Задний: 280 мм"
   },
   {
-    "id": 578,
+    "id": 589,
     "brand": "Suzuki",
     "family": "Swift IV–VII",
     "model": "Suzuki Swift IV / V / VI / VII (ZC, ZD, AZ) 1.2 / 1.3 / 1.4T / 1.5",
@@ -10404,7 +10602,7 @@
     "wipers": "Swift ZC/ZD: 530 + 450 мм (Hook) | Swift AZ (с 2016): 500 + 450 мм (Hook 9×3)"
   },
   {
-    "id": 579,
+    "id": 590,
     "brand": "Suzuki",
     "family": "Liana / Baleno / Ignis / Splash / Celerio",
     "model": "Suzuki Liana (ER) / Baleno (EG, EW, WB) / Ignis (FH, MH, MF) / Splash / Celerio / Ciaz",
@@ -10422,7 +10620,7 @@
     "wipers": "Liana: 550 + 450 мм (Hook) | Ignis: 480 + 450 мм | Splash / Baleno II: 550 + 400 мм (Hook)"
   },
   {
-    "id": 580,
+    "id": 591,
     "brand": "Suzuki",
     "family": "Wagon R / Solio / Hustler / Alto / Ertiga / Across",
     "model": "Suzuki Wagon R / Solio / Hustler / Spacia / Alto / Every / Ertiga / Fronx / Grand Vitara III / Across / Swace",
