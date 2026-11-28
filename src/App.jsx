@@ -29,6 +29,7 @@ import {
   decodeVinWithNhtsa,
   carMatchesYear,
 } from './utils/vinDecoder';
+import { scoreCarMatch } from './utils/smartSearch';
 
 // The detail modal + blueprint diagrams are by far the heaviest part of the app
 // and are only needed once a card is opened, so they load in their own chunk.
@@ -89,6 +90,7 @@ export default function App() {
   const [selectedBrand, setSelectedBrand] = useState(() => initialParams.get('brand') || '');
   const [selectedFamily, setSelectedFamily] = useState(() => initialParams.get('family') || '');
   const [selectedEngine, setSelectedEngine] = useState(() => initialParams.get('engine') || '');
+  const [selectedYear, setSelectedYear] = useState(() => initialParams.get('year') || '');
   const [searchQuery, setSearchQuery] = useState(() => initialParams.get('q') || '');
   const deferredQuery = useDeferredValue(searchQuery);
   const [activeQuickFilter, setActiveQuickFilter] = useState(() => {
@@ -98,6 +100,11 @@ export default function App() {
   const [viewMode, setViewMode] = useState(() => (initialParams.get('view') === 'table' ? 'table' : 'grid')); // 'grid' | 'table'
   
   const [selectedCar, setSelectedCar] = useState(null);
+  const [selectedCarTab, setSelectedCarTab] = useState('plugs');
+  const handleSelectCar = useCallback((car, tab = 'plugs') => {
+    setSelectedCarTab(tab);
+    setSelectedCar(car);
+  }, []);
   const [compareList, setCompareList] = useState([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
@@ -197,18 +204,19 @@ export default function App() {
     if (selectedBrand) params.set('brand', selectedBrand);
     if (selectedFamily) params.set('family', selectedFamily);
     if (selectedEngine) params.set('engine', selectedEngine);
+    if (selectedYear) params.set('year', selectedYear);
     if (searchQuery.trim()) params.set('q', searchQuery.trim());
     if (activeQuickFilter !== 'all') params.set('filter', activeQuickFilter);
     if (viewMode !== 'grid') params.set('view', viewMode);
     const qs = params.toString();
     const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
     window.history.replaceState(null, '', nextUrl);
-  }, [selectedBrand, selectedFamily, selectedEngine, searchQuery, activeQuickFilter, viewMode]);
+  }, [selectedBrand, selectedFamily, selectedEngine, selectedYear, searchQuery, activeQuickFilter, viewMode]);
 
   // Reset pagination when search or filters change
   useEffect(() => {
     setVisibleCount(CARS_PER_PAGE);
-  }, [selectedBrand, selectedFamily, selectedEngine, searchQuery, activeQuickFilter]);
+  }, [selectedBrand, selectedFamily, selectedEngine, selectedYear, searchQuery, activeQuickFilter]);
 
   // Toast notification state
   const [toastMessage, setToastMessage] = useState('');
@@ -247,7 +255,7 @@ export default function App() {
     return Array.from(new Set(list)).sort();
   }, [carsData, selectedBrand]);
 
-  // Unique Engines for selected Brand & Family
+  // Unique Engines for selected Brand, Family & optional Year
   const engines = useMemo(() => {
     let list = carsData;
     if (selectedBrand) {
@@ -256,20 +264,28 @@ export default function App() {
     if (selectedFamily) {
       list = list.filter((c) => (c.family || c.model) === selectedFamily);
     }
+    if (/^\d{4}$/.test(selectedYear)) {
+      const y = parseInt(selectedYear, 10);
+      list = list.filter((c) => carMatchesYear(c.years, y) || (c.years || '').includes(selectedYear));
+    }
     const engSet = new Set(list.map((c) => c.engine).filter(Boolean));
     return Array.from(engSet).sort();
-  }, [selectedBrand, selectedFamily]);
+  }, [carsData, selectedBrand, selectedFamily, selectedYear]);
 
   // Filtered cars logic.
-  // The query is deferred: the input stays instant while the 275-item grid
+  // The query is deferred: the input stays instant while the grid
   // re-renders at a lower priority, so typing never drops frames.
   const filteredCars = useMemo(() => {
     const q = deferredQuery.toLowerCase().trim();
+    const yearFilterNum = /^\d{4}$/.test(selectedYear) ? parseInt(selectedYear, 10) : null;
 
     let list = carsData.filter((car) => {
       if (selectedBrand && car.brand !== selectedBrand) return false;
       if (selectedFamily && (car.family || car.model) !== selectedFamily) return false;
       if (selectedEngine && car.engine !== selectedEngine) return false;
+      if (yearFilterNum && !carMatchesYear(car.years, yearFilterNum) && !(car.years || '').includes(selectedYear)) {
+        return false;
+      }
 
       // Smart technical filters
       if (activeQuickFilter === 'chain') {
@@ -291,24 +307,9 @@ export default function App() {
         return true;
       }
 
-      // Regular text search query across all technical attributes
-      if (q) {
-        const fullText = `
-          ${car.brand} 
-          ${car.family} 
-          ${car.model} 
-          ${car.engine} 
-          ${car.years} 
-          ${car.oem} 
-          ${car.ngk} 
-          ${car.denso} 
-          ${car.bosch} 
-          ${car.timing} 
-          ${car.belts} 
-          ${car.wipers}
-        `.toLowerCase();
-
-        if (!fullText.includes(q)) return false;
+      // Smart multi-token & colloquial + year text search
+      if (q && scoreCarMatch(car, q) === 0) {
+        return false;
       }
 
       return true;
@@ -337,7 +338,7 @@ export default function App() {
     }
 
     return list;
-  }, [carsData, selectedBrand, selectedFamily, selectedEngine, deferredQuery, activeQuickFilter, isVinSearch, vinInfo]);
+  }, [carsData, selectedBrand, selectedFamily, selectedEngine, selectedYear, deferredQuery, activeQuickFilter, isVinSearch, vinInfo]);
 
   const handleSort = useCallback((key) => {
     setSortConfig((prev) => {
@@ -385,6 +386,7 @@ export default function App() {
     setSelectedBrand('');
     setSelectedFamily('');
     setSelectedEngine('');
+    setSelectedYear('');
     setSearchQuery('');
     setActiveQuickFilter('all');
     showToast('Фильтры сброшены');
@@ -420,7 +422,7 @@ export default function App() {
   };
 
   const hasActiveFilters = Boolean(
-    selectedBrand || selectedFamily || selectedEngine || searchQuery || activeQuickFilter !== 'all'
+    selectedBrand || selectedFamily || selectedEngine || selectedYear || searchQuery || activeQuickFilter !== 'all'
   );
 
   return (
@@ -456,7 +458,7 @@ export default function App() {
         setSelectedBrand={setSelectedBrand}
         brands={brands}
         carsData={carsData}
-        onSelectCar={setSelectedCar}
+        onSelectCar={handleSelectCar}
         totalCars={carsData.length}
         filteredCount={filteredCars.length}
       />
@@ -475,6 +477,8 @@ export default function App() {
           setSelectedFamily={setSelectedFamily}
           selectedEngine={selectedEngine}
           setSelectedEngine={setSelectedEngine}
+          selectedYear={selectedYear}
+          setSelectedYear={setSelectedYear}
           activeQuickFilter={activeQuickFilter}
           setActiveQuickFilter={setActiveQuickFilter}
           resetFilters={resetFilters}
@@ -497,7 +501,7 @@ export default function App() {
           <QuickResultBanner
             car={filteredCars[0]}
             winterMode={winterMode}
-            onOpenModal={setSelectedCar}
+            onOpenModal={handleSelectCar}
             onCopyClient={copyToClipboard}
           />
         )}
@@ -562,7 +566,7 @@ export default function App() {
                 <CarCard
                   key={car.id}
                   car={car}
-                  onSelectCar={setSelectedCar}
+                  onSelectCar={handleSelectCar}
                   onToggleCompare={handleToggleCompare}
                   isCompared={comparedIds.has(car.id)}
                   winterMode={winterMode}
@@ -627,6 +631,7 @@ export default function App() {
       <Suspense fallback={null}>
         <CarDetailModal
           car={selectedCar}
+          initialTab={selectedCarTab}
           onClose={() => setSelectedCar(null)}
           onCopyText={copyToClipboard}
           winterMode={winterMode}

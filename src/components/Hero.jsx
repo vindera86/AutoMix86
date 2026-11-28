@@ -8,6 +8,7 @@ import {
   CornerDownLeft
 } from 'lucide-react';
 import { highlightMatch } from '../utils/highlightMatch';
+import { scoreCarMatch, formatCarTitle } from '../utils/smartSearch';
 
 export default function Hero({ 
   searchQuery, 
@@ -59,21 +60,10 @@ export default function Hero({
       }
     }
 
-    // 2) Scored matching car entries (top 7)
+    // 2) Scored matching car entries (top 7) using smart colloquial + year search
     const scored = [];
     for (const car of carsData) {
-      const brandL = (car.brand || '').toLowerCase();
-      const familyL = (car.family || '').toLowerCase();
-      const modelL = (car.model || '').toLowerCase();
-      const engineL = (car.engine || '').toLowerCase();
-      const partsL = `${car.oem || ''} ${car.ngk || ''} ${car.denso || ''} ${car.bosch || ''}`.toLowerCase();
-
-      let score = 0;
-      if (brandL.startsWith(q) || modelL.startsWith(q) || familyL.startsWith(q)) score = 4;
-      else if (brandL.includes(q) || familyL.includes(q) || modelL.includes(q)) score = 3;
-      else if (engineL.includes(q)) score = 2;
-      else if (partsL.includes(q)) score = 1;
-
+      const score = scoreCarMatch(car, q);
       if (score > 0) {
         scored.push({ car, score });
       }
@@ -180,7 +170,7 @@ export default function Hero({
                 setIsDropdownOpen(true);
               }}
               onKeyDown={handleKeyDown}
-              placeholder="Марка, модель, ДВС, артикул, VIN или кузов..."
+              placeholder="Например: буханка 2010, семёрка, веста 1.6, артикул или VIN..."
               aria-label="Поиск по маркам, моделям, двигателям, артикулам и VIN"
               aria-expanded={showSuggestions}
               aria-autocomplete="list"
@@ -269,7 +259,7 @@ export default function Hero({
                                   {highlightMatch(car.brand, searchQuery)}
                                 </span>
                                 <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
-                                  {highlightMatch(car.model, searchQuery)}
+                                  {highlightMatch(formatCarTitle(car), searchQuery)}
                                 </span>
                               </div>
                               <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-400 truncate">

@@ -6,11 +6,13 @@ import {
   Car, 
   Cpu, 
   Calendar,
+  Wrench,
   SlidersHorizontal,
   Link2,
   Sparkles,
   FileSearch,
-  Check
+  Check,
+  X
 } from 'lucide-react';
 
 export default function FilterBar({
@@ -23,6 +25,8 @@ export default function FilterBar({
   setSelectedFamily,
   selectedEngine,
   setSelectedEngine,
+  selectedYear,
+  setSelectedYear,
   activeQuickFilter,
   setActiveQuickFilter,
   resetFilters,
@@ -105,8 +109,8 @@ export default function FilterBar({
           </div>
         </div>
 
-        {/* 3 Step Selectors Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+        {/* 4 Step Selectors Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
           
           {/* Step 1: Brand (Alphabetical with letter headers & dividers) */}
           <div className="flex flex-col gap-1.5" ref={brandDropdownRef}>
@@ -230,7 +234,7 @@ export default function FilterBar({
           {/* Step 3: Engine */}
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-amberGold-400" />
+              <Wrench className="w-3.5 h-3.5 text-amberGold-400" />
               <span>3. Двигатель / Модификация</span>
             </label>
             <div className="relative">
@@ -248,6 +252,41 @@ export default function FilterBar({
                 ))}
               </select>
               <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            </div>
+          </div>
+
+          {/* Step 4: Approximate Year */}
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5 text-amberGold-400" />
+              <span>4. Год выпуска</span>
+            </label>
+            <div className="relative">
+              <input
+                type="text"
+                inputMode="numeric"
+                maxLength={4}
+                value={selectedYear}
+                onChange={(e) => {
+                  const digits = e.target.value.replace(/\D/g, '').slice(0, 4);
+                  setSelectedYear(digits);
+                }}
+                placeholder="Например: 2010"
+                aria-label="Фильтр по году выпуска"
+                className="w-full glass-input text-slate-200 placeholder-slate-400 text-sm rounded-xl px-3.5 py-2.5 pr-9 focus:outline-none transition-colors font-mono"
+              />
+              {selectedYear ? (
+                <button
+                  type="button"
+                  onClick={() => setSelectedYear('')}
+                  className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-white/10 absolute right-2 top-1/2 -translate-y-1/2 transition-colors cursor-pointer"
+                  title="Сбросить год"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              ) : (
+                <Calendar className="w-4 h-4 text-slate-400/60 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              )}
             </div>
           </div>
 

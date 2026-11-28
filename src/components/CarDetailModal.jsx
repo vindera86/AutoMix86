@@ -26,12 +26,19 @@ import {
   ClassicVBeltDiagram, 
   ChainDiagram 
 } from './BeltDiagrams';
+import { formatCarTitle } from '../utils/smartSearch';
 
-export default function CarDetailModal({ car, onClose, onCopyText, winterMode }) {
+export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onCopyText, winterMode }) {
   const dialogRef = useRef(null);
   const tabBodyRef = useRef(null);
-  const [activeTab, setActiveTab] = useState('plugs');
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [copiedPill, setCopiedPill] = useState(null);
+
+  useEffect(() => {
+    if (car) {
+      setActiveTab(initialTab || 'plugs');
+    }
+  }, [car?.id, initialTab]);
 
   useEffect(() => {
     if (tabBodyRef.current) {
@@ -168,7 +175,7 @@ export default function CarDetailModal({ car, onClose, onCopyText, winterMode })
             </div>
 
             <h2 id="car-dialog-title" className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-              {car.family} — {car.model}
+              {formatCarTitle(car)}
             </h2>
 
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-mono mt-1 flex items-center gap-1.5">
@@ -274,7 +281,7 @@ export default function CarDetailModal({ car, onClose, onCopyText, winterMode })
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span className="text-xs font-mono uppercase tracking-wider text-amberGold-700 dark:text-amberGold-400 font-bold flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4" />
-                    Оригинальный артикул OEM (Завод)
+                    Заводской артикул / ГОСТ (OEM)
                   </span>
                   <button
                     onClick={() => handleCopyPill(cleanOem, 'OEM')}
