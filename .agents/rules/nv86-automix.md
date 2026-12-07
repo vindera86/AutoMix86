@@ -7,7 +7,7 @@ description: Правила разработки, сборки, дизайна �
 
 ## 1. Стек и структура проекта
 - **Стек:** React + Vite + Tailwind CSS + `framer-motion` + `lucide-react`.
-- **Данные:** `src/data/cars.json` (`286` конфигураций авто), VIN-декодер `src/utils/vinDecoder.js`.
+- **Данные:** `src/data/cars.json` (`638` конфигураций авто, 34 марки), VIN-декодер `src/utils/vinDecoder.js`.
 - **Обучение (свечи NGK & Denso):** `src/components/SparkPlugGuideModal.jsx` (9 слайдов, реальные каталожные изображения в `public/assets/plugs/*.webp`, фиксированная высота `h-[90vh] sm:h-[88vh]`, Lightbox-зум).
 - **Шапка и мобильная версия:** `src/components/Header.jsx` — на `< md` (`< 768px`) все элементы управления убраны в боковой выдвижной Side Drawer («Меню»), чтобы ничего не перекрывало логотип `NV86 AuToMix`.
 
@@ -26,8 +26,9 @@ description: Правила разработки, сборки, дизайна �
 - После UI-правок проверять сайт в браузере на десктопе (`1440x900`) и мобильном (`412x915` / `375x812`), убеждаясь в отсутствии ошибок консоли и горизонтального переполнения.
 
 ## 4. Хостинг и деплой
-- **Репозиторий:** `https://github.com/vindera86/Vi86` (ветка `main`, статус **`Public`** — требуется для бесплатного GitHub Pages и работы в РФ без VPN).
-- **Боевой хостинг:** **GitHub Pages** → `https://vindera86.github.io/Vi86/` (автосборка `.github/workflows/deploy.yml` при каждом пуше в `main`).
+- **Репозиторий:** `https://github.com/vindera86/AutoMix86` (ветка `main`, статус **`Public`** — требуется для бесплатного GitHub Pages и работы в РФ без VPN).
+- **Боевой хостинг:** **GitHub Pages** → `https://vindera86.github.io/AutoMix86/` (автосборка `.github/workflows/deploy.yml` при каждом пуше в `main`).
+- **Pages включается один раз вручную:** Settings → Pages → Build and deployment → Source: **GitHub Actions**. `GITHUB_TOKEN` из workflow не может создать Pages-сайт, поэтому без этого шага деплой падает с `Get Pages site failed`.
 - **Команда публикации обновлений:**
   `git add . ; git commit -m "описание изменений" ; git -c credential.helper=manager push origin main`
 - **Безопасность:** никогда не сохранять пароли, токены (`ghp_...`, `github_pat_...`) или ключи в файлы проекта.
