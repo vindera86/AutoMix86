@@ -6,6 +6,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NV86 AuToMix — Профессиональный автоподбор и тех-каталог ХМАО</title>
     <meta name="description" content="Подбор свечей, ремней ГРМ, щеток и техпараметров для автомобилей РФ и ХМАО (-40°C). NV86 AuToMix" />
+    <!-- Theme is applied before the first paint: without this, a light-theme
+         visitor sees the hard-coded dark page flash in before React mounts. -->
+    <script>
+      (function () {
+        var theme = 'dark';
+        try {
+          var saved = localStorage.getItem('nv86-theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+        } catch (e) {}
+        var root = document.documentElement;
+        root.classList.remove('light', 'dark');
+        root.classList.add(theme);
+        root.style.colorScheme = theme;
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">

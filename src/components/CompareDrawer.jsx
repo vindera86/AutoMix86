@@ -8,7 +8,8 @@ import {
   Wind, 
   Snowflake,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  Copy
 } from 'lucide-react';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 
@@ -18,7 +19,8 @@ export default function CompareDrawer({
   compareList, 
   onRemoveFromCompare, 
   onClearCompare,
-  onSelectCar 
+  onSelectCar,
+  onCopyText
 }) {
   useBodyScrollLock(isOpen);
 
@@ -44,6 +46,22 @@ export default function CompareDrawer({
     { label: 'Приводные ремни', key: 'belts' },
     { label: 'Дворники и крепления', key: 'wipers', icon: Wind }
   ];
+
+  // 12-column spans could not fit three cars (3 + 3×4 = 15): the third card
+  // wrapped to a new grid row. A template built from the actual count keeps
+  // the label column aligned with every value column for 1–3 cars.
+  const gridStyle = {
+    gridTemplateColumns: `minmax(140px, 1.1fr) repeat(${Math.max(compareList.length, 1)}, minmax(0, 1fr))`
+  };
+
+  const handleCopyComparison = () => {
+    if (!onCopyText || compareList.length === 0) return;
+    const header = ['Параметр', ...compareList.map((c) => `${c.brand} ${c.model} (${c.years})`)].join(' | ');
+    const body = rows.map((row) =>
+      [row.label, ...compareList.map((c) => (c[row.key] || '—'))].join(' | ')
+    );
+    onCopyText([header, ...body, '— NV86 AuToMix'].join('\n'), 'Сравнение скопировано!');
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80">
@@ -106,12 +124,12 @@ export default function CompareDrawer({
             <div className="min-w-[700px] space-y-4">
               
               {/* Header: Compared Cars */}
-              <div className="grid grid-cols-12 gap-3 items-stretch pb-2 border-b border-slate-200 dark:border-white/10">
-                <div className="col-span-3 font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center">
+              <div className="grid gap-3 items-stretch pb-2 border-b border-slate-200 dark:border-white/10" style={gridStyle}>
+                <div className="font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center">
                   Параметр / Спецификация
                 </div>
                 {compareList.map((c) => (
-                  <div key={c.id} className="col-span-4 sm:col-span-4 glass-card rounded-xl p-3.5 border border-slate-200 dark:border-white/15 relative">
+                  <div key={c.id} className="glass-card rounded-xl p-3.5 border border-slate-200 dark:border-white/15 relative">
                     <button
                       onClick={() => onRemoveFromCompare(c.id)}
                       className="absolute top-2.5 right-2.5 p-1 text-slate-400 hover:text-rose-500 transition-colors cursor-pointer"
@@ -141,14 +159,15 @@ export default function CompareDrawer({
                   return (
                     <div 
                       key={row.key}
-                      className={`grid grid-cols-12 gap-3 p-3 rounded-xl items-center transition-colors border ${
+                      style={gridStyle}
+                      className={`grid gap-3 p-3 rounded-xl items-center transition-colors border ${
                         hasDiff 
                           ? 'bg-amber-50 dark:bg-amberGold-500/10 border-amber-300 dark:border-amberGold-500/30' 
                           : 'bg-slate-50 dark:bg-black/20 border-slate-200 dark:border-white/5'
                       }`}
                     >
                       {/* Row Label & Diff Status Tag */}
-                      <div className="col-span-3 flex flex-col gap-1 pr-2">
+                      <div className="flex flex-col gap-1 pr-2">
                         <div className="flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200">
                           {Icon && <Icon className="w-3.5 h-3.5 text-amberGold-500 dark:text-amberGold-400 shrink-0" />}
                           <span className={hasDiff ? 'text-amber-800 dark:text-amberGold-300 font-bold' : ''}>
@@ -178,7 +197,7 @@ export default function CompareDrawer({
                         return (
                           <div 
                             key={c.id} 
-                            className={`col-span-4 font-mono leading-relaxed break-words p-2 rounded-lg text-xs sm:text-sm ${
+                            className={`font-mono leading-relaxed break-words p-2 rounded-lg text-xs sm:text-sm ${
                               hasDiff 
                                 ? 'bg-white dark:bg-carbon-900/80 border border-amber-300 dark:border-amberGold-400/20 text-slate-900 dark:text-white font-semibold' 
                                 : 'text-slate-700 dark:text-slate-300'
@@ -198,14 +217,25 @@ export default function CompareDrawer({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-slate-200 dark:border-white/10 flex items-center justify-between bg-slate-100 dark:bg-black/20 text-xs text-slate-600 dark:text-slate-400">
-          <span>Сравнение технических данных NV86 AuToMix</span>
-          <button
-            onClick={onClose}
-            className="px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-amberGold-500 hover:bg-amberGold-400 text-slate-950 transition-colors cursor-pointer"
-          >
-            Закрыть окно
-          </button>
+        <div className="p-4 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 bg-slate-100 dark:bg-black/20 text-xs text-slate-600 dark:text-slate-400">
+          <span className="hidden sm:inline">Сравнение технических данных NV86 AuToMix</span>
+          <div className="flex items-center gap-2 ml-auto">
+            <button
+              onClick={handleCopyComparison}
+              disabled={compareList.length === 0}
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 dark:bg-white/10 dark:hover:bg-white/15 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-white/15 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              title="Скопировать таблицу сравнения текстом"
+            >
+              <Copy className="w-3.5 h-3.5" />
+              <span>Скопировать</span>
+            </button>
+            <button
+              onClick={onClose}
+              className="px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-amberGold-500 hover:bg-amberGold-400 text-slate-950 transition-colors cursor-pointer"
+            >
+              Закрыть окно
+            </button>
+          </div>
         </div>
 
       </div>

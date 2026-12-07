@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { 
   RotateCcw, 
   ChevronDown, 
@@ -14,6 +13,22 @@ import {
   Check,
   X
 } from 'lucide-react';
+
+function FilterChip({ label, onClear }) {
+  return (
+    <span className="inline-flex items-center gap-1 shrink-0 max-w-[220px] pl-2.5 pr-1 py-1 rounded-lg text-xs font-semibold bg-amberGold-500/15 text-amberGold-700 dark:text-amberGold-300 border border-amberGold-500/30">
+      <span className="truncate" title={label}>{label}</span>
+      <button
+        type="button"
+        onClick={onClear}
+        aria-label={`Убрать фильтр: ${label}`}
+        className="p-0.5 rounded-md hover:bg-amberGold-500/25 transition-colors cursor-pointer"
+      >
+        <X className="w-3 h-3" />
+      </button>
+    </span>
+  );
+}
 
 export default function FilterBar({
   brands,
@@ -35,6 +50,9 @@ export default function FilterBar({
   hasActiveFilters
 }) {
   const [openDropdown, setOpenDropdown] = useState(null); // 'brand' | 'family' | 'engine' | null
+  // Phones start with the four selects collapsed: they pushed the first card
+  // ~730px down. Brand chips, search and quick filters stay visible anyway.
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const brandDropdownRef = useRef(null);
   const familyDropdownRef = useRef(null);
   const engineDropdownRef = useRef(null);
@@ -82,6 +100,8 @@ export default function FilterBar({
     { id: 'vin', label: 'По VIN', icon: FileSearch },
   ];
 
+  const activeFilterCount = [selectedBrand, selectedFamily, selectedEngine, selectedYear].filter(Boolean).length;
+
   return (
     <div className="w-full glass-panel rounded-2xl p-3.5 sm:p-4 mb-5 border border-white/10 shadow-xl">
       <div className="flex flex-col gap-3">
@@ -92,7 +112,7 @@ export default function FilterBar({
             <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-amberGold-500/20 text-amberGold-400">
               <SlidersHorizontal className="w-3.5 h-3.5" />
             </div>
-            <h2 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white tracking-wide">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white tracking-wide">
               Подбор по авто
             </h2>
             <span className="whitespace-nowrap text-xs font-mono text-slate-700 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/60 px-2 py-0.5 rounded-md border border-slate-300 dark:border-white/5">
@@ -101,6 +121,21 @@ export default function FilterBar({
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setFiltersOpen((prev) => !prev)}
+              aria-expanded={filtersOpen}
+              aria-controls="catalog-filters"
+              className="sm:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-white/10 border border-slate-300 dark:border-white/10 hover:bg-slate-200 dark:hover:bg-white/15 transition-colors cursor-pointer"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>{filtersOpen ? 'Скрыть' : 'Фильтры'}</span>
+              {activeFilterCount > 0 && (
+                <span className="min-w-[16px] px-1 rounded-full bg-amberGold-500 text-slate-950 text-[10px] font-bold text-center">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
             {hasActiveFilters && (
               <button
                 onClick={resetFilters}
@@ -113,12 +148,49 @@ export default function FilterBar({
           </div>
         </div>
 
-        {/* 4 Step Selectors Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        {/* Active filters as removable chips: visible even when the selects are collapsed */}
+        {hasActiveFilters && (
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <span className="shrink-0 text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Выбрано:
+            </span>
+            {selectedBrand && (
+              <FilterChip
+                label={selectedBrand}
+                onClear={() => {
+                  setSelectedBrand('');
+                  setSelectedFamily('');
+                  setSelectedEngine('');
+                }}
+              />
+            )}
+            {selectedFamily && (
+              <FilterChip
+                label={selectedFamily}
+                onClear={() => {
+                  setSelectedFamily('');
+                  setSelectedEngine('');
+                }}
+              />
+            )}
+            {selectedEngine && (
+              <FilterChip label={selectedEngine} onClear={() => setSelectedEngine('')} />
+            )}
+            {selectedYear && (
+              <FilterChip label={`${selectedYear} г.`} onClear={() => setSelectedYear('')} />
+            )}
+          </div>
+        )}
+
+        {/* 4 Step Selectors Grid — collapsed behind a toggle on phones */}
+        <div
+          id="catalog-filters"
+          className={`${filtersOpen ? 'grid' : 'hidden'} sm:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5`}
+        >
           
           {/* Step 1: Brand (Alphabetical with letter headers & dividers) */}
           <div className="flex flex-col gap-1.5" ref={brandDropdownRef}>
-            <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <label className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
               <Car className="w-3.5 h-3.5 text-amberGold-400" />
               <span>1. Марка автомобиля</span>
             </label>
@@ -208,7 +280,7 @@ export default function FilterBar({
 
           {/* Step 2: Family / Model (Custom wrapped dropdown) */}
           <div className="flex flex-col gap-1.5" ref={familyDropdownRef}>
-            <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <label className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
               <Cpu className="w-3.5 h-3.5 text-amberGold-400" />
               <span>2. Семейство / Модель</span>
             </label>
@@ -287,7 +359,7 @@ export default function FilterBar({
 
           {/* Step 3: Engine (Custom wrapped dropdown with clean code + details formatting) */}
           <div className="flex flex-col gap-1.5" ref={engineDropdownRef}>
-            <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <label className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
               <Wrench className="w-3.5 h-3.5 text-amberGold-400" />
               <span>3. Двигатель / Модификация</span>
             </label>
@@ -376,7 +448,7 @@ export default function FilterBar({
 
           {/* Step 4: Approximate Year */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <label className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-amberGold-400" />
               <span>4. Год выпуска</span>
             </label>
@@ -434,10 +506,9 @@ export default function FilterBar({
                   }`}
                 >
                   {isActive && (
-                    <motion.span
-                      layoutId="filter-quick-pill"
-                      transition={{ type: 'spring', stiffness: 320, damping: 28, mass: 0.85 }}
-                      className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-b from-white/95 to-[#dbeafe]/85 dark:from-[#1e3a6d]/90 dark:to-[#122647]/95 backdrop-blur-md border border-white dark:border-[#93c5fd]/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_12px_-2px_rgba(14,165,233,0.28)] dark:shadow-[inset_0_1px_1px_rgba(186,230,253,0.35),0_4px_12px_-2px_rgba(2,6,23,0.55)]"
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 -z-10 rounded-xl bg-white dark:bg-white/10 border border-slate-300 dark:border-white/20 shadow-sm"
                     />
                   )}
                   <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -447,9 +518,9 @@ export default function FilterBar({
             })}
           </div>
 
-          <div className="hidden sm:flex text-xs text-slate-400 font-mono items-center gap-2 shrink-0">
-            <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span>Онлайн-подбор без задержек</span>
+          <div className="hidden sm:flex text-[11px] text-slate-500 dark:text-slate-400 font-mono items-center gap-2 shrink-0">
+            <span className="inline-block w-2 h-2 rounded-full bg-emerald-500/80" aria-hidden="true" />
+            <span>Каталог: {totalCars} конфигураций · работает офлайн</span>
           </div>
 
         </div>

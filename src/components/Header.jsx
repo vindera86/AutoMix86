@@ -1,5 +1,4 @@
 ﻿import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutGrid,
   Table2,
@@ -71,9 +70,8 @@ export default function Header({
           {/* Desktop Controls (md and above) */}
           <div className="hidden md:flex items-center gap-2 shrink-0">
             {/* Winter -40°C / Standard Interval Toggle (Liquid Glass) */}
-            <motion.button
+            <button
               type="button"
-              whileTap={{ scale: 0.96 }}
               onClick={() => setWinterMode((prev) => !prev)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs font-semibold tracking-wide transition-all backdrop-blur-md border cursor-pointer ${
                 winterMode
@@ -88,7 +86,7 @@ export default function Header({
             >
               <Snowflake className={`w-3.5 h-3.5 ${winterMode ? 'text-sky-600 dark:text-sky-300' : 'text-slate-500 dark:text-slate-400'}`} />
               <span className="hidden xl:inline">{winterMode ? '-40°C' : 'Штат'}</span>
-            </motion.button>
+            </button>
 
             {/* Day / Night Glassmorphism Toggle */}
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
@@ -106,10 +104,9 @@ export default function Header({
                 title="Вид: Карточки"
               >
                 {viewMode === 'grid' && (
-                  <motion.span
-                    layoutId="header-view-pill"
-                    transition={{ type: 'spring', stiffness: 320, damping: 28, mass: 0.85 }}
-                    className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-b from-white/95 to-[#dbeafe]/85 dark:from-[#1e3a6d]/90 dark:to-[#122647]/95 backdrop-blur-md border border-white dark:border-[#93c5fd]/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_12px_-2px_rgba(14,165,233,0.28)] dark:shadow-[inset_0_1px_1px_rgba(186,230,253,0.35),0_4px_12px_-2px_rgba(2,6,23,0.55)]"
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10 rounded-xl bg-white dark:bg-white/10 border border-slate-300 dark:border-white/20 shadow-sm"
                   />
                 )}
                 <LayoutGrid className="w-3.5 h-3.5" />
@@ -126,10 +123,9 @@ export default function Header({
                 title="Вид: Таблица спецификаций"
               >
                 {viewMode === 'table' && (
-                  <motion.span
-                    layoutId="header-view-pill"
-                    transition={{ type: 'spring', stiffness: 320, damping: 28, mass: 0.85 }}
-                    className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-b from-white/95 to-[#dbeafe]/85 dark:from-[#1e3a6d]/90 dark:to-[#122647]/95 backdrop-blur-md border border-white dark:border-[#93c5fd]/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_12px_-2px_rgba(14,165,233,0.28)] dark:shadow-[inset_0_1px_1px_rgba(186,230,253,0.35),0_4px_12px_-2px_rgba(2,6,23,0.55)]"
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10 rounded-xl bg-white dark:bg-white/10 border border-slate-300 dark:border-white/20 shadow-sm"
                   />
                 )}
                 <Table2 className="w-3.5 h-3.5" />
@@ -138,21 +134,19 @@ export default function Header({
             </div>
 
             {/* Spark Plug Training Presentation Trigger (Liquid Glass) */}
-            <motion.button
+            <button
               type="button"
-              whileTap={{ scale: 0.96 }}
               onClick={onOpenGuide}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl text-xs font-semibold tracking-wide transition-all backdrop-blur-md border cursor-pointer bg-gradient-to-b from-white/90 to-[#e0f2fe]/80 dark:from-[#1a335c]/85 dark:to-[#0f203d]/95 text-slate-800 dark:text-[#e0f2fe] border-sky-300/80 dark:border-[#7dd3fc]/35 hover:border-sky-400 dark:hover:border-[#93c5fd]/55 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_12px_-3px_rgba(14,165,233,0.2)] dark:shadow-[inset_0_1px_1px_rgba(186,230,253,0.28),0_4px_12px_-3px_rgba(2,6,23,0.5)]"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl text-xs font-semibold tracking-wide transition-all backdrop-blur-md border cursor-pointer bg-slate-200/70 dark:bg-[#0b162a]/70 text-slate-700 dark:text-slate-300 border-slate-300/80 dark:border-white/15 hover:bg-slate-200 dark:hover:bg-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5)] dark:shadow-none active:scale-[0.97]"
               title="Обучение по свечам NGK и Denso (презентация)"
             >
-              <GraduationCap className="w-4 h-4 text-sky-600 dark:text-sky-300 shrink-0" />
+              <GraduationCap className="w-4 h-4 text-amberGold-600 dark:text-amberGold-400 shrink-0" />
               <span>Обучение</span>
-            </motion.button>
+            </button>
 
             {/* Comparison Drawer Trigger (Liquid Glass) */}
-            <motion.button
+            <button
               type="button"
-              whileTap={{ scale: 0.96 }}
               onClick={() => setIsCompareOpen(true)}
               className={`relative flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl text-xs font-semibold tracking-wide transition-all backdrop-blur-md border cursor-pointer ${
                 compareList.length > 0
@@ -168,14 +162,13 @@ export default function Header({
                   {compareList.length}
                 </span>
               )}
-            </motion.button>
+            </button>
           </div>
 
           {/* Mobile App Menu Trigger (< md, Liquid Glass) */}
           <div className="flex md:hidden items-center gap-2 shrink-0">
-            <motion.button
+            <button
               type="button"
-              whileTap={{ scale: 0.95 }}
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Открыть меню"
               className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl backdrop-blur-md border text-xs font-semibold transition-colors cursor-pointer ${
@@ -191,30 +184,21 @@ export default function Header({
                   {compareList.length}
                 </span>
               )}
-            </motion.button>
+            </button>
           </div>
         </div>
       </header>
 
       {/* Mobile Side App Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <div className="fixed inset-0 z-50 md:hidden">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.16 }}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 md:hidden">
+            <div
               onClick={() => setMobileMenuOpen(false)}
-              className="absolute inset-0 bg-black/75"
+              className="ui-fade absolute inset-0 bg-black/75"
             />
 
-            <motion.aside
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 30, stiffness: 320 }}
-              className={`absolute right-0 top-0 bottom-0 w-[82vw] max-w-xs shadow-2xl flex flex-col border-l ${
+            <aside
+              className={`ui-drawer absolute right-0 top-0 bottom-0 w-[82vw] max-w-xs shadow-2xl flex flex-col border-l ${
                 theme === 'light'
                   ? 'bg-white border-slate-200 text-slate-900'
                   : 'bg-[#11151d] border-white/15 text-white'
@@ -429,10 +413,9 @@ export default function Header({
                   )}
                 </button>
               </div>
-            </motion.aside>
-          </div>
-        )}
-      </AnimatePresence>
+            </aside>
+        </div>
+      )}
     </>
   );
 }

@@ -28,6 +28,29 @@ import {
 } from './BeltDiagrams';
 import { formatCarTitle, getTimingBadge, parseWipersSpecs } from '../utils/smartSearch';
 
+/**
+ * One catalogue row can describe several engines ("1.4/1.6/1.8"): plug
+ * references legitimately differ between them, so the modal flags it.
+ * Only displacement-like values (0.6–8.0 l) count; sizes and thread pitches
+ * written after × / M ("M12×26.5", "M14×1.25") are skipped. Written as a
+ * plain loop so no regex look-behind is required (Safari < 16.4 throws on it).
+ */
+function getEngineDisplacements(engine) {
+  if (!engine) return [];
+  const values = [];
+  const re = /\d+\.\d+/g;
+  let match;
+  while ((match = re.exec(engine)) !== null) {
+    const prev = engine[match.index - 1];
+    if (prev === '×' || prev === 'x' || prev === 'X' || prev === 'M') continue;
+    const value = Number(match[0]);
+    if (value >= 0.6 && value <= 8) values.push(value);
+  }
+  return Array.from(new Set(values))
+    .sort((a, b) => a - b)
+    .map((v) => v.toFixed(1));
+}
+
 export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onCopyText, winterMode }) {
   const dialogRef = useRef(null);
   const tabBodyRef = useRef(null);
@@ -132,6 +155,8 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
     onCopyText(msg, 'Сводка для клиента скопирована!');
   };
 
+  const engineVariants = getEngineDisplacements(car.engine);
+  const hasMultiEngine = engineVariants.length > 1;
   const hasVinAlert = car.oem.includes('ВАЖНО: проверять по VIN') || car.oem.includes('по VIN');
   const cleanOem = car.oem.replace(/\[ВАЖНО:[^\]]+\]/g, '').trim();
 
@@ -182,9 +207,18 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
             </h2>
 
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-mono mt-1 flex items-center gap-1.5">
-              <Wrench className="w-3.5 h-3.5 text-amberGold-600 dark:text-amberGold-400" />
+              <Wrench className="w-3.5 h-3.5 text-amberGold-600 dark:text-amberGold-400 shrink-0" />
               <span>{car.engine}</span>
             </p>
+
+            {hasMultiEngine && (
+              <p className="text-[11px] sm:text-xs text-amber-800 dark:text-amberGold-300 mt-1.5 flex items-start gap-1.5 max-w-xl">
+                <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                <span>
+                  Запись охватывает моторы {engineVariants.join(' / ')} л. Артикулы свечей у них могут отличаться — перед покупкой сверьте по VIN.
+                </span>
+              </p>
+            )}
           </div>
 
           <button
@@ -197,10 +231,12 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
         </div>
 
         {/* Tab Navigation - 2x2 grid on mobile, single row on desktop */}
-        <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 my-3 sm:my-4 pb-2 shrink-0 border-b border-slate-200 dark:border-white/10">
+        <div role="tablist" aria-label="Разделы техкарты" className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 my-3 sm:my-4 pb-2 shrink-0 border-b border-slate-200 dark:border-white/10">
           <button
             onClick={() => setActiveTab('plugs')}
-            className={`h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer leading-normal ${
+            role="tab"
+            aria-selected={activeTab === 'plugs'}
+            className={`h-10 sm:h-11 px-2.5 sm:px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer leading-normal ${
               activeTab === 'plugs'
                 ? 'bg-amberGold-500 text-slate-950 shadow-glow-amber border border-amberGold-400 font-bold'
                 : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white bg-slate-100 dark:bg-white/5 border border-transparent'
@@ -212,7 +248,9 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
 
           <button
             onClick={() => setActiveTab('timing')}
-            className={`h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer leading-normal ${
+            role="tab"
+            aria-selected={activeTab === 'timing'}
+            className={`h-10 sm:h-11 px-2.5 sm:px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer leading-normal ${
               activeTab === 'timing'
                 ? 'bg-amberGold-500 text-slate-950 shadow-glow-amber border border-amberGold-400 font-bold'
                 : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white bg-slate-100 dark:bg-white/5 border border-transparent'
@@ -225,7 +263,9 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
 
           <button
             onClick={() => setActiveTab('wipers')}
-            className={`h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer leading-normal ${
+            role="tab"
+            aria-selected={activeTab === 'wipers'}
+            className={`h-10 sm:h-11 px-2.5 sm:px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer leading-normal ${
               activeTab === 'wipers'
                 ? 'bg-amberGold-500 text-slate-950 shadow-glow-amber border border-amberGold-400 font-bold'
                 : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white bg-slate-100 dark:bg-white/5 border border-transparent'
@@ -238,7 +278,9 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
 
           <button
             onClick={() => setActiveTab('winter')}
-            className={`h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer leading-normal ${
+            role="tab"
+            aria-selected={activeTab === 'winter'}
+            className={`h-10 sm:h-11 px-2.5 sm:px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer leading-normal ${
               activeTab === 'winter'
                 ? 'bg-frost-500 text-slate-950 shadow-glow-frost border border-frost-400 font-bold'
                 : 'text-sky-700 dark:text-frost-300 hover:text-sky-900 dark:hover:text-frost-200 bg-sky-100 dark:bg-frost-500/10 border border-sky-200 dark:border-frost-500/20'
@@ -251,7 +293,7 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
         </div>
 
         {/* Tab Content Body */}
-        <div ref={tabBodyRef} className="space-y-4 flex-1 min-h-0 overflow-y-auto pr-1">
+        <div ref={tabBodyRef} role="tabpanel" className="space-y-4 flex-1 min-h-0 overflow-y-auto pr-1">
           
           {/* TAB 1: SPARK PLUGS */}
           {activeTab === 'plugs' && (
@@ -719,7 +761,7 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
           <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               onClick={handleCopyAll}
-              className="flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition-colors cursor-pointer whitespace-nowrap"
+              className="flex items-center gap-1.5 px-2.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-[13px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition-colors cursor-pointer whitespace-nowrap"
             >
               <Copy className="w-3.5 h-3.5 shrink-0" />
               <span className="sm:hidden">Копия</span>
@@ -727,7 +769,7 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
             </button>
             <button
               onClick={handleCopyForClient}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-50 hover:bg-sky-100 dark:bg-frost-500/15 dark:hover:bg-frost-500/25 text-sky-800 dark:text-frost-200 border border-sky-200 dark:border-frost-400/30 transition-colors cursor-pointer whitespace-nowrap"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-semibold bg-sky-50 hover:bg-sky-100 dark:bg-frost-500/15 dark:hover:bg-frost-500/25 text-sky-800 dark:text-frost-200 border border-sky-200 dark:border-frost-400/30 transition-colors cursor-pointer whitespace-nowrap"
               title="Скопировать краткую сводку для WhatsApp / Telegram"
             >
               <MessageSquare className="w-3.5 h-3.5 shrink-0" />
@@ -736,7 +778,7 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
             </button>
             <button
               onClick={() => window.print()}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/5 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/5 transition-colors cursor-pointer"
               title="Распечатать техкарту"
             >
               <Printer className="w-3.5 h-3.5" />

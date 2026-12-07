@@ -4,6 +4,7 @@ import React, {
   useEffect,
   useCallback,
   useDeferredValue,
+  useRef,
   lazy,
   Suspense,
 } from 'react';
@@ -101,6 +102,16 @@ export default function App() {
   
   const [selectedCar, setSelectedCar] = useState(null);
   const [selectedCarTab, setSelectedCarTab] = useState('plugs');
+
+  // Deep link: ?car=<id> opens that car's tech card as soon as the catalogue
+  // is parsed. The id is consumed once so closing the modal stays closed.
+  const pendingCarId = useRef(initialParams.get('car'));
+  useEffect(() => {
+    if (dataState !== 'ready' || !pendingCarId.current) return;
+    const match = carsData.find((c) => String(c.id) === pendingCarId.current);
+    pendingCarId.current = null;
+    if (match) setSelectedCar(match);
+  }, [dataState, carsData]);
   const handleSelectCar = useCallback((car, tab = 'plugs') => {
     setSelectedCarTab(tab);
     setSelectedCar(car);
@@ -158,6 +169,7 @@ export default function App() {
     // Suppress transitions for the swap itself: animating colour across the
     // whole document was the main cost of the light/dark toggle.
     root.classList.add('theme-switching');
+    root.style.colorScheme = theme;
     if (theme === 'light') {
       root.classList.add('light');
       root.classList.remove('dark');
@@ -208,10 +220,12 @@ export default function App() {
     if (searchQuery.trim()) params.set('q', searchQuery.trim());
     if (activeQuickFilter !== 'all') params.set('filter', activeQuickFilter);
     if (viewMode !== 'grid') params.set('view', viewMode);
+    if (selectedCar) params.set('car', String(selectedCar.id));
+    else if (pendingCarId.current) params.set('car', pendingCarId.current);
     const qs = params.toString();
     const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
     window.history.replaceState(null, '', nextUrl);
-  }, [selectedBrand, selectedFamily, selectedEngine, selectedYear, searchQuery, activeQuickFilter, viewMode]);
+  }, [selectedBrand, selectedFamily, selectedEngine, selectedYear, searchQuery, activeQuickFilter, viewMode, selectedCar]);
 
   // Reset pagination when search or filters change
   useEffect(() => {
@@ -653,6 +667,7 @@ export default function App() {
           setIsCompareOpen(false);
           setSelectedCar(car);
         }}
+        onCopyText={copyToClipboard}
       />
 
       {/* Footer */}

@@ -371,3 +371,93 @@ html.theme-switching *::after {
     animation: none !important;
   }
 }
+
+/* ================= SCROLLBARS ================= */
+/* Chip rails scroll horizontally without a visible scrollbar track */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ================= LIGHTWEIGHT UI MOTION =================
+   Small CSS animations replace framer-motion in the main bundle:
+   enter-only transitions on the same GPU properties (opacity/transform). */
+@keyframes ui-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ui-fade-up {
+  animation: ui-fade-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ui-dropdown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ui-dropdown {
+  animation: ui-dropdown 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top center;
+}
+
+@keyframes ui-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.ui-fade {
+  animation: ui-fade 0.16s ease-out both;
+}
+
+@keyframes ui-drawer {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+.ui-drawer {
+  animation: ui-drawer 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ui-toast {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ui-toast {
+  animation: ui-toast 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-fade-up,
+  .ui-dropdown,
+  .ui-fade,
+  .ui-drawer,
+  .ui-toast {
+    animation: none !important;
+  }
+}

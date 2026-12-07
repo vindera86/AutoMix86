@@ -1,11 +1,11 @@
-﻿import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { 
   Search, 
   X, 
   ChevronRight,
   Wrench,
-  CornerDownLeft
+  CornerDownLeft,
+  SearchX
 } from 'lucide-react';
 import { highlightMatch } from '../utils/highlightMatch';
 import { scoreCarMatch, formatCarTitle } from '../utils/smartSearch';
@@ -76,10 +76,13 @@ export default function Hero({
     };
   }, [searchQuery, brands, carsData]);
 
-  const showSuggestions = isDropdownOpen && searchQuery.trim().length >= 2 && (wordChips.length > 0 || carMatches.length > 0);
+  const rawQuery = searchQuery.trim();
+  const hasQuery = rawQuery.length >= 2;
+  const showSuggestions = isDropdownOpen && hasQuery;
+  const hasSuggestions = wordChips.length > 0 || carMatches.length > 0;
 
   const handleKeyDown = (e) => {
-    if (!showSuggestions) return;
+    if (!showSuggestions || !hasSuggestions) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setActiveIndex((prev) => (prev + 1 < carMatches.length ? prev + 1 : 0));
@@ -110,13 +113,13 @@ export default function Hero({
   ];
 
   return (
-    <section className="relative z-30 w-full pt-4 pb-5">
+    <section className="relative z-30 w-full pt-4 pb-4">
       
       {/* Background Graphic & Ambient Lighting */}
       <div className="absolute inset-0 pointer-events-none opacity-20 overflow-hidden">
         <img 
           src="assets/hero-car.png" 
-          alt="Automotive research garage" 
+          alt="" 
           className="w-full h-full object-cover object-center"
         />
         <div className="hero-fade absolute inset-0 bg-gradient-to-b from-carbon-950 via-carbon-950/85 to-carbon-950" />
@@ -126,35 +129,23 @@ export default function Hero({
         
         {/* Hero Top Content - Compact & Focused */}
         <div className="max-w-3xl mx-auto text-center mb-4">
-          <motion.h1 
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-            className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-1.5 leading-tight font-sans"
-          >
+          <h1 className="ui-fade-up text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-1.5 leading-tight font-sans">
             Подбор запчастей для{' '}
             <span className="hero-accent bg-gradient-to-r from-amberGold-400 via-amber-200 to-frost-400 bg-clip-text text-transparent">
               РФ и ХМАО (-40 °C)
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.p 
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 25, delay: 0.05 }}
-            className="text-xs sm:text-sm text-slate-300 font-normal"
-          >
+          <p className="ui-fade-up text-xs sm:text-sm text-slate-300 font-normal" style={{ animationDelay: '60ms' }}>
             Свечи, ремни ГРМ и дворники с OEM-номерами и точными размерами
-          </motion.p>
+          </p>
         </div>
 
-        {/* Global Instant Search Bar with Animated Suggestions */}
-        <motion.div 
+        {/* Global Instant Search Bar with Suggestions */}
+        <div 
           ref={searchBoxRef}
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 25, delay: 0.1 }}
-          className="relative max-w-3xl mx-auto mb-3.5 z-30"
+          className="ui-fade-up relative max-w-3xl mx-auto mb-3.5 z-30"
+          style={{ animationDelay: '120ms' }}
         >
           <div className="relative glass-panel rounded-2xl p-2 sm:p-2.5 flex items-center gap-2 border border-white/15 shadow-2xl">
             <div className="pl-3 text-slate-400 flex items-center pointer-events-none">
@@ -170,11 +161,12 @@ export default function Hero({
                 setIsDropdownOpen(true);
               }}
               onKeyDown={handleKeyDown}
-              placeholder="Например: буханка 2010, семёрка, веста 1.6, артикул или VIN..."
+              placeholder="Марка, модель, артикул или VIN"
               aria-label="Поиск по маркам, моделям, двигателям, артикулам и VIN"
               aria-expanded={showSuggestions}
               aria-autocomplete="list"
-              className="w-full bg-transparent text-white placeholder-slate-400 text-xs sm:text-base px-1.5 sm:px-2 py-2 focus:outline-none"
+              role="combobox"
+              className="w-full bg-transparent text-white placeholder-slate-400 text-sm sm:text-base px-1.5 sm:px-2 py-2 focus:outline-none"
             />
 
             {searchQuery && (
@@ -184,8 +176,9 @@ export default function Hero({
                   setSearchQuery('');
                   setIsDropdownOpen(false);
                 }}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 title="Очистить"
+                aria-label="Очистить поиск"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -198,134 +191,151 @@ export default function Hero({
             </div>
           </div>
 
-          {/* Animated Suggestions Dropdown (GPU-composited opacity + transform only) */}
-          <AnimatePresence>
-            {showSuggestions && (
-              <motion.div
-                initial={{ opacity: 0, y: -6, scale: 0.99 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -6, scale: 0.99 }}
-                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                style={{ transformOrigin: 'top center' }}
-                className="absolute left-0 right-0 mt-2 rounded-2xl bg-white dark:bg-carbon-900 border border-slate-300 dark:border-white/15 shadow-2xl overflow-hidden z-50"
-              >
-                {/* Quick word/brand chips */}
-                {wordChips.length > 0 && (
-                  <div className="px-3.5 py-2.5 border-b border-slate-200 dark:border-white/10 flex flex-wrap items-center gap-1.5 bg-slate-50 dark:bg-black/25">
-                    <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 mr-1">
-                      Совпадения:
-                    </span>
-                    {wordChips.map((chip) => (
-                      <button
-                        key={chip}
-                        type="button"
-                        onClick={() => {
-                          setSearchQuery(chip);
-                          setIsDropdownOpen(false);
-                        }}
-                        className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amberGold-500/15 hover:bg-amberGold-500 text-amberGold-700 dark:text-amberGold-300 hover:text-slate-950 border border-amberGold-500/30 transition-colors cursor-pointer"
-                      >
-                        {highlightMatch(chip, searchQuery)}
-                      </button>
-                    ))}
+          {/* Suggestions Dropdown */}
+          {showSuggestions && (
+            <div className="ui-dropdown absolute left-0 right-0 mt-2 rounded-2xl bg-white dark:bg-carbon-900 border border-slate-300 dark:border-white/15 shadow-2xl overflow-hidden z-50">
+              {hasSuggestions ? (
+                <>
+                  {/* Quick word/brand chips */}
+                  {wordChips.length > 0 && (
+                    <div className="px-3.5 py-2.5 border-b border-slate-200 dark:border-white/10 flex flex-wrap items-center gap-1.5 bg-slate-50 dark:bg-black/25">
+                      <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 mr-1">
+                        Совпадения:
+                      </span>
+                      {wordChips.map((chip) => (
+                        <button
+                          key={chip}
+                          type="button"
+                          onClick={() => {
+                            setSearchQuery(chip);
+                            setIsDropdownOpen(false);
+                          }}
+                          className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amberGold-500/15 hover:bg-amberGold-500 text-amberGold-700 dark:text-amberGold-300 hover:text-slate-950 border border-amberGold-500/30 transition-colors cursor-pointer"
+                        >
+                          {highlightMatch(chip, searchQuery)}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Matching vehicle cards */}
+                  {carMatches.length > 0 && (
+                    <ul role="listbox" className="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-white/5">
+                      {carMatches.map((car, idx) => {
+                        const isActive = idx === activeIndex;
+                        return (
+                          <li key={car.id}>
+                            <button
+                              type="button"
+                              role="option"
+                              aria-selected={isActive}
+                              onMouseEnter={() => setActiveIndex(idx)}
+                              onClick={() => {
+                                setIsDropdownOpen(false);
+                                onSelectCar?.(car);
+                              }}
+                              className={`w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                                isActive
+                                  ? 'bg-amberGold-500/15 dark:bg-amberGold-500/20'
+                                  : 'hover:bg-slate-100 dark:hover:bg-white/5'
+                              }`}
+                            >
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center gap-2 mb-0.5">
+                                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-amberGold-500/15 text-amberGold-700 dark:text-amberGold-400 border border-amberGold-500/30 shrink-0">
+                                    {highlightMatch(car.brand, searchQuery)}
+                                  </span>
+                                  <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
+                                    {highlightMatch(formatCarTitle(car), searchQuery)}
+                                  </span>
+                                </div>
+                                <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-400 truncate">
+                                  <Wrench className="w-3 h-3 text-amberGold-500 shrink-0" />
+                                  <span className="truncate">{highlightMatch(car.engine, searchQuery)}</span>
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-1.5 shrink-0 text-slate-400">
+                                <span className="hidden sm:inline text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                                  {car.years}
+                                </span>
+                                {isActive ? (
+                                  <CornerDownLeft className="w-4 h-4 text-amberGold-500" />
+                                ) : (
+                                  <ChevronRight className="w-4 h-4" />
+                                )}
+                              </div>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+
+                  <div className="px-3.5 py-1.5 bg-slate-50 dark:bg-black/30 border-t border-slate-200 dark:border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    <span>Найдено: {filteredCount} из {totalCars}</span>
+                    <span className="hidden sm:inline">↑↓ выбор · Enter — открыть техкарту · Esc</span>
                   </div>
-                )}
-
-                {/* Matching vehicle cards */}
-                {carMatches.length > 0 && (
-                  <ul role="listbox" className="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-white/5">
-                    {carMatches.map((car, idx) => {
-                      const isActive = idx === activeIndex;
-                      return (
-                        <li key={car.id}>
-                          <button
-                            type="button"
-                            role="option"
-                            aria-selected={isActive}
-                            onMouseEnter={() => setActiveIndex(idx)}
-                            onClick={() => {
-                              setIsDropdownOpen(false);
-                              onSelectCar?.(car);
-                            }}
-                            className={`w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
-                              isActive
-                                ? 'bg-amberGold-500/15 dark:bg-amberGold-500/20'
-                                : 'hover:bg-slate-100 dark:hover:bg-white/5'
-                            }`}
-                          >
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-2 mb-0.5">
-                                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-amberGold-500/15 text-amberGold-700 dark:text-amberGold-400 border border-amberGold-500/30 shrink-0">
-                                  {highlightMatch(car.brand, searchQuery)}
-                                </span>
-                                <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
-                                  {highlightMatch(formatCarTitle(car), searchQuery)}
-                                </span>
-                              </div>
-                              <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-400 truncate">
-                                <Wrench className="w-3 h-3 text-amberGold-500 shrink-0" />
-                                <span className="truncate">{highlightMatch(car.engine, searchQuery)}</span>
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-1.5 shrink-0 text-slate-400">
-                              <span className="hidden sm:inline text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                                {car.years}
-                              </span>
-                              {isActive ? (
-                                <CornerDownLeft className="w-4 h-4 text-amberGold-500" />
-                              ) : (
-                                <ChevronRight className="w-4 h-4" />
-                              )}
-                            </div>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-
-                <div className="px-3.5 py-1.5 bg-slate-50 dark:bg-black/30 border-t border-slate-200 dark:border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                  <span>Найдено: {filteredCount} из {totalCars}</span>
-                  <span className="hidden sm:inline">↑↓ выбор · Enter — открыть техкарту · Esc</span>
+                </>
+              ) : (
+                /* Nothing matched: say so instead of silently hiding the panel */
+                <div className="px-4 py-4 flex items-start gap-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-300 shrink-0">
+                    <SearchX className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                      Ничего не найдено по «{rawQuery}»
+                    </p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                      Проверьте написание марки или артикула. Работают разговорные названия: «буханка», «семёрка», «веста».
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchQuery('');
+                        setIsDropdownOpen(false);
+                      }}
+                      className="mt-2 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 border border-slate-200 dark:border-white/10 transition-colors cursor-pointer"
+                    >
+                      Очистить поиск
+                    </button>
+                  </div>
                 </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
+              )}
+            </div>
+          )}
+        </div>
 
-        {/* Quick Brand Filter Chips (Liquid Glass) */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.15 }}
-          className="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-slate-200/60 dark:bg-[#0b162a]/65 backdrop-blur-md border border-slate-300/75 dark:border-[#60a5fa]/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.45)] dark:shadow-[inset_0_1px_2px_rgba(147,197,253,0.12)]"
+        {/* Quick Brand Filter Chips: one scrollable rail on mobile, wrapped on desktop */}
+        <div 
+          className="ui-fade-up max-w-4xl mx-auto flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-1.5 p-1.5 rounded-2xl bg-slate-200/60 dark:bg-[#0b162a]/65 backdrop-blur-md border border-slate-300/75 dark:border-[#60a5fa]/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.45)] dark:shadow-[inset_0_1px_2px_rgba(147,197,253,0.12)] overflow-x-auto no-scrollbar"
+          style={{ animationDelay: '180ms' }}
         >
           {popularBrands.map((b) => {
             const isActive = selectedBrand === b || (b === 'Все марки' && !selectedBrand);
             return (
-              <motion.button
+              <button
                 key={b}
                 type="button"
-                whileTap={{ scale: 0.96 }}
+                aria-pressed={isActive}
                 onClick={() => setSelectedBrand(b === 'Все марки' ? '' : b)}
-                className={`relative z-10 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 cursor-pointer ${
+                className={`relative shrink-0 z-10 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap ${
                   isActive 
-                    ? 'text-slate-900 dark:text-[#e0f2fe]' 
+                    ? 'text-slate-900 dark:text-white' 
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {isActive && (
-                  <motion.span
-                    layoutId="hero-brand-pill"
-                    transition={{ type: 'spring', stiffness: 320, damping: 28, mass: 0.85 }}
-                    className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-b from-white/95 to-[#dbeafe]/85 dark:from-[#1e3a6d]/90 dark:to-[#122647]/95 backdrop-blur-md border border-white dark:border-[#93c5fd]/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_12px_-2px_rgba(14,165,233,0.28)] dark:shadow-[inset_0_1px_1px_rgba(186,230,253,0.35),0_4px_12px_-2px_rgba(2,6,23,0.55)]"
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10 rounded-xl bg-white dark:bg-white/10 border border-slate-300 dark:border-white/20 shadow-sm"
                   />
                 )}
                 {b}
-              </motion.button>
+              </button>
             );
           })}
-        </motion.div>
+        </div>
 
       </div>
     </section>

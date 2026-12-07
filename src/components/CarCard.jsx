@@ -54,7 +54,8 @@ export default React.memo(function CarCard({
 
   return (
     <article
-      className="glass-card rounded-2xl p-5 flex flex-col justify-between border border-slate-200 dark:border-white/10 hover:border-amberGold-500/50 dark:hover:border-amberGold-500/40 relative group overflow-hidden transition-[transform,border-color,box-shadow] duration-200 shadow-sm hover:shadow-md"
+      onClick={() => onSelectCar(car, cardTab)}
+      className="glass-card rounded-2xl p-5 flex flex-col justify-between border border-slate-200 dark:border-white/10 hover:border-amberGold-500/50 dark:hover:border-amberGold-500/40 relative group overflow-hidden transition-[transform,border-color,box-shadow] duration-200 shadow-sm hover:shadow-md cursor-pointer"
     >
       <div className="flex-1 flex flex-col">
         {/* Top Row: Brand, Years, Timing Badge, Compare */}
@@ -77,6 +78,8 @@ export default React.memo(function CarCard({
               e.stopPropagation();
               onToggleCompare(car);
             }}
+            aria-label={isCompared ? 'Убрать из сравнения' : 'Добавить к сравнению'}
+            aria-pressed={isCompared}
             className={`p-1.5 rounded-xl border transition-colors cursor-pointer shrink-0 ${
               isCompared
                 ? 'bg-amberGold-500 text-slate-950 border-amberGold-400 shadow-glow-amber'
@@ -100,7 +103,7 @@ export default React.memo(function CarCard({
         </div>
 
         {/* Interactive Liquid Glass Tabs inside the card */}
-        <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-slate-200/70 dark:bg-[#0b162a]/80 border border-slate-300/80 dark:border-[#60a5fa]/20 mb-3">
+        <div role="tablist" aria-label="Разделы техкарты" className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-slate-200/70 dark:bg-[#0b162a]/80 border border-slate-300/80 dark:border-[#60a5fa]/20 mb-3">
           {CARD_TABS.map((t) => {
             const Icon = t.icon;
             const active = cardTab === t.id;
@@ -108,7 +111,12 @@ export default React.memo(function CarCard({
               <button
                 key={t.id}
                 type="button"
-                onClick={() => setCardTab(t.id)}
+                role="tab"
+                aria-selected={active}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setCardTab(t.id);
+                }}
                 className={`flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
                   active
                     ? 'bg-white dark:bg-[#1e3a6d] text-slate-900 dark:text-[#e0f2fe] shadow-sm border border-white dark:border-[#93c5fd]/40'
@@ -238,7 +246,10 @@ export default React.memo(function CarCard({
                 <div className="inline-flex rounded-lg bg-slate-200/80 dark:bg-white/10 p-0.5 text-[10px] font-mono font-semibold">
                   <button
                     type="button"
-                    onClick={() => setSteeringSide('lhd')}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSteeringSide('lhd');
+                    }}
                     className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
                       steeringSide === 'lhd'
                         ? 'bg-white dark:bg-sky-500 text-slate-900 dark:text-slate-950 shadow-sm'
@@ -249,7 +260,10 @@ export default React.memo(function CarCard({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setSteeringSide('rhd')}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSteeringSide('rhd');
+                    }}
                     className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
                       steeringSide === 'rhd'
                         ? 'bg-white dark:bg-sky-500 text-slate-900 dark:text-slate-950 shadow-sm'
@@ -298,7 +312,10 @@ export default React.memo(function CarCard({
 
         <button
           type="button"
-          onClick={() => onSelectCar(car, cardTab)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelectCar(car, cardTab);
+          }}
           className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-b from-amberGold-400 to-amberGold-500 text-slate-950 hover:from-amberGold-300 hover:to-amberGold-400 border border-amberGold-400 shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),0_4px_12px_-3px_rgba(245,158,11,0.35)] active:scale-[0.97] transition-all cursor-pointer"
         >
           <span>Техкарта</span>
