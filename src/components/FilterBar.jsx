@@ -102,8 +102,15 @@ export default function FilterBar({
 
   const activeFilterCount = [selectedBrand, selectedFamily, selectedEngine, selectedYear].filter(Boolean).length;
 
+  // The panel has a backdrop-filter, so it is its own stacking context and an
+  // open dropdown would paint under the cards below it. Lifting the whole
+  // panel while a list is open keeps the list on top.
   return (
-    <div className="w-full glass-panel rounded-2xl p-3.5 sm:p-4 mb-5 border border-white/10 shadow-xl">
+    <div
+      className={`w-full glass-panel rounded-2xl p-3.5 sm:p-4 mb-5 border border-white/10 shadow-xl ${
+        openDropdown ? 'relative z-30' : ''
+      }`}
+    >
       <div className="flex flex-col gap-3">
         
         {/* Filter Title & Action Row */}
