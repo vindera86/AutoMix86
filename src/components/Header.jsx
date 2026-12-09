@@ -42,6 +42,7 @@ export default function Header({
   return (
     <>
       <header className="sticky top-0 z-40 w-full glass-panel border-b border-white/10 shadow-lg transition-shadow">
+        <span className="header-retro-line" aria-hidden="true" />
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand & Emblem */}
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">

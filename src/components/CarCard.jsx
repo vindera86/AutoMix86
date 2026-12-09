@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Copy,
   ChevronRight,
@@ -35,6 +35,30 @@ export default React.memo(function CarCard({
 }) {
   const [cardTab, setCardTab] = useState('plugs');
   const [steeringSide, setSteeringSide] = useState('lhd'); // 'lhd' | 'rhd'
+  const cardRef = useRef(null);
+
+  // Pointer-driven specular light + a 3–4° tilt. Mouse only: a touch drag
+  // across a card must not leave it tilted.
+  const handlePointerMove = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+    el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+    el.style.setProperty('--ry', `${((px - 0.5) * 4).toFixed(2)}deg`);
+    el.style.setProperty('--rx', `${((0.5 - py) * 3.4).toFixed(2)}deg`);
+  };
+
+  const handlePointerLeave = () => {
+    const el = cardRef.current;
+    if (!el) return;
+    el.style.setProperty('--ry', '0deg');
+    el.style.setProperty('--rx', '0deg');
+  };
 
   const drive = getTimingBadge(car.timing);
   const driveBadgeClass =
@@ -54,8 +78,11 @@ export default React.memo(function CarCard({
 
   return (
     <article
+      ref={cardRef}
       onClick={() => onSelectCar(car, cardTab)}
-      className="glass-card rounded-2xl p-5 flex flex-col justify-between border border-slate-200 dark:border-white/10 hover:border-amberGold-500/50 dark:hover:border-amberGold-500/40 relative group overflow-hidden transition-[transform,border-color,box-shadow] duration-200 shadow-sm hover:shadow-md cursor-pointer"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className="glass-card h-full rounded-2xl p-5 flex flex-col justify-between border border-slate-200 dark:border-white/10 hover:border-amberGold-500/50 dark:hover:border-amberGold-500/40 relative group overflow-hidden transition-[transform,border-color,box-shadow] duration-200 shadow-sm hover:shadow-md cursor-pointer"
     >
       <div className="flex-1 flex flex-col">
         {/* Top Row: Brand, Years, Timing Badge, Compare */}
@@ -316,7 +343,7 @@ export default React.memo(function CarCard({
             e.stopPropagation();
             onSelectCar(car, cardTab);
           }}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-b from-amberGold-400 to-amberGold-500 text-slate-950 hover:from-amberGold-300 hover:to-amberGold-400 border border-amberGold-400 shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),0_4px_12px_-3px_rgba(245,158,11,0.35)] active:scale-[0.97] transition-all cursor-pointer"
+          className="btn-shine flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-b from-amberGold-400 to-amberGold-500 text-slate-950 hover:from-amberGold-300 hover:to-amberGold-400 border border-amberGold-400 shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),0_4px_12px_-3px_rgba(245,158,11,0.35)] active:scale-[0.97] transition-all cursor-pointer"
         >
           <span>Техкарта</span>
           <ChevronRight className="w-3.5 h-3.5" />

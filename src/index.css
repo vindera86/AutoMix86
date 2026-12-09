@@ -337,8 +337,8 @@ html.theme-switching *::after {
 .sky-star {
   position: absolute;
   border-radius: 9999px;
-  background-color: #dbeafe;
-  box-shadow: 0 0 6px rgba(147, 197, 253, 0.75);
+  background-color: #f4e8ce;
+  box-shadow: 0 0 6px rgba(244, 232, 206, 0.6);
   animation-name: sky-twinkle;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;

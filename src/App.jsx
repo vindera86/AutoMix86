@@ -22,6 +22,7 @@ import Toast from './components/Toast';
 import ScrollToTop from './components/ScrollToTop';
 import QuickResultBanner from './components/QuickResultBanner';
 import VinDecodeBanner from './components/VinDecodeBanner';
+import Reveal from './components/Reveal';
 import {
   isValidVinFormat,
   isVinOrFrameFormat,
@@ -528,13 +529,15 @@ export default function App() {
 
         {/* VIN Decoder Result Banner */}
         {isVinSearch && vinInfo && (
-          <VinDecodeBanner
-            vinInfo={vinInfo}
-            loading={vinLoading}
-            brandMissing={vinDecodeHints.brandMissing}
-            modelMissing={vinDecodeHints.modelMissing}
-            onClear={() => setSearchQuery('')}
-          />
+          <Reveal delay={40}>
+            <VinDecodeBanner
+              vinInfo={vinInfo}
+              loading={vinLoading}
+              brandMissing={vinDecodeHints.brandMissing}
+              modelMissing={vinDecodeHints.modelMissing}
+              onClear={() => setSearchQuery('')}
+            />
+          </Reveal>
         )}
 
         {/* Quick Result Summary when narrowed down to 1 exact car */}
@@ -603,17 +606,18 @@ export default function App() {
         ) : viewMode === 'grid' ? (
           <div className="space-y-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {displayedCars.map((car) => (
-                <CarCard
-                  key={car.id}
-                  car={car}
-                  onSelectCar={handleSelectCar}
-                  onToggleCompare={handleToggleCompare}
-                  isCompared={comparedIds.has(car.id)}
-                  winterMode={winterMode}
-                  searchQuery={isVinSearch ? '' : deferredQuery}
-                  onCopyText={copyToClipboard}
-                />
+              {displayedCars.map((car, index) => (
+                <Reveal key={car.id} delay={Math.min(index, 6) * 55} className="h-full">
+                  <CarCard
+                    car={car}
+                    onSelectCar={handleSelectCar}
+                    onToggleCompare={handleToggleCompare}
+                    isCompared={comparedIds.has(car.id)}
+                    winterMode={winterMode}
+                    searchQuery={isVinSearch ? '' : deferredQuery}
+                    onCopyText={copyToClipboard}
+                  />
+                </Reveal>
               ))}
             </div>
 

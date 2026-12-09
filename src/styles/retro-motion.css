@@ -1,0 +1,405 @@
+/* =========================================================================
+   RETRO LIQUID LAYER
+   Loaded after index.css on purpose: it re-declares the theme tokens and the
+   glass recipes, so the whole site picks up the retro palette without
+   touching every component's class list.
+
+   Palette (from the ribbon reference):
+     navy ink  #090B1A / #0E1124 / #141832
+     cream     #F4E8CE
+     gold      #E07B39
+     red       #D64A3B
+     magenta   #B4284F
+     plum      #8A3AA8
+     olive     #AEB63F
+     teal      #45B3A8
+   ========================================================================= */
+
+:root {
+  --bg-page: #090b1a;
+  --bg-panel: #10132a;
+  --bg-card: #141832;
+  --bg-card-hover: #1b2040;
+  --bg-input: #0b0e20;
+  --border-color: rgba(244, 232, 206, 0.13);
+  --border-card: rgba(244, 232, 206, 0.1);
+  --text-primary: #f7f1e4;
+  --text-secondary: #d5cec0;
+  --text-muted: #9d9cae;
+  --ambient-grad:
+    radial-gradient(58% 46% at 6% -2%, rgba(224, 123, 57, 0.16) 0%, transparent 62%),
+    radial-gradient(52% 42% at 96% 2%, rgba(69, 179, 168, 0.14) 0%, transparent 64%),
+    radial-gradient(70% 55% at 50% 104%, rgba(138, 58, 168, 0.18) 0%, transparent 66%),
+    linear-gradient(180deg, #0c0f24 0%, #090b1a 58%, #060814 100%);
+  --glass-highlight: rgba(255, 255, 255, 0.26);
+  --glass-tint: rgba(255, 255, 255, 0.055);
+  --glass-shadow: rgba(4, 6, 20, 0.9);
+  --sheen: rgba(244, 232, 206, 0.16);
+}
+
+html.light {
+  --bg-page: #f6f0e2;
+  --bg-panel: #fffcf4;
+  --bg-card: #fffdf7;
+  --bg-card-hover: #fbf3e3;
+  --bg-input: #fffdf7;
+  --border-color: #d9cdb4;
+  --border-card: #e5dac4;
+  --text-primary: #1b1a24;
+  --text-secondary: #3b3a46;
+  --text-muted: #6b6675;
+  --ambient-grad:
+    radial-gradient(55% 45% at 8% -4%, rgba(224, 123, 57, 0.18) 0%, transparent 62%),
+    radial-gradient(50% 40% at 94% 4%, rgba(69, 179, 168, 0.16) 0%, transparent 64%),
+    linear-gradient(180deg, #fdf7ea 0%, #f6f0e2 60%, #f2ebdb 100%);
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --glass-tint: rgba(255, 255, 255, 0.62);
+  --glass-shadow: rgba(120, 96, 60, 0.28);
+  --sheen: rgba(255, 255, 255, 0.75);
+}
+
+/* The base paper colour must also win over index.css's hard-coded light body. */
+html.light body {
+  background-color: var(--bg-page) !important;
+  color: var(--text-primary);
+}
+
+/* Light theme: the slate greys from the old palette read blue on cream paper. */
+html.light .bg-slate-50:not(.tech-schematic-screen *):not([data-keep-dark] *),
+html.light .bg-slate-100:not(.tech-schematic-screen *):not([data-keep-dark] *),
+html.light .bg-slate-100\/90:not(.tech-schematic-screen *):not([data-keep-dark] *),
+html.light .bg-slate-200:not(.tech-schematic-screen *):not([data-keep-dark] *),
+html.light .bg-slate-200\/60:not(.tech-schematic-screen *):not([data-keep-dark] *),
+html.light .bg-slate-200\/65:not(.tech-schematic-screen *):not([data-keep-dark] *),
+html.light .bg-slate-200\/70:not(.tech-schematic-screen *):not([data-keep-dark] *) {
+  background-color: #f2e9d8 !important;
+}
+
+html.light .border-slate-200:not(.tech-schematic-screen *):not([data-keep-dark] *),
+html.light .border-slate-300:not(.tech-schematic-screen *):not([data-keep-dark] *) {
+  border-color: #e2d6bf !important;
+}
+
+html.light .text-slate-900:not(.tech-schematic-screen *):not([data-keep-dark] *),
+html.light .text-slate-800:not(.tech-schematic-screen *):not([data-keep-dark] *),
+html.light .text-slate-700:not(.tech-schematic-screen *):not([data-keep-dark] *) {
+  color: #241f1a !important;
+}
+
+/* ================= LIQUID GLASS RECIPES ================= */
+
+.glass-panel {
+  position: relative;
+  background:
+    linear-gradient(180deg, var(--glass-tint) 0%, transparent 58%),
+    var(--bg-panel);
+  border: 1px solid var(--border-color);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  backdrop-filter: blur(18px) saturate(155%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    0 18px 44px -26px var(--glass-shadow);
+}
+
+html.light .glass-panel {
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 rgba(140, 110, 70, 0.08),
+    0 16px 34px -26px var(--glass-shadow);
+}
+
+.glass-card {
+  position: relative;
+  background:
+    linear-gradient(158deg, var(--glass-tint) 0%, transparent 44%),
+    var(--bg-card);
+  border: 1px solid var(--border-card);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 12px 26px -20px var(--glass-shadow);
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    box-shadow 0.24s ease,
+    background-color 0.24s ease;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 390px;
+}
+
+/* Specular highlight that follows the pointer (set from CarCard.jsx). */
+.glass-card::after {
+  content: '';
+  position: absolute;
+  inset: -35%;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 12%),
+    var(--sheen),
+    transparent 64%
+  );
+  transition: opacity 0.32s ease;
+}
+
+@media (hover: hover) {
+  .glass-card:hover {
+    background-color: var(--bg-card-hover);
+    border-color: rgba(233, 164, 91, 0.5);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      0 26px 48px -26px var(--glass-shadow),
+      0 0 32px -16px rgba(224, 123, 57, 0.45);
+  }
+
+  .glass-card:hover::after {
+    opacity: 1;
+  }
+
+  html.light .glass-card:hover {
+    border-color: rgba(196, 98, 42, 0.45);
+  }
+}
+
+.glass-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-input:focus {
+  border-color: rgba(224, 123, 57, 0.65);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 0 0 3px rgba(224, 123, 57, 0.16);
+  outline: none;
+}
+
+/* ================= HERO ACCENT ================= */
+
+.hero-accent {
+  background-image: linear-gradient(92deg, #e9a45b 0%, #f4e8ce 46%, #45b3a8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.light .hero-accent {
+  background-image: linear-gradient(92deg, #a04e23 0%, #8a3aa8 50%, #0f766e 100%) !important;
+}
+
+/* Hero photo scrim on cream paper */
+html.light .hero-fade {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(246, 240, 226, 0.86) 0%,
+    rgba(246, 240, 226, 0.92) 55%,
+    #f6f0e2 100%
+  ) !important;
+}
+
+/* ================= RETRO RIBBONS ================= */
+
+.ribbon-layer {
+  position: absolute;
+  inset: -30px 0 -40px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 14%,
+    #000 78%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 14%,
+    #000 78%,
+    transparent 100%
+  );
+}
+
+.ribbon-cluster {
+  position: absolute;
+  top: -6%;
+  bottom: -6%;
+  width: 190px;
+}
+
+.ribbon-cluster--left {
+  left: -46px;
+}
+
+.ribbon-cluster--right {
+  right: -46px;
+  transform: scaleX(-1);
+}
+
+.ribbon-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 0 10px rgba(224, 123, 57, 0.18));
+}
+
+.ribbon-group {
+  animation: ribbon-drift 16s ease-in-out infinite alternate;
+}
+
+.ribbon-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.92;
+  animation: ribbon-draw 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--ribbon-delay, 0ms);
+}
+
+@keyframes ribbon-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ribbon-drift {
+  from {
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+@media (max-width: 767px) {
+  .ribbon-layer {
+    opacity: 0.3;
+  }
+  .ribbon-cluster {
+    width: 130px;
+  }
+  .ribbon-cluster--left {
+    left: -58px;
+  }
+  .ribbon-cluster--right {
+    right: -72px;
+  }
+}
+
+/* ================= HEADER RETRO LINE ================= */
+
+.header-retro-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #f4e8ce 0%,
+    #e9a45b 16%,
+    #d64a3b 32%,
+    #b4284f 50%,
+    #8a3aa8 66%,
+    #45b3a8 82%,
+    #aeb63f 100%
+  );
+  background-size: 200% 100%;
+  opacity: 0.75;
+  animation: retro-line-shift 14s linear infinite;
+}
+
+@keyframes retro-line-shift {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* ================= SCROLL REVEAL ================= */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  filter: blur(6px);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.5s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ================= BUTTON SHINE ================= */
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-shine::before {
+  content: '';
+  position: absolute;
+  top: -60%;
+  bottom: -60%;
+  left: -120%;
+  width: 60%;
+  transform: skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn-shine:hover::before {
+  opacity: 1;
+  animation: btn-sheen 0.75s ease-out;
+}
+
+@keyframes btn-sheen {
+  from {
+    left: -120%;
+  }
+  to {
+    left: 160%;
+  }
+}
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .ribbon-group,
+  .header-retro-line,
+  .btn-shine:hover::before {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .glass-card {
+    transform: none !important;
+  }
+}
