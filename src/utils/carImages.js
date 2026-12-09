@@ -3,12 +3,15 @@
  *
  * LADA cards use the official renders from lada.ru (cut out of their white
  * background), matched by family and then by body style in the model name.
- * Other brands have no photo in the catalogue, so they fall back to four
- * studio shots picked by body type.
+ * Other brands use the photo that exist.ru shows for the closest model
+ * (src/data/carPhotos.json, built once per catalogue). Cards with no match
+ * fall back to four studio shots picked by body type.
  *
  * Every entry returns { src, kind }, where kind is 'render' for a transparent
  * car render and 'photo' for a full-bleed studio photograph.
  */
+
+import carPhotos from '../data/carPhotos.json';
 
 const LADA = 'assets/cars/lada/';
 
@@ -84,6 +87,9 @@ export function getCarImage(car) {
       }
     }
   }
+
+  const existPhoto = carPhotos[String(car.id)];
+  if (existPhoto) return { src: existPhoto, kind: 'render' };
 
   const text = `${car.family || ''} ${car.model || ''}`;
   if (VAN_RE.test(text)) return photo('van');

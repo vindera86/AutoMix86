@@ -313,6 +313,16 @@ html.light .ribbon-path:first-child {
   transform: scale(1.12);
 }
 
+/* Model names can run long: keep the glass head to two lines so the car
+   behind it stays visible. */
+.car-glass h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 /* Official LADA renders are cut out of their white background, so they sit on
    a tinted panel instead of a photograph and stay sharp. */
 .car-photo.is-render {
