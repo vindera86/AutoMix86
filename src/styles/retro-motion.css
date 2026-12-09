@@ -286,6 +286,31 @@ html.light .ribbon-path:first-child {
   }
 }
 
+/* ================= RETRO CARD ================= */
+
+/* Seven-colour spine across the top of every card. */
+.card-retro-stripe {
+  display: block;
+  flex: none;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #f4e8ce 0%,
+    #45b3a8 17%,
+    #aeb63f 34%,
+    #e07b39 50%,
+    #d64a3b 66%,
+    #b4284f 83%,
+    #8a3aa8 100%
+  );
+  opacity: 0.8;
+  transition: opacity 0.24s ease;
+}
+
+.card-retro:hover .card-retro-stripe {
+  opacity: 1;
+}
+
 /* ================= HEADER RETRO LINE ================= */
 
 .header-retro-line {

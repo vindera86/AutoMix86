@@ -8,8 +8,8 @@ export default function Footer({ totalCars = 280 }) {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           
           <div className="flex items-center gap-3 text-center md:text-left">
-            <div className="h-10 w-10 rounded-xl overflow-hidden p-0.5 bg-gradient-to-br from-amberGold-400/30 to-frost-500/20 border border-white/10">
-              <img src="assets/logo.png" alt="NV86 Logo" className="w-full h-full object-cover rounded-lg" />
+            <div className="h-10 w-10 rounded-xl overflow-hidden border border-white/10">
+              <img src="assets/logo.svg" alt="NV86 Logo" className="w-full h-full object-cover" />
             </div>
             <div>
               <div className="text-base font-bold text-white tracking-tight">

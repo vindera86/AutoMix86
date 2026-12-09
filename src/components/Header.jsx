@@ -46,13 +46,12 @@ export default function Header({
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand & Emblem */}
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="relative flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-xl overflow-hidden p-0.5 bg-gradient-to-br from-amberGold-400/40 via-slate-800 to-frost-500/30 border border-white/20 shadow-lg cursor-pointer">
+            <div className="relative flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-xl overflow-hidden border border-white/15 shadow-lg cursor-pointer">
               <img
-                src="assets/logo.png"
+                src="assets/logo.svg"
                 alt="NV86 AuToMix Logo"
-                className="h-full w-full object-cover rounded-[9px]"
+                className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
             </div>
 
             <div className="min-w-0">
@@ -213,7 +212,7 @@ export default function Header({
               >
                 <div className="flex items-center gap-2.5">
                   <img
-                    src="assets/logo.png"
+                    src="assets/logo.svg"
                     alt="NV86 AuToMix"
                     className={`h-8 w-8 rounded-lg object-cover border ${
                       theme === 'light' ? 'border-slate-200' : 'border-white/20'
