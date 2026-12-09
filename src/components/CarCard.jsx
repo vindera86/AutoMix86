@@ -10,6 +10,7 @@ import {
   Wind
 } from 'lucide-react';
 import { highlightMatch, pickMatchingPart } from '../utils/highlightMatch';
+import { getCarImage } from '../utils/carImages';
 import {
   formatCarTitle,
   getTimingBadge,
@@ -23,28 +24,6 @@ const CARD_TABS = [
   { id: 'winter', label: 'Зима', icon: Snowflake },
   { id: 'wipers', label: 'Щётки', icon: Wind },
 ];
-
-/* The catalogue has no photo per card, so each card borrows one of four
-   studio shots by body type. The glass layer blurs the photo, so the brand
-   on the bodywork is not readable. */
-const BODY_IMAGES = {
-  sedan: 'assets/cars/sedan.jpg',
-  suv: 'assets/cars/suv.jpg',
-  van: 'assets/cars/van.jpg',
-  hatch: 'assets/cars/hatch.jpg',
-};
-
-const VAN_RE = /(газель|соболь|профи|фургон|транзит|transit|boxer|jumper|дукато|ducato|спринтер|sprinter|буханка|2206|3741|фермер|fermer)/i;
-const SUV_RE = /(niva|нива|patriot|патриот|4x4|suv|кросс|cross|tiggo|rav4|duster|дастер|kaptur|captur|creta|sportage|tucson|x-?trail|prado|land\s*cruiser|jolion|dargo|monjaro|vester|archana|h3|sorento|santa\s*fe|vitara|s-cross)/i;
-const HATCH_RE = /(2113|2114|2115|хэтч|hatch|kalina|калина|granta|гранта|picanto|rio|солярис|solaris|i20|i30|polo|getz|матиз|matiz)/i;
-
-function pickBodyImage(car) {
-  const text = `${car.family || ''} ${car.model || ''}`;
-  if (VAN_RE.test(text)) return BODY_IMAGES.van;
-  if (SUV_RE.test(text)) return BODY_IMAGES.suv;
-  if (HATCH_RE.test(text)) return BODY_IMAGES.hatch;
-  return BODY_IMAGES.sedan;
-}
 
 /* One line of the spec sheet: label, dotted leader, value. */
 function SpecRow({ label, value, strong = false, onCopy, copyTitle }) {
@@ -123,7 +102,7 @@ export default React.memo(function CarCard({
   const displayedDenso = pickMatchingPart(car.denso, searchQuery);
   const threadSpecs = parseSparkThreadSpecs(car.thread);
   const wiperSpecs = parseWipersSpecs(car.wipers);
-  const bodyImage = pickBodyImage(car);
+  const carImage = getCarImage(car);
 
   return (
     <article
@@ -131,26 +110,26 @@ export default React.memo(function CarCard({
       className="car-card group h-full flex flex-col cursor-pointer"
     >
       {/* Frosted glass head over the car photo */}
-      <div className="car-photo">
+      <div className={`car-photo${carImage.kind === 'render' ? ' is-render' : ''}`}>
         <img
-          src={bodyImage}
+          src={carImage.src}
           alt=""
           loading="lazy"
           decoding="async"
           aria-hidden="true"
-          className="car-photo-img"
+          className={`car-photo-img${carImage.kind === 'render' ? ' car-photo-img--render' : ''}`}
         />
 
         <div className="car-glass">
           <div className="flex items-start justify-between gap-2">
             <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="rounded-md border border-amberGold-300/45 bg-amberGold-400/20 px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-amberGold-200">
+              <span className="rounded-md border border-amberGold-300/55 bg-[#0b0e20]/72 px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-amberGold-200">
                 {highlightMatch(car.brand, searchQuery)}
               </span>
-              <span className="font-mono text-[11px] text-white/70">
+              <span className="font-mono text-[11px] text-white/80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
                 {car.years || 'Года не указ.'}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-md border border-white/20 bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-white/85">
+              <span className="inline-flex items-center gap-1 rounded-md border border-white/22 bg-[#0b0e20]/62 px-2 py-0.5 text-[10px] font-semibold text-white/90">
                 <span className={`h-1.5 w-1.5 rounded-full ${driveDot}`} aria-hidden="true" />
                 {drive.label}
               </span>
@@ -167,7 +146,7 @@ export default React.memo(function CarCard({
               className={`shrink-0 rounded-lg border p-1.5 transition-colors cursor-pointer ${
                 isCompared
                   ? 'bg-amberGold-400 text-slate-950 border-amberGold-300'
-                  : 'bg-white/10 text-white/75 border-white/25 hover:bg-white/20 hover:text-white'
+                  : 'bg-[#0b0e20]/62 text-white/80 border-white/25 hover:bg-white/20 hover:text-white'
               }`}
               title={isCompared ? 'Убрать из сравнения' : 'Добавить к сравнению'}
             >
