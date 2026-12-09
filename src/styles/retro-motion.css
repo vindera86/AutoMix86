@@ -265,29 +265,73 @@ html.light .ribbon-path:first-child {
   }
 }
 
-/* ================= RETRO CARD ================= */
+/* ================= CAR CARD: GLASS OVER PHOTO ================= */
 
-/* Seven-colour spine across the top of every card. */
-.card-retro-stripe {
-  display: block;
-  flex: none;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    #f4e8ce 0%,
-    #45b3a8 17%,
-    #aeb63f 34%,
-    #e07b39 50%,
-    #d64a3b 66%,
-    #b4284f 83%,
-    #8a3aa8 100%
-  );
-  opacity: 0.8;
-  transition: opacity 0.24s ease;
+.car-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  box-shadow: 0 12px 26px -22px var(--glass-shadow);
+  transition: border-color 0.24s ease, box-shadow 0.24s ease;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 430px;
 }
 
-.card-retro:hover .card-retro-stripe {
-  opacity: 1;
+.car-card:hover {
+  border-color: rgba(233, 164, 91, 0.55);
+  box-shadow: 0 22px 40px -26px var(--glass-shadow);
+}
+
+/* The car photo sits behind the glass. The frost is baked into this layer
+   instead of a live backdrop-filter: 24 cards with a real backdrop blur keep
+   the compositor busy while the grid scrolls. */
+.car-photo {
+  position: relative;
+  flex: none;
+  height: 172px;
+  overflow: hidden;
+  background: #0b0e20;
+}
+
+.car-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  filter: blur(2.4px) saturate(1.08) contrast(1.03) brightness(1.12);
+  transition:
+    filter 0.5s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.car-card:hover .car-photo-img {
+  filter: blur(1.4px) saturate(1.14) contrast(1.04) brightness(1.16);
+  transform: scale(1.12);
+}
+
+.car-glass {
+  position: absolute;
+  inset: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 15px;
+  color: #f7f1e4;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 11, 26, 0.2) 0%,
+    rgba(9, 11, 26, 0.64) 100%
+  );
+  border: 1px solid rgba(244, 232, 206, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3);
 }
 
 /* ================= HEADER RETRO LINE ================= */

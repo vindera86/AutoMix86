@@ -24,6 +24,28 @@ const CARD_TABS = [
   { id: 'wipers', label: 'Щётки', icon: Wind },
 ];
 
+/* The catalogue has no photo per card, so each card borrows one of four
+   studio shots by body type. The glass layer blurs the photo, so the brand
+   on the bodywork is not readable. */
+const BODY_IMAGES = {
+  sedan: 'assets/cars/sedan.jpg',
+  suv: 'assets/cars/suv.jpg',
+  van: 'assets/cars/van.jpg',
+  hatch: 'assets/cars/hatch.jpg',
+};
+
+const VAN_RE = /(газель|соболь|профи|фургон|транзит|transit|boxer|jumper|дукато|ducato|спринтер|sprinter|буханка|2206|3741|фермер|fermer)/i;
+const SUV_RE = /(niva|нива|patriot|патриот|4x4|suv|кросс|cross|tiggo|rav4|duster|дастер|kaptur|captur|creta|sportage|tucson|x-?trail|prado|land\s*cruiser|jolion|dargo|monjaro|vester|archana|h3|sorento|santa\s*fe|vitara|s-cross)/i;
+const HATCH_RE = /(2113|2114|2115|хэтч|hatch|kalina|калина|granta|гранта|picanto|rio|солярис|solaris|i20|i30|polo|getz|матиз|matiz)/i;
+
+function pickBodyImage(car) {
+  const text = `${car.family || ''} ${car.model || ''}`;
+  if (VAN_RE.test(text)) return BODY_IMAGES.van;
+  if (SUV_RE.test(text)) return BODY_IMAGES.suv;
+  if (HATCH_RE.test(text)) return BODY_IMAGES.hatch;
+  return BODY_IMAGES.sedan;
+}
+
 /* One line of the spec sheet: label, dotted leader, value. */
 function SpecRow({ label, value, strong = false, onCopy, copyTitle }) {
   return (
@@ -85,80 +107,91 @@ export default React.memo(function CarCard({
 }) {
   const [cardTab, setCardTab] = useState('plugs');
   const [steeringSide, setSteeringSide] = useState('lhd'); // 'lhd' | 'rhd'
+
   const drive = getTimingBadge(car.timing);
-  const driveBadgeClass =
+  const driveDot =
     drive.type === 'chain'
-      ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/20'
+      ? 'bg-emerald-400'
       : drive.type === 'gear'
-        ? 'text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-500/10 border-sky-200 dark:border-sky-500/20'
+        ? 'bg-sky-400'
         : drive.type === 'none'
-          ? 'text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-white/10 border-slate-300 dark:border-white/15'
-          : 'text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/20';
+          ? 'bg-slate-400'
+          : 'bg-amberGold-400';
 
   const cleanTitle = formatCarTitle(car);
   const displayedNgk = pickMatchingPart(car.ngk, searchQuery);
   const displayedDenso = pickMatchingPart(car.denso, searchQuery);
   const threadSpecs = parseSparkThreadSpecs(car.thread);
   const wiperSpecs = parseWipersSpecs(car.wipers);
+  const bodyImage = pickBodyImage(car);
 
   return (
     <article
       onClick={() => onSelectCar(car, cardTab)}
-      className="glass-card card-retro group h-full flex flex-col overflow-hidden rounded-3xl cursor-pointer"
+      className="car-card group h-full flex flex-col cursor-pointer"
     >
-      {/* Seven-colour spine, the same set as the site rail */}
-      <span className="card-retro-stripe" aria-hidden="true" />
+      {/* Frosted glass head over the car photo */}
+      <div className="car-photo">
+        <img
+          src={bodyImage}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+          className="car-photo-img"
+        />
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
-        {/* Head: brand, years, drive type, compare */}
-        <div className="mb-2 flex items-start justify-between gap-2">
-          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="rounded-md border border-amberGold-500/40 bg-amberGold-500/12 px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-amberGold-700 dark:text-amberGold-300">
-              {highlightMatch(car.brand, searchQuery)}
-            </span>
-            <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-              {car.years || 'Года не указ.'}
-            </span>
-            <span className={`rounded-md border px-2 py-0.5 text-[10px] font-semibold ${driveBadgeClass}`}>
-              {drive.label}
-            </span>
+        <div className="car-glass">
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="rounded-md border border-amberGold-300/45 bg-amberGold-400/20 px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-amberGold-200">
+                {highlightMatch(car.brand, searchQuery)}
+              </span>
+              <span className="font-mono text-[11px] text-white/70">
+                {car.years || 'Года не указ.'}
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-md border border-white/20 bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-white/85">
+                <span className={`h-1.5 w-1.5 rounded-full ${driveDot}`} aria-hidden="true" />
+                {drive.label}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleCompare(car);
+              }}
+              aria-label={isCompared ? 'Убрать из сравнения' : 'Добавить к сравнению'}
+              aria-pressed={isCompared}
+              className={`shrink-0 rounded-lg border p-1.5 transition-colors cursor-pointer ${
+                isCompared
+                  ? 'bg-amberGold-400 text-slate-950 border-amberGold-300'
+                  : 'bg-white/10 text-white/75 border-white/25 hover:bg-white/20 hover:text-white'
+              }`}
+              title={isCompared ? 'Убрать из сравнения' : 'Добавить к сравнению'}
+            >
+              <Scale className="w-4 h-4" />
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onToggleCompare(car);
-            }}
-            aria-label={isCompared ? 'Убрать из сравнения' : 'Добавить к сравнению'}
-            aria-pressed={isCompared}
-            className={`shrink-0 rounded-lg border p-1.5 transition-colors cursor-pointer ${
-              isCompared
-                ? 'bg-amberGold-500 text-slate-950 border-amberGold-400 shadow-glow-amber'
-                : 'bg-transparent text-slate-400 dark:text-slate-500 hover:text-amberGold-600 dark:hover:text-amberGold-300 border-slate-200 dark:border-white/10 hover:border-amberGold-500/50'
-            }`}
-            title={isCompared ? 'Убрать из сравнения' : 'Добавить к сравнению'}
-          >
-            <Scale className="w-4 h-4" />
-          </button>
+          <h3 className="text-[15px] font-extrabold leading-snug tracking-tight text-[#f7f1e4] drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)] sm:text-base">
+            {highlightMatch(cleanTitle, searchQuery)}
+          </h3>
+
+          <div className="flex items-start gap-1.5 text-[11px] text-white/72">
+            <Wrench className="mt-0.5 h-3 w-3 shrink-0 text-amberGold-300" />
+            <span className="leading-snug break-words">{highlightMatch(car.engine, searchQuery)}</span>
+          </div>
         </div>
+      </div>
 
-        {/* Model title */}
-        <h3 className="mb-1 text-base font-extrabold leading-snug tracking-tight text-slate-900 dark:text-white transition-colors group-hover:text-amberGold-600 dark:group-hover:text-amberGold-300 sm:text-lg">
-          {highlightMatch(cleanTitle, searchQuery)}
-        </h3>
-
-        {/* Engine */}
-        <div className="mb-3 flex items-start gap-1.5 text-[11px] text-slate-600 dark:text-slate-400 sm:text-xs">
-          <Wrench className="mt-0.5 h-3 w-3 shrink-0 text-amberGold-600 dark:text-amberGold-400" />
-          <span className="leading-snug break-words">{highlightMatch(car.engine, searchQuery)}</span>
-        </div>
-
-        {/* Tabs: underlined, like a printed index */}
+      {/* Opaque quick-pick block */}
+      <div className="flex flex-1 flex-col px-4 pt-3 sm:px-5">
         <div
           role="tablist"
           aria-label="Разделы техкарты"
-          className="mb-3 flex items-center gap-0.5 border-b border-slate-200 dark:border-white/10"
+          className="mb-2.5 flex items-center gap-0.5 border-b border-slate-200 dark:border-white/10"
         >
           {CARD_TABS.map((t) => {
             const Icon = t.icon;
@@ -192,8 +225,7 @@ export default React.memo(function CarCard({
           })}
         </div>
 
-        {/* Spec sheet */}
-        <div className="mb-3 flex min-h-[150px] flex-1 flex-col justify-between rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3.5 text-xs dark:border-white/10 dark:bg-black/25">
+        <div className="mb-3 flex min-h-[146px] flex-1 flex-col justify-between rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3.5 text-xs dark:border-white/10 dark:bg-black/25">
           {cardTab === 'plugs' && (
             <div className="space-y-2.5">
               <div className="space-y-1.5">
