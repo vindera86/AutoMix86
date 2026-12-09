@@ -8,7 +8,6 @@ import {
   SearchX
 } from 'lucide-react';
 import { highlightMatch } from '../utils/highlightMatch';
-import RetroRibbons from './RetroRibbons';
 import { scoreCarMatch, formatCarTitle } from '../utils/smartSearch';
 
 export default function Hero({ 
@@ -122,9 +121,6 @@ export default function Hero({
 
   return (
     <section className="relative z-30 w-full pt-4 pb-4">
-
-      {/* Retro ribbon art behind the headline */}
-      <RetroRibbons />
 
       {/* Background Graphic & Ambient Lighting */}
       <div className="absolute inset-0 pointer-events-none opacity-20 overflow-hidden">

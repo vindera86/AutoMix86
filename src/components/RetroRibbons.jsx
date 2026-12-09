@@ -1,11 +1,14 @@
 import React from 'react';
 
 /**
- * Retro ribbon art: seven parallel lines that bend across the hero.
- * Reference: 70s rainbow stripe poster on a deep navy field.
+ * Retro ribbon rail: seven parallel lines that run down the left edge of the
+ * whole site. They enter at the top, bend to the right, then continue straight
+ * down and fade out at the bottom, like the 70s rainbow-stripe reference.
  *
- * Only two properties animate (stroke-dashoffset on load, a slow transform
- * drift afterwards), so the layer stays on the compositor and costs no layout.
+ * The layer is fixed, so the rail stays on the side of the page while the
+ * catalogue scrolls. It sits behind the content column (z-index 1) and keeps
+ * to the page gutter, so the panels never cut it. Only stroke-dashoffset
+ * (draw-in) and a slow transform drift animate.
  */
 
 const COLORS = [
@@ -18,49 +21,36 @@ const COLORS = [
   '#8A3AA8', // plum
 ];
 
-const PATH =
-  'M22 -40 V430 Q22 486 66 514 L104 538 Q148 566 148 622 V980';
-
-function RibbonSet({ id }) {
-  return (
-    <svg
-      className="ribbon-svg"
-      viewBox="0 0 300 900"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <g className="ribbon-group">
-        {COLORS.map((color, i) => (
-          <path
-            key={color}
-            d={PATH}
-            pathLength="1"
-            fill="none"
-            stroke={color}
-            strokeWidth="8"
-            className="ribbon-path"
-            style={{
-              '--ribbon-delay': `${140 + i * 90}ms`,
-              '--ribbon-tone': color,
-            }}
-            transform={`translate(${i * 15} 0)`}
-          />
-        ))}
-      </g>
-    </svg>
-  );
-}
+// Enters at the top, bends right once, then runs straight down.
+const PATH = 'M8 -40 V110 Q8 168 26 190 Q44 212 44 270 V940';
 
 export default function RetroRibbons() {
   return (
     <div className="ribbon-layer" aria-hidden="true">
-      <div className="ribbon-cluster ribbon-cluster--left">
-        <RibbonSet id="left" />
-      </div>
-      <div className="ribbon-cluster ribbon-cluster--right">
-        <RibbonSet id="right" />
-      </div>
+      <svg
+        className="ribbon-svg"
+        viewBox="0 0 84 900"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <g className="ribbon-group">
+          {COLORS.map((color, i) => (
+            <path
+              key={color}
+              d={PATH}
+              pathLength="1"
+              fill="none"
+              stroke={color}
+              strokeWidth="5"
+              strokeLinecap="round"
+              className="ribbon-path"
+              style={{ '--ribbon-delay': `${160 + i * 110}ms` }}
+              transform={`translate(${i * 6} 0)`}
+            />
+          ))}
+        </g>
+      </svg>
     </div>
   );
 }

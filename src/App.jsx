@@ -23,6 +23,7 @@ import ScrollToTop from './components/ScrollToTop';
 import QuickResultBanner from './components/QuickResultBanner';
 import VinDecodeBanner from './components/VinDecodeBanner';
 import Reveal from './components/Reveal';
+import RetroRibbons from './components/RetroRibbons';
 import {
   isValidVinFormat,
   isVinOrFrameFormat,
@@ -469,6 +470,9 @@ export default function App() {
       {/* Hardware-accelerated ambient background & serene sky */}
       <div className="ambient-bg" />
       <AmbientSky theme={theme} />
+
+      {/* Retro ribbon rail down the left edge of the whole site */}
+      <RetroRibbons />
 
       {/* Toast popup */}
       <Toast message={toastMessage} visible={isToastVisible} />
