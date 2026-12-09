@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Copy,
   ChevronRight,
@@ -85,46 +85,6 @@ export default React.memo(function CarCard({
 }) {
   const [cardTab, setCardTab] = useState('plugs');
   const [steeringSide, setSteeringSide] = useState('lhd'); // 'lhd' | 'rhd'
-  const cardRef = useRef(null);
-  const frameRef = useRef(0);
-  const pointRef = useRef(null);
-
-  // Pointer-driven specular light + a 3–4° tilt. Mouse only: a touch drag
-  // across a card must not leave it tilted. The work is coalesced into one
-  // animation frame, so a fast mouse writes the style vars once per frame
-  // instead of once per event.
-  const handlePointerMove = (e) => {
-    if (e.pointerType !== 'mouse') return;
-    pointRef.current = { x: e.clientX, y: e.clientY };
-    if (frameRef.current) return;
-    frameRef.current = requestAnimationFrame(() => {
-      frameRef.current = 0;
-      const el = cardRef.current;
-      const point = pointRef.current;
-      if (!el || !point) return;
-      const rect = el.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const px = (point.x - rect.left) / rect.width;
-      const py = (point.y - rect.top) / rect.height;
-      el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-      el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-      el.style.setProperty('--ry', `${((px - 0.5) * 4).toFixed(2)}deg`);
-      el.style.setProperty('--rx', `${((0.5 - py) * 3.4).toFixed(2)}deg`);
-    });
-  };
-
-  const handlePointerLeave = () => {
-    if (frameRef.current) {
-      cancelAnimationFrame(frameRef.current);
-      frameRef.current = 0;
-    }
-    pointRef.current = null;
-    const el = cardRef.current;
-    if (!el) return;
-    el.style.setProperty('--ry', '0deg');
-    el.style.setProperty('--rx', '0deg');
-  };
-
   const drive = getTimingBadge(car.timing);
   const driveBadgeClass =
     drive.type === 'chain'
@@ -143,10 +103,7 @@ export default React.memo(function CarCard({
 
   return (
     <article
-      ref={cardRef}
       onClick={() => onSelectCar(car, cardTab)}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
       className="glass-card card-retro group h-full flex flex-col overflow-hidden rounded-3xl cursor-pointer"
     >
       {/* Seven-colour spine, the same set as the site rail */}
