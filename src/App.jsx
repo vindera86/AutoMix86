@@ -313,11 +313,12 @@ export default function App() {
         if (!car.oem.includes('VIN')) return false;
       }
 
-      // VIN-based filtering when 17-char VIN is entered
+      // VIN-based filtering when 17-char VIN is entered.
+      // An unrecognised VIN must not dump the whole catalogue: show nothing
+      // and let the banner explain why.
       if (isVinSearch && vinInfo) {
-        if (vinInfo.brands.length > 0 && !vinInfo.brands.includes(car.brand)) {
-          return false;
-        }
+        if (vinInfo.brands.length === 0) return false;
+        if (!vinInfo.brands.includes(car.brand)) return false;
         return true;
       }
 
@@ -349,10 +350,32 @@ export default function App() {
         const yearMatches = list.filter((c) => carMatchesYear(c.years, vinInfo.year));
         if (yearMatches.length > 0) list = yearMatches;
       }
+      // The engine size from NHTSA is a strong hint when the catalogue card
+      // covers several engines (e.g. RAV4 2.0 / 2.5).
+      if (vinInfo.displacement && list.length > 1) {
+        const litres = vinInfo.displacement.replace(',', '.').replace(/\s*л\s*$/i, '').trim();
+        const engineMatches = list.filter((c) => (c.engine || '').toLowerCase().includes(litres));
+        if (engineMatches.length > 0) list = engineMatches;
+      }
     }
 
     return list;
   }, [carsData, selectedBrand, selectedFamily, selectedEngine, selectedYear, deferredQuery, activeQuickFilter, isVinSearch, vinInfo]);
+
+  // Explain a poor VIN result instead of leaving an unexplained empty grid:
+  // the brand may be absent from the catalogue, or the decoded model may not
+  // match any card, in which case the whole brand is shown.
+  const vinDecodeHints = useMemo(() => {
+    if (!isVinSearch || !vinInfo) return { brandMissing: false, modelMissing: false };
+    const brandMissing =
+      vinInfo.brands.length > 0 && !carsData.some((c) => vinInfo.brands.includes(c.brand));
+    const hint = (vinInfo.modelHint || '').toLowerCase();
+    const modelMissing =
+      Boolean(hint) &&
+      filteredCars.length > 0 &&
+      !filteredCars.some((c) => `${c.family} ${c.model}`.toLowerCase().includes(hint));
+    return { brandMissing, modelMissing };
+  }, [isVinSearch, vinInfo, carsData, filteredCars]);
 
   const handleSort = useCallback((key) => {
     setSortConfig((prev) => {
@@ -475,6 +498,8 @@ export default function App() {
         onSelectCar={handleSelectCar}
         totalCars={carsData.length}
         filteredCount={filteredCars.length}
+        vinInfo={isVinSearch ? vinInfo : null}
+        vinMatches={isVinSearch && vinInfo ? filteredCars : null}
       />
 
       {/* Main Catalog Workspace */}
@@ -506,6 +531,8 @@ export default function App() {
           <VinDecodeBanner
             vinInfo={vinInfo}
             loading={vinLoading}
+            brandMissing={vinDecodeHints.brandMissing}
+            modelMissing={vinDecodeHints.modelMissing}
             onClear={() => setSearchQuery('')}
           />
         )}

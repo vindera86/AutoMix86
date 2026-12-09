@@ -1,8 +1,26 @@
 import React from 'react';
-import { FileSearch, X, Calendar, Car, Cpu, Loader2 } from 'lucide-react';
+import { FileSearch, X, Calendar, Car, Cpu, Loader2, AlertCircle } from 'lucide-react';
 
-export default function VinDecodeBanner({ vinInfo, loading, onClear }) {
+export default function VinDecodeBanner({ vinInfo, loading, brandMissing, modelMissing, onClear }) {
   if (!vinInfo) return null;
+
+  // Plain-language reason why the grid is wide or empty.
+  const notes = [];
+  if (vinInfo.yearNote) notes.push(vinInfo.yearNote);
+  if (brandMissing) {
+    notes.push(`Марка ${vinInfo.brands.join(' / ')} распознана, но карточек этой марки в каталоге нет`);
+  } else if (modelMissing) {
+    notes.push(`Модель «${vinInfo.modelHint}» распознана, но её нет в каталоге — показаны все карточки марки`);
+  } else if (!vinInfo.modelHint && vinInfo.brands.length > 0) {
+    notes.push(
+      vinInfo.online === false
+        ? 'Модель не определена: интернет-справочник недоступен, выберите семейство в шаге 2'
+        : 'Модель не определена — выберите семейство в шаге 2'
+    );
+  }
+  if (vinInfo.brands.length === 0) {
+    notes.push('Марка не распознана — проверьте VIN (17 символов, без букв I, O, Q)');
+  }
 
   return (
     <div className="glass-panel rounded-2xl p-4 mb-5 border border-frost-400/40 shadow-lg">
@@ -48,12 +66,32 @@ export default function VinDecodeBanner({ vinInfo, loading, onClear }) {
                 </span>
               )}
 
+              {vinInfo.modelSeries && (
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                  {vinInfo.modelSeries}
+                </span>
+              )}
+
               {vinInfo.plant && (
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">
                   {vinInfo.plant}
                 </span>
               )}
             </div>
+
+            {notes.length > 0 && (
+              <div className="mt-2 space-y-1">
+                {notes.map((note) => (
+                  <p
+                    key={note}
+                    className="flex items-start gap-1.5 text-[11px] leading-snug text-amber-700 dark:text-amberGold-400"
+                  >
+                    <AlertCircle className="w-3.5 h-3.5 mt-px shrink-0" />
+                    <span>{note}</span>
+                  </p>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 

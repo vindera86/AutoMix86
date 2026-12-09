@@ -155,6 +155,21 @@ const WMI_MAP = {
 
 // NHTSA Make -> catalog brand name
 const NHTSA_MAKE_MAP = {
+  LADA: ['LADA'],
+  VAZ: ['LADA'],
+  'AVTOVAZ': ['LADA'],
+  UAZ: ['УАЗ'],
+  GAZ: ['ГАЗ'],
+  'GREAT WALL': ['Haval', 'Tank'],
+  HAVAL: ['Haval'],
+  TANK: ['Tank'],
+  GEELY: ['Belgee / Geely'],
+  CHERY: ['Chery / Tenet'],
+  EXEED: ['Chery / Tenet'],
+  CHANGAN: ['Changan'],
+  JETOUR: ['Jetour'],
+  JAECOO: ['Jaecoo'],
+  SUZUKI: ['Suzuki'],
   HYUNDAI: ['Hyundai'],
   KIA: ['KIA'],
   VOLKSWAGEN: ['Volkswagen'],
@@ -176,6 +191,62 @@ const NHTSA_MAKE_MAP = {
 };
 
 const nhtsaCache = new Map();
+
+const VIN_CACHE_KEY = 'nv86-vin-cache-v1';
+const VIN_CACHE_LIMIT = 200;
+const NHTSA_TIMEOUT_MS = 8000;
+
+// The NHTSA answer is cached on the device: a repeated VIN resolves instantly
+// and still works when the API is slow or unreachable.
+function readVinCache(vin) {
+  try {
+    const map = JSON.parse(localStorage.getItem(VIN_CACHE_KEY) || '{}');
+    return map[vin] || null;
+  } catch {
+    return null;
+  }
+}
+
+function writeVinCache(vin, data) {
+  try {
+    const map = JSON.parse(localStorage.getItem(VIN_CACHE_KEY) || '{}');
+    const keys = Object.keys(map);
+    if (keys.length >= VIN_CACHE_LIMIT) {
+      keys.slice(0, keys.length - VIN_CACHE_LIMIT + 1).forEach((k) => delete map[k]);
+    }
+    map[vin] = data;
+    localStorage.setItem(VIN_CACHE_KEY, JSON.stringify(map));
+  } catch {
+    /* localStorage unavailable or full */
+  }
+}
+
+// One retry with a hard timeout: a hanging request must not freeze the banner.
+async function fetchNhtsa(vin, signal) {
+  let lastError = null;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    if (signal?.aborted) throw new Error('aborted');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), NHTSA_TIMEOUT_MS);
+    const forwardAbort = () => controller.abort();
+    signal?.addEventListener('abort', forwardAbort);
+    try {
+      const res = await fetch(
+        `https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${vin}?format=json`,
+        { signal: controller.signal }
+      );
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (error) {
+      lastError = error;
+      if (signal?.aborted) throw error;
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', forwardAbort);
+    }
+  }
+  throw lastError || new Error('NHTSA unavailable');
+}
 
 export function normalizeVin(input) {
   return String(input || '').replace(/[\s-]+/g, '').toUpperCase();
@@ -305,16 +376,26 @@ export function decodeVinLocal(input) {
     ? vdsDetails.brands
     : (wmiEntry ? wmiEntry.brands : []);
 
+  // Position 10 that is not a model-year symbol (0, U, Z, I, O, Q) means the
+  // year is not coded in this VIN. Say so instead of hiding the field.
+  const yearCode = vin[9];
+  const yearKnown = Boolean(year);
+  const yearNote =
+    yearKnown || !yearCode ? '' : `Символ года «${yearCode}» не кодирует модельный год — уточните год вручную`;
+
   return {
     vin,
     wmi,
     brands: resolvedBrands,
     plant: wmiEntry ? wmiEntry.label : '',
     year,
+    yearCode,
+    yearNote,
     modelHint: vdsDetails.modelHint,
     excludeHint: vdsDetails.excludeHint || '',
     displacement: '',
     source: wmiEntry ? 'Локальный справочник РФ/ISO' : 'ISO 3779',
+    online: false,
   };
 }
 
@@ -326,19 +407,22 @@ export async function decodeVinWithNhtsa(input, signal) {
     return nhtsaCache.get(local.vin);
   }
 
+  const cached = readVinCache(local.vin);
+  if (cached) {
+    const restored = { ...local, ...cached, online: true };
+    nhtsaCache.set(local.vin, restored);
+    return restored;
+  }
+
   try {
-    const res = await fetch(
-      `https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${local.vin}?format=json`,
-      { signal }
-    );
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const json = await res.json();
+    const json = await fetchNhtsa(local.vin, signal);
     const row = json?.Results?.[0];
     if (!row) return local;
 
     const makeUpper = (row.Make || '').trim().toUpperCase();
     const nhtsaBrands = NHTSA_MAKE_MAP[makeUpper] || [];
     const nhtsaModel = (row.Model || '').trim();
+    const nhtsaSeries = (row.Series || '').trim();
     const nhtsaYear = parseInt(row.ModelYear, 10) || null;
     const disp = (row.DisplacementL || '').trim();
 
@@ -351,22 +435,36 @@ export async function decodeVinWithNhtsa(input, signal) {
       resolvedBrands = intersection.length > 0 ? intersection : nhtsaBrands;
     }
 
+    const modelHint = local.modelHint || nhtsaModel;
     const merged = {
       ...local,
       brands: resolvedBrands,
-      modelHint: local.modelHint || nhtsaModel,
+      modelHint,
+      modelSeries: local.modelHint ? '' : nhtsaSeries,
       year: local.year || nhtsaYear,
+      yearNote: local.year ? '' : nhtsaYear ? '' : local.yearNote,
       displacement: disp ? `${Number(disp).toFixed(1)} л` : '',
       nhtsaMake: (row.Make || '').trim(),
+      online: true,
       source:
-        local.brands.length > 0 && nhtsaModel
+        local.brands.length > 0 && modelHint
           ? 'Локальный РФ + NHTSA vPIC'
-          : nhtsaModel || nhtsaBrands.length > 0
+          : modelHint || nhtsaBrands.length > 0
             ? 'NHTSA vPIC API'
             : local.source,
     };
 
     nhtsaCache.set(local.vin, merged);
+    writeVinCache(local.vin, {
+      brands: merged.brands,
+      modelHint: merged.modelHint,
+      modelSeries: merged.modelSeries,
+      year: merged.year,
+      yearNote: merged.yearNote,
+      displacement: merged.displacement,
+      nhtsaMake: merged.nhtsaMake,
+      source: merged.source,
+    });
     return merged;
   } catch {
     return local;

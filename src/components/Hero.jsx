@@ -19,7 +19,9 @@ export default function Hero({
   carsData = [],
   onSelectCar,
   totalCars,
-  filteredCount
+  filteredCount,
+  vinInfo = null,
+  vinMatches = null
 }) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -41,6 +43,11 @@ export default function Hero({
 
   // Fast word & model suggestions when user types >= 2 chars
   const { wordChips, carMatches } = useMemo(() => {
+    // A decoded VIN (or frame number) has no text match to score: show the
+    // cards that the decoder selected instead of "ничего не найдено".
+    if (vinMatches) {
+      return { wordChips: [], carMatches: vinMatches.slice(0, 7) };
+    }
     const raw = searchQuery.trim();
     if (raw.length < 2) return { wordChips: [], carMatches: [] };
     const q = raw.toLowerCase();
@@ -74,7 +81,7 @@ export default function Hero({
       wordChips: Array.from(wordSet),
       carMatches: scored.slice(0, 7).map((item) => item.car),
     };
-  }, [searchQuery, brands, carsData]);
+  }, [searchQuery, brands, carsData, vinMatches]);
 
   const rawQuery = searchQuery.trim();
   const hasQuery = rawQuery.length >= 2;
@@ -284,10 +291,16 @@ export default function Hero({
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                      Ничего не найдено по «{rawQuery}»
+                      {vinInfo
+                        ? vinInfo.brands.length > 0
+                          ? `${vinInfo.brands.join(' / ')} распознана, но подходящих карточек нет`
+                          : 'VIN не распознан'
+                        : `Ничего не найдено по «${rawQuery}»`}
                     </p>
                     <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                      Проверьте написание марки или артикула. Работают разговорные названия: «буханка», «семёрка», «веста».
+                      {vinInfo
+                        ? 'Проверьте, что в VIN 17 символов и нет букв I, O, Q. Для японских авто можно ввести номер кузова, например ACV40-0123456.'
+                        : 'Проверьте написание марки или артикула. Работают разговорные названия: «буханка», «семёрка», «веста».'}
                     </p>
                     <button
                       type="button"
