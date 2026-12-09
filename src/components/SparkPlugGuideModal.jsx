@@ -593,6 +593,8 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
                             <img
                               src={plug.image}
                               alt={plug.name}
+                              loading="lazy"
+                              decoding="async"
                               className="max-h-full w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                             />
                             <span
@@ -652,6 +654,8 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
                           <img
                             src="assets/plugs/real-cutaway.webp"
                             alt="Свеча зажигания NGK в разрезе"
+                            loading="lazy"
+                            decoding="async"
                             className="max-h-[420px] w-auto object-contain"
                           />
                           <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100/90 dark:bg-[#0d1117]/85 text-white text-[13px] font-medium">
@@ -713,6 +717,8 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
                                 <img
                                   src={item.image}
                                   alt={item.title}
+                                  loading="lazy"
+                                  decoding="async"
                                   className="max-h-52 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                                 />
                                 <span className="absolute bottom-2 right-2 p-1.5 rounded-lg bg-slate-100/90 dark:bg-[#0d1117]/80 text-white opacity-80 group-hover:opacity-100">
@@ -1207,6 +1213,8 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
                           <img
                             src="assets/plugs/real-fouling.webp"
                             alt="Реальные фото нагара и перегрева свечей NGK"
+                            loading="lazy"
+                            decoding="async"
                             className="max-h-56 w-auto object-contain"
                           />
                         </div>
@@ -1455,6 +1463,7 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
                   <img
                     src={zoomedImg.src}
                     alt={zoomedImg.title}
+                    decoding="async"
                     className="max-h-[80vh] w-auto object-contain"
                   />
                 </motion.div>

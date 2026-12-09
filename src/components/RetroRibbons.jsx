@@ -5,10 +5,10 @@ import React from 'react';
  * whole site. They enter at the top, bend to the right, then continue straight
  * down and fade out at the bottom, like the 70s rainbow-stripe reference.
  *
- * The layer is fixed, so the rail stays on the side of the page while the
- * catalogue scrolls. It sits behind the content column (z-index 1) and keeps
- * to the page gutter, so the panels never cut it. Only stroke-dashoffset
- * (draw-in) and a slow transform drift animate.
+ * The layer is fixed and sits just left of the content column, so the stripes
+ * stay close to the cards on wide screens. It stays behind the content
+ * (z-index 1). Only stroke-dashoffset (draw-in) and a slow transform drift
+ * animate.
  */
 
 const COLORS = [
@@ -22,14 +22,14 @@ const COLORS = [
 ];
 
 // Enters at the top, bends right once, then runs straight down.
-const PATH = 'M8 -40 V110 Q8 168 26 190 Q44 212 44 270 V940';
+const PATH = 'M6 -40 V110 Q6 168 26 190 Q46 212 46 270 V940';
 
 export default function RetroRibbons() {
   return (
     <div className="ribbon-layer" aria-hidden="true">
       <svg
         className="ribbon-svg"
-        viewBox="0 0 84 900"
+        viewBox="0 0 104 900"
         preserveAspectRatio="none"
         aria-hidden="true"
         focusable="false"
@@ -42,11 +42,11 @@ export default function RetroRibbons() {
               pathLength="1"
               fill="none"
               stroke={color}
-              strokeWidth="5"
+              strokeWidth="7"
               strokeLinecap="round"
               className="ribbon-path"
               style={{ '--ribbon-delay': `${160 + i * 110}ms` }}
-              transform={`translate(${i * 6} 0)`}
+              transform={`translate(${i * 9} 0)`}
             />
           ))}
         </g>

@@ -127,6 +127,8 @@ export default function Hero({
         <img 
           src="assets/hero-car.png" 
           alt="" 
+          decoding="async"
+          fetchpriority="low"
           className="w-full h-full object-cover object-center"
         />
         <div className="hero-fade absolute inset-0 bg-gradient-to-b from-carbon-950 via-carbon-950/85 to-carbon-950" />

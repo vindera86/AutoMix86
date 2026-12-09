@@ -627,6 +627,8 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
                       <img 
                         src={detectedMount.cardSrc || detectedMount.iconSrc} 
                         alt={detectedMount.name} 
+                        loading="lazy"
+                        decoding="async"
                         className="h-14 w-28 sm:h-20 sm:w-44 object-contain drop-shadow-sm"
                       />
                     </div>

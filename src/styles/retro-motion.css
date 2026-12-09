@@ -207,14 +207,18 @@ html.light .hero-fade {
 
 /* Fixed rail in the left page gutter: the stripes run down the whole site and
    stay in place while the catalogue scrolls. z-index 1 keeps them above the
-   ambient background and behind the content column (z-10). The width stays
-   under the 112px gutter of a 1440px screen, so panels never cut the lines. */
+   ambient background and behind the content column (z-10).
+
+   margin-left pulls the rail toward the content column on wide screens, so it
+   never drifts far from the cards; on a 1440px screen the margin is 0 and the
+   104px width still fits the 112px gutter. */
 .ribbon-layer {
   position: fixed;
   top: 0;
   bottom: 0;
   left: 0;
-  width: 84px;
+  margin-left: max(0px, calc(50% - 40rem - 116px));
+  width: 104px;
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
@@ -366,38 +370,71 @@ html.light .ribbon-path:first-child {
   position: relative;
   overflow: hidden;
   isolation: isolate;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.22s ease;
 }
 
+/* Warm light band that slides across on hover. A transition, not a keyframe,
+   so it reverses cleanly when the pointer leaves. */
 .btn-shine::before {
   content: '';
   position: absolute;
-  top: -60%;
-  bottom: -60%;
-  left: -120%;
-  width: 60%;
-  transform: skewX(-18deg);
+  inset: -30% -45%;
   background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.55),
-    transparent
+    105deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.62) 50%,
+    transparent 64%
   );
+  transform: translate3d(-72%, 0, 0);
   opacity: 0;
   pointer-events: none;
+  transition:
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease;
 }
 
 .btn-shine:hover::before {
   opacity: 1;
-  animation: btn-sheen 0.75s ease-out;
+  transform: translate3d(72%, 0, 0);
 }
 
-@keyframes btn-sheen {
-  from {
-    left: -120%;
-  }
-  to {
-    left: 160%;
-  }
+/* Inner rim that lights up together with the band. */
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.btn-shine:hover::after {
+  opacity: 1;
+}
+
+.btn-shine:hover {
+  transform: translateY(-1px);
+  filter: saturate(1.06);
+}
+
+.btn-shine:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* ================= BACKGROUND TAB ================= */
+
+/* Stop the ambient loops while the tab is hidden: they are pure decoration
+   and would keep the compositor busy in the background. */
+html.is-hidden .sky-star,
+html.is-hidden .sky-cloud,
+html.is-hidden .sky-shooting-star,
+html.is-hidden .ribbon-group,
+html.is-hidden .header-retro-line {
+  animation-play-state: paused;
 }
 
 /* ================= REDUCED MOTION ================= */
@@ -408,9 +445,17 @@ html.light .ribbon-path:first-child {
     stroke-dashoffset: 0 !important;
   }
   .ribbon-group,
-  .header-retro-line,
-  .btn-shine:hover::before {
+  .header-retro-line {
     animation: none !important;
+  }
+  .btn-shine::before,
+  .btn-shine::after {
+    transition: none !important;
+    opacity: 0 !important;
+  }
+  .btn-shine:hover,
+  .btn-shine:active {
+    transform: none !important;
   }
   .reveal {
     opacity: 1 !important;
