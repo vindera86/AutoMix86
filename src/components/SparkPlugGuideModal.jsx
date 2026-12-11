@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { X, Flame, Ruler, CalendarClock, Snowflake, AlertTriangle, Wrench, Check, Copy } from 'lucide-react';
+import { X, Flame, Ruler, CalendarClock, Snowflake, AlertTriangle, Wrench, Check, Copy, Layers } from 'lucide-react';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 import LiquidTabs from './LiquidTabs';
 
 const TABS = [
   { id: 'basics', label: 'Основы', icon: Flame },
+  { id: 'types', label: 'Виды', icon: Layers },
   { id: 'choose', label: 'Подбор', icon: Ruler },
   { id: 'when', label: 'Когда менять', icon: CalendarClock },
   { id: 'winter', label: 'Зима −40 °C', icon: Snowflake },
@@ -45,6 +46,51 @@ function Step({ n, title, children }) {
   );
 }
 
+// Вид электродов сверху: центр — свеча, дуги — боковые электроды.
+function ElectrodeDiagram({ type }) {
+  const arc = (rotate = 0) => (
+    <path
+      d="M50 22 A28 28 0 0 1 50 78"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="5"
+      strokeLinecap="round"
+      transform={`rotate(${rotate} 50 50)`}
+    />
+  );
+  return (
+    <svg viewBox="0 0 100 100" className="h-14 w-14 shrink-0 text-amberGold-500" aria-hidden="true">
+      {type === 'standard' && (
+        <>
+          <circle cx="50" cy="50" r="9" fill="none" stroke="currentColor" strokeWidth="5" />
+          {arc(0)}
+        </>
+      )}
+      {type === 'vgroove' && (
+        <>
+          <circle cx="50" cy="50" r="9" fill="none" stroke="currentColor" strokeWidth="5" />
+          <path d="M41 50 L50 43 L59 50" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+          {arc(0)}
+        </>
+      )}
+      {type === 'multi' && (
+        <>
+          <circle cx="50" cy="50" r="8" fill="none" stroke="currentColor" strokeWidth="5" />
+          {arc(0)}
+          {arc(120)}
+          {arc(240)}
+        </>
+      )}
+      {type === 'fine' && (
+        <>
+          <circle cx="50" cy="50" r="4.5" fill="none" stroke="currentColor" strokeWidth="4" />
+          {arc(0)}
+        </>
+      )}
+    </svg>
+  );
+}
+
 export default function SparkPlugGuideModal({ isOpen, onClose }) {
   const [tab, setTab] = useState('basics');
   useBodyScrollLock(isOpen);
@@ -81,7 +127,7 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
                 Свечи: понятная инструкция без терминов
               </h2>
               <p className="mt-1 max-w-xl text-xs leading-relaxed text-[color:var(--text-muted)]">
-                Что внутри свечи, как её подобрать, когда менять и почему в ХМАО интервал короче.
+                Что внутри свечи, какие они бывают, как подобрать и когда менять.
               </p>
             </div>
             <button
@@ -161,6 +207,80 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
             </>
           )}
 
+          {tab === 'types' && (
+            <>
+              <Block title="Три материала — три срока" accent>
+                <div className="space-y-2">
+                  {[
+                    { name: 'Никель', life: '20–30 тыс. км', codes: 'NGK BCPR6E-11 · Denso Q20PR-U11', when: 'Штатный вариант, частая замена' },
+                    { name: 'Платина', life: '40–60 тыс. км', codes: 'Bosch FR7DPP+ · Denso PK20TT', when: 'Город, средний пробег' },
+                    { name: 'Иридий', life: '60–100 тыс. км', codes: 'NGK BCPR6EIX-11 · Denso IK20TT', when: 'Трудный доступ, мороз −40 °C' },
+                  ].map((m) => (
+                    <div key={m.name} className="material-row">
+                      <div className="material-head">
+                        <span className="material-name">{m.name}</span>
+                        <span className="material-life">{m.life}</span>
+                      </div>
+                      <div className="material-codes">{m.codes}</div>
+                      <div className="material-when">{m.when}</div>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-[12.5px] text-[color:var(--text-muted)]">
+                  Иридий стоит в 2–3 раза дороже никеля. На моторе с расходом масла смысла нет:
+                  нагар убьёт свечу раньше срока.
+                </p>
+              </Block>
+
+              <Block title="Форма электрода">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {[
+                    { type: 'standard', name: 'Обычный', text: 'Один боковой электрод. Дёшево и надёжно. Чаще всего с никелем.' },
+                    { type: 'vgroove', name: 'V-образный паз', text: 'Канавка на боковом электроде. Искра стабильнее, ресурс тот же. NGK V-Power.' },
+                    { type: 'multi', name: '2–4 боковых', text: 'Надёжнее на бедной смеси и на газу. Служит дольше, стоит дороже. Bosch FR7LDC+.' },
+                    { type: 'fine', name: 'Тонкий иридий', text: 'Центральный электрод 0,4–0,6 мм. Меньше нагрузка на катушку, ресурс до 100 тыс. км.' },
+                  ].map((x) => (
+                    <div key={x.type} className="flex items-start gap-3 rounded-xl border border-[color:var(--border-color)] bg-[color:var(--bg-input)] p-3">
+                      <ElectrodeDiagram type={x.type} />
+                      <div className="min-w-0">
+                        <div className="text-[13.5px] font-bold text-[color:var(--text-primary)]">{x.name}</div>
+                        <p className="mt-0.5 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">{x.text}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-[12.5px] text-[color:var(--text-muted)]">
+                  На картинках вид сверху: в центре свеча, дуги — боковые электроды.
+                </p>
+              </Block>
+
+              <Figure
+                src="assets/guide/electrodes.webp"
+                alt="Электроды свечей крупным планом: изношенная свеча и новая"
+                caption="Слева изношенная свеча, справа новая: электрод выгорает, зазор растёт."
+                credit="Фото: A7N8X / Wikimedia · CC BY-SA 4.0"
+                ratio="4 / 3"
+              />
+
+              <Block title="Как отличить по маркировке">
+                <table className="guide-table">
+                  <thead><tr><th>Марка</th><th>Буквы</th><th>Что значит</th></tr></thead>
+                  <tbody>
+                    <tr><td>NGK</td><td>IX</td><td>иридий (Laser Iridium)</td></tr>
+                    <tr><td>NGK</td><td>V</td><td>V-образный паз (V-Power)</td></tr>
+                    <tr><td>Denso</td><td>IK</td><td>иридий (Iridium Power)</td></tr>
+                    <tr><td>Denso</td><td>PK</td><td>платина (Platinum)</td></tr>
+                    <tr><td>Bosch</td><td>PP</td><td>платина (Platinum Plus)</td></tr>
+                    <tr><td>Bosch</td><td>IR</td><td>иридий</td></tr>
+                  </tbody>
+                </table>
+                <p className="text-[12.5px] text-[color:var(--text-muted)]">
+                  Остальные буквы — размеры и калильное число. Их разбор — во вкладке «Подбор».
+                </p>
+              </Block>
+            </>
+          )}
+
           {tab === 'choose' && (
             <>
               <Block title="Четыре размера, которые нельзя путать" accent>
@@ -195,15 +315,11 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
                 </ul>
               </Block>
 
-              <Block title="Никель, платина или иридий">
-                <table className="guide-table">
-                  <thead><tr><th>Тип</th><th>Ресурс</th><th>Когда брать</th></tr></thead>
-                  <tbody>
-                    <tr><td>Никель</td><td>20–30 тыс.</td><td>Штатный вариант, частая замена</td></tr>
-                    <tr><td>Платина</td><td>40–60 тыс.</td><td>Средний вариант</td></tr>
-                    <tr><td>Иридий</td><td>60–100 тыс.</td><td>Трудный доступ, холодный пуск</td></tr>
-                  </tbody>
-                </table>
+              <Block title="Материал и форма электрода">
+                <p>
+                  Никель, платина, иридий, V-паз и несколько боковых электродов —
+                  с примерами и ресурсом во вкладке «Виды».
+                </p>
               </Block>
 
               <Figure
@@ -367,7 +483,7 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
             </>
           )}
           <p className="guide-credit px-1 pb-1 text-center">
-            Фотографии: Wikimedia Commons (Public domain, CC BY 4.0, CC BY-SA 3.0).
+            Фотографии: Wikimedia Commons (Public domain, CC BY 4.0, CC BY-SA 3.0, CC BY-SA 4.0).
             Показаны реальные свечи, а не рисунки.
           </p>
         </div>

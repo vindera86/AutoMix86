@@ -90,5 +90,6 @@
 | `plug-new.webp` | Новая свеча, искра между электродами | Ralf Schumacher | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Spark-plug01.jpeg) |
 | `plug-worn.webp` | Старые свечи: нагар и выгоревшие электроды | A7N8X | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Candela_rotta.jpg) |
 | `gap-gauge.webp` | Набор щупов для замера зазора | R. Henrik Nilsson | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Early_2000s_wire_spark_plug_gap_gauge_by_Biltema_Sweden.jpg) |
+| `electrodes.webp` | Электроды изношенной и новой свечи крупным планом | A7N8X | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Elettrodi_candele.jpg) |
 
 Подписи с автором и лицензией показаны под каждым фото в модалке.
