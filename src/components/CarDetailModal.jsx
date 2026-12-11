@@ -93,6 +93,17 @@ function Field({ label, value }) {
   );
 }
 
+/** Иридиевые артикулы: код серии (EIX, IK, IQ, ILKAR, IXEH, XU22, IW) или подпись «иридий». */
+const IRIDIUM_CODE = /\bI[KQZ]\d|EIX|ILKAR|IXEH|XU22|IW\d/;
+
+function iridiumParts(text = '') {
+  return splitPills(text).filter((part) => IRIDIUM_CODE.test(part) || /ириди|iridium/i.test(part));
+}
+
+function articleOnly(text = '') {
+  return String(text).replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+}
+
 function splitPills(text = '') {
   return String(text)
     .split(/\s*[\/|]\s*/)
@@ -151,6 +162,10 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
   const hasVinAlert = /по VIN|ВАЖНО/i.test(car.oem);
   const oem = cleanOem(car);
   const isClassicV = /клиновой|10×|10x/i.test(car.belts);
+
+  const iridiumNgk = iridiumParts(car.ngk);
+  const iridiumDenso = iridiumParts(car.denso);
+  const hasIridium = iridiumNgk.length > 0 || iridiumDenso.length > 0;
 
   const copy = (text, label) => onCopyText?.(text, `${label}: скопировано`);
 
@@ -308,15 +323,59 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
               </div>
 
               <div className="spec-block">
-                <span className="spec-block-title">Как проверить коробку</span>
+                <span className="spec-block-title">{hasIridium ? 'Коробки иридиевых серий' : 'Как проверить коробку'}</span>
+
+                {hasIridium && (
+                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                    {iridiumNgk.length > 0 && (
+                      <figure className="guide-figure">
+                        <img
+                          src="assets/guide/ngk-box.webp"
+                          alt="Коробки свечей NGK иридиевой серии Iridium IX"
+                          loading="lazy"
+                          decoding="async"
+                          style={{ aspectRatio: '3 / 2' }}
+                        />
+                        <figcaption>
+                          <span>Серия NGK Iridium IX. Иридий NGK здесь: {iridiumNgk.map(articleOnly).join(', ')}.</span>
+                          <span className="guide-credit">Фото: kemeko1971 / Flickr · CC BY 2.0</span>
+                        </figcaption>
+                      </figure>
+                    )}
+                    {iridiumDenso.length > 0 && (
+                      <figure className="guide-figure">
+                        <img
+                          src="assets/guide/denso-box.webp"
+                          alt="Коробка свечей Denso иридиевой серии Iridium Power"
+                          loading="lazy"
+                          decoding="async"
+                          style={{ aspectRatio: '3 / 2' }}
+                        />
+                        <figcaption>
+                          <span>Серия Denso Iridium Power. Иридий Denso здесь: {iridiumDenso.map(articleOnly).join(', ')}.</span>
+                          <span className="guide-credit">Фото: Laineema / Flickr · CC BY 2.0</span>
+                        </figcaption>
+                      </figure>
+                    )}
+                  </div>
+                )}
+
                 <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] leading-relaxed text-[color:var(--text-secondary)]">
                   <li>Артикул печатают на коробке. Сверьте его с артикулом выше — буква в букву.</li>
                   <li>Никель и иридий одного бренда идут в разных коробках и под разными артикулами.</li>
                   <li>Если буквы в артикуле другие — это другая свеча или подделка.</li>
                 </ul>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">
-                  Как выглядят коробки NGK и Denso — во вкладке «Виды» в разделе «Обучение».
-                </p>
+                {hasIridium ? (
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">
+                    На снимках — Iridium IX и Iridium Power. Другие иридиевые серии, например Laser Iridium
+                    или Iridium Tough, идут в других коробках.
+                  </p>
+                ) : (
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">
+                    В этой карточке иридиевых артикулов нет. Как выглядят коробки NGK и Denso — во вкладке
+                    «Виды» в разделе «Обучение».
+                  </p>
+                )}
               </div>
 
               <div className="spec-block">
