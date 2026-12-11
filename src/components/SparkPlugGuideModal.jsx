@@ -21,6 +21,18 @@ function Block({ title, children, accent = false }) {
   );
 }
 
+function Figure({ src, alt, caption, credit, ratio = '16 / 10' }) {
+  return (
+    <figure className="guide-figure">
+      <img src={src} alt={alt} loading="lazy" decoding="async" style={{ aspectRatio: ratio }} />
+      <figcaption>
+        <span>{caption}</span>
+        <span className="guide-credit">{credit}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 function Step({ n, title, children }) {
   return (
     <div className="guide-step">
@@ -43,14 +55,19 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
       if (e.key === 'Escape') onClose?.();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    // Пока открыто обучение, фоновая подсветка не тратит кадры на blur.
+    document.documentElement.classList.add('guide-open');
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.documentElement.classList.remove('guide-open');
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="guide-title">
-      <div className="ui-fade absolute inset-0 bg-black/72 backdrop-blur-sm" onClick={onClose} />
+      <div className="ui-fade absolute inset-0 bg-[#07090c]/88" onClick={onClose} />
 
       <div className="sheet-panel relative z-10 w-full max-w-3xl" onClick={(e) => e.stopPropagation()}>
         <div className="sheet-head">
@@ -100,6 +117,21 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
                   ))}
                 </div>
               </div>
+
+              <Figure
+                src="assets/guide/anatomy.webp"
+                alt="Разрез свечи зажигания: изолятор, центральный электрод, корпус"
+                caption="Разрез свечи: видно изолятор, центральный электрод и корпус с резьбой."
+                credit="Фото: Wikimedia Commons · Public domain"
+                ratio="5 / 2"
+              />
+
+              <Figure
+                src="assets/guide/plug-new.webp"
+                alt="Новая свеча зажигания крупным планом, между электродами видна искра"
+                caption="Искра проскакивает между электродами. Зазор задаёт её силу."
+                credit="Фото: Ralf Schumacher / Wikimedia · CC BY-SA 3.0"
+              />
 
               <Block title="Два главных слова">
                 <p>
@@ -173,6 +205,14 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
                   </tbody>
                 </table>
               </Block>
+
+              <Figure
+                src="assets/guide/gap-gauge.webp"
+                alt="Набор щупов для замера зазора свечи"
+                caption="Щуп: пластина нужной толщины должна проходить с лёгким сопротивлением."
+                credit="Фото: R. Henrik Nilsson / Wikimedia · CC BY 4.0"
+                ratio="21 / 8"
+              />
 
               <Block title="Три правила подбора">
                 <ul className="list-disc space-y-1 pl-4">
@@ -272,6 +312,13 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
                 </table>
               </Block>
 
+              <Figure
+                src="assets/guide/plug-worn.webp"
+                alt="Старые свечи с нагаром и выгоревшими электродами"
+                caption="Так выглядит износ: нагар, выгоревшие электроды, масляный след."
+                credit="Фото: A7N8X / Wikimedia · CC BY-SA 3.0"
+              />
+
               <Block title="Износ электродов">
                 <p>
                   Нормальный износ — равномерное выгорание до 0,1–0,2 мм. Если один электрод
@@ -319,6 +366,10 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
               </Block>
             </>
           )}
+          <p className="guide-credit px-1 pb-1 text-center">
+            Фотографии: Wikimedia Commons (Public domain, CC BY 4.0, CC BY-SA 3.0).
+            Показаны реальные свечи, а не рисунки.
+          </p>
         </div>
       </div>
     </div>

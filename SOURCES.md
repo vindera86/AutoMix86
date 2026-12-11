@@ -80,3 +80,15 @@
 - Каждой карточке достаётся модель, ближайшая по названию внутри её марки. Для семейств, где в каталоге несколько кузовов, выбирается седан. Coupe, cabrio и пикап не выбираются.
 - 121 карточка без фото: у 83 LADA фото берутся с lada.ru, ещё 38 (УАЗ, ТагАЗ, Ford, ЗАЗ, Nissan, Toyota) — заглушка по типу кузова.
 - Пересборка карты: скрипт `tmp-build-photos.cjs` (нужны выгрузки exist). После смены `cars.json` карту надо собрать заново.
+
+### 5.2 Фото в разделе «Обучение»
+Все снимки — реальные фотографии, не рисунки. Файлы лежат в `public/assets/guide/`, пересобраны в webp (1000 px по ширине).
+
+| Файл | Что на фото | Автор | Лицензия | Страница |
+|---|---|---|---|---|
+| `anatomy.webp` | Разрез свечи: изолятор, электроды, корпус | User:Industry shill | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Spark_plug_guts.jpeg) |
+| `plug-new.webp` | Новая свеча, искра между электродами | Ralf Schumacher | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Spark-plug01.jpeg) |
+| `plug-worn.webp` | Старые свечи: нагар и выгоревшие электроды | A7N8X | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Candela_rotta.jpg) |
+| `gap-gauge.webp` | Набор щупов для замера зазора | R. Henrik Nilsson | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Early_2000s_wire_spark_plug_gap_gauge_by_Biltema_Sweden.jpg) |
+
+Подписи с автором и лицензией показаны под каждым фото в модалке.

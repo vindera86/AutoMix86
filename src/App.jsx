@@ -228,6 +228,7 @@ export default function App() {
       ((cb) => setTimeout(() => cb({ didTimeout: false, timeRemaining: () => 0 }), 1200));
     const id = idle(() => {
       import('./components/CarDetailModal').catch(() => {});
+      import('./components/SparkPlugGuideModal').catch(() => {});
     });
     return () => {
       if (window.cancelIdleCallback && typeof id === 'number') window.cancelIdleCallback(id);
