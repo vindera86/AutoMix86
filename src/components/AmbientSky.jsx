@@ -16,16 +16,22 @@ export default function AmbientSky({ theme }) {
       className="pointer-events-none fixed inset-0 z-0 select-none overflow-hidden"
       style={{ contain: 'strict' }}
     >
+      {/* Мягкий край даёт радиальный градиент, а не filter: blur —
+          так две большие подсветки не занимают GPU при прокрутке. */}
       <div
-        className="absolute -left-40 -top-52 h-[520px] w-[520px] rounded-full blur-[120px]"
+        className="absolute -left-40 -top-52 h-[520px] w-[520px] rounded-full"
         style={{
-          background: isDark ? 'rgba(240,120,50,0.10)' : 'rgba(240,120,50,0.10)',
+          background: isDark
+            ? 'radial-gradient(circle, rgba(240,120,50,0.12) 0%, rgba(240,120,50,0.06) 42%, transparent 72%)'
+            : 'radial-gradient(circle, rgba(240,120,50,0.12) 0%, rgba(240,120,50,0.06) 42%, transparent 72%)',
         }}
       />
       <div
-        className="absolute -right-40 top-[-120px] h-[460px] w-[460px] rounded-full blur-[130px]"
+        className="absolute -right-40 top-[-120px] h-[460px] w-[460px] rounded-full"
         style={{
-          background: isDark ? 'rgba(89,184,213,0.08)' : 'rgba(89,184,213,0.16)',
+          background: isDark
+            ? 'radial-gradient(circle, rgba(89,184,213,0.10) 0%, rgba(89,184,213,0.05) 42%, transparent 72%)'
+            : 'radial-gradient(circle, rgba(89,184,213,0.2) 0%, rgba(89,184,213,0.1) 42%, transparent 72%)',
         }}
       />
     </div>

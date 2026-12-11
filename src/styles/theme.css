@@ -552,9 +552,15 @@ html.is-hidden .sky-shooting-star {
 }
 .liquid-pill-glow {
   z-index: 0;
-  background: rgba(240, 120, 50, 0.4);
-  filter: blur(13px);
-  opacity: 0.5;
+  /* Мягкое свечение градиентом: без filter: blur, который
+     держал отдельный слой в каждой панели вкладок. */
+  background: radial-gradient(
+    60% 80% at 50% 50%,
+    rgba(240, 120, 50, 0.42),
+    rgba(240, 120, 50, 0.14) 55%,
+    transparent 76%
+  );
+  opacity: 0.9;
   transition-duration: 0.64s;
 }
 .liquid-tab {
