@@ -93,3 +93,11 @@
 | `electrodes.webp` | Электроды изношенной и новой свечи крупным планом | A7N8X | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Elettrodi_candele.jpg) |
 
 Подписи с автором и лицензией показаны под каждым фото в модалке.
+
+### 5.3 Упаковка свечей
+Фото коробок — Flickr, лицензия CC BY 2.0. Файлы: `public/assets/guide/ngk-box.webp`, `denso-box.webp`.
+
+- NGK Iridium IX — kemeko1971, [Flickr](https://www.flickr.com/photos/8868801@N03/6090384680).
+- Denso Iridium Power — Laineema, [Flickr](https://www.flickr.com/photos/57389791@N03/5289563521).
+
+На фото серии NGK Iridium IX и Denso Iridium Power. Артикул на снимке может быть другим: он указан на торце коробки.
