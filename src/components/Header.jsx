@@ -125,7 +125,7 @@ export default function Header({
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-[color:var(--border-color)] bg-[color:var(--bg-page)]/88 backdrop-blur-xl">
+      <header className="site-header sticky top-0 z-40 w-full border-b border-[color:var(--border-color)]">
         <span className="header-line" aria-hidden="true" />
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-3 sm:px-6 lg:px-8">
           {/* Знак */}
