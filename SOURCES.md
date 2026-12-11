@@ -100,4 +100,6 @@
 - NGK Iridium IX — kemeko1971, [Flickr](https://www.flickr.com/photos/8868801@N03/6090384680).
 - Denso Iridium Power — Laineema, [Flickr](https://www.flickr.com/photos/57389791@N03/5289563521).
 
-На фото серии NGK Iridium IX и Denso Iridium Power. Артикул на снимке может быть другим: он указан на торце коробки.
+На фото серии NGK Iridium IX и Denso Iridium Power — иридий. Поэтому фото стоят только во вкладке «Виды» раздела «Обучение», где речь идёт об иридии, и подписаны серией. В карточках автомобилей фото коробок нет: там перечислены в основном никелевые свечи (BCPR6E-11, Q20PR-U11), и коробка иридия к ним не относится.
+
+Свободных фото коробок именно BCPR6E-11 и Q20PR-U11 (CC BY / CC0) не найдено: проверены Wikimedia Commons, Openverse и Flickr. Своё фото коробки со склада можно поставить в `public/assets/guide/` и вернуть блок в карточку.

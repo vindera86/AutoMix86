@@ -262,6 +262,29 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
                 ratio="4 / 3"
               />
 
+              <Block title="Коробка иридиевой серии">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <Figure
+                    src="assets/guide/ngk-box.webp"
+                    alt="Четыре коробки свечей NGK Iridium IX"
+                    caption="NGK Iridium IX: серия написана крупно, артикул — на коробке."
+                    credit="Фото: kemeko1971 / Flickr · CC BY 2.0"
+                    ratio="3 / 2"
+                  />
+                  <Figure
+                    src="assets/guide/denso-box.webp"
+                    alt="Коробка Denso Iridium Power и свеча рядом"
+                    caption="Denso Iridium Power: коробка и свеча из неё."
+                    credit="Фото: Laineema / Flickr · CC BY 2.0"
+                    ratio="3 / 2"
+                  />
+                </div>
+                <p className="text-[12.5px] text-[color:var(--text-muted)]">
+                  На снимках — иридиевые серии обоих брендов. Никелевые свечи того же бренда
+                  идут в других коробках и под другими артикулами.
+                </p>
+              </Block>
+
               <Block title="Как отличить по маркировке">
                 <table className="guide-table">
                   <thead><tr><th>Марка</th><th>Буквы</th><th>Что значит</th></tr></thead>

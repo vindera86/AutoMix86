@@ -81,19 +81,6 @@ function Article({ value, onCopied, label }) {
   );
 }
 
-// Фото упаковки: реальная коробка, а не рисунок.
-function PackFigure({ src, alt, caption, credit }) {
-  return (
-    <figure className="guide-figure">
-      <img src={src} alt={alt} loading="lazy" decoding="async" style={{ aspectRatio: '3 / 2' }} />
-      <figcaption>
-        <span>{caption}</span>
-        <span className="guide-credit">{credit}</span>
-      </figcaption>
-    </figure>
-  );
-}
-
 function Field({ label, value }) {
   if (!value) return null;
   return (
@@ -321,24 +308,14 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
               </div>
 
               <div className="spec-block">
-                <span className="spec-block-title">Упаковка: как выглядит коробка</span>
-                <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                  <PackFigure
-                    src="assets/guide/ngk-box.webp"
-                    alt="Четыре коробки свечей NGK Iridium IX в руке"
-                    caption="NGK Iridium IX: серия написана крупно, артикул — на торце."
-                    credit="kemeko1971 / Flickr · CC BY 2.0"
-                  />
-                  <PackFigure
-                    src="assets/guide/denso-box.webp"
-                    alt="Коробка Denso Iridium Power и свеча рядом"
-                    caption="Denso Iridium Power: коробка и свеча из неё."
-                    credit="Laineema / Flickr · CC BY 2.0"
-                  />
-                </div>
-                <p className="text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">
-                  Сверьте артикул на торце коробки с артикулом выше. Если буквы другие —
-                  это другая свеча или подделка.
+                <span className="spec-block-title">Как проверить коробку</span>
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] leading-relaxed text-[color:var(--text-secondary)]">
+                  <li>Артикул печатают на коробке. Сверьте его с артикулом выше — буква в букву.</li>
+                  <li>Никель и иридий одного бренда идут в разных коробках и под разными артикулами.</li>
+                  <li>Если буквы в артикуле другие — это другая свеча или подделка.</li>
+                </ul>
+                <p className="mt-1 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">
+                  Как выглядят коробки NGK и Denso — во вкладке «Виды» в разделе «Обучение».
                 </p>
               </div>
 
