@@ -4,31 +4,31 @@
 
 @layer base {
   :root {
-    --bg-page: #07090e;
-    --bg-panel: #0d1320;
-    --bg-card: #0f1626;
-    --bg-card-hover: #141c30;
-    --bg-input: #0a0e1a;
-    --border-color: rgba(255, 255, 255, 0.1);
-    --border-card: rgba(255, 255, 255, 0.08);
-    --text-primary: #f8fafc;
-    --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
-    --ambient-grad: radial-gradient(circle at 50% -10%, #111a2e 0%, #07090e 65%);
+    --bg-page: #0b0e12;
+    --bg-panel: #11161d;
+    --bg-card: #171e27;
+    --bg-card-hover: #202a35;
+    --bg-input: #0e1319;
+    --border-color: #293441;
+    --border-card: #222b36;
+    --text-primary: #f2f4f7;
+    --text-secondary: #a3adb8;
+    --text-muted: #697582;
+    --ambient-grad: radial-gradient(circle at 50% -10%, #121822 0%, #0b0e12 65%);
   }
 
   html.light {
-    --bg-page: #f1f6fc;
+    --bg-page: #eef1f5;
     --bg-panel: #ffffff;
     --bg-card: #ffffff;
-    --bg-card-hover: #f1f5f9;
+    --bg-card-hover: #f4f7fa;
     --bg-input: #ffffff;
-    --border-color: #cbd5e1;
-    --border-card: #e2e8f0;
-    --text-primary: #0f172a;
-    --text-secondary: #334155;
-    --text-muted: #64748b;
-    --ambient-grad: radial-gradient(circle at 50% -8%, rgba(125, 211, 252, 0.36) 0%, #eef5fc 55%, #f8fafc 100%);
+    --border-color: #d5dde6;
+    --border-card: #e2e8ef;
+    --text-primary: #0b0e12;
+    --text-secondary: #3d4752;
+    --text-muted: #5f6b77;
+    --ambient-grad: radial-gradient(circle at 50% -8%, rgba(89, 184, 213, 0.24) 0%, #eef1f5 55%, #e9edf2 100%);
   }
 
   html, body {
@@ -213,9 +213,7 @@ html.light dialog::backdrop {
 
 .glass-card:hover {
   background-color: var(--bg-card-hover);
-  border-color: rgba(245, 158, 11, 0.5);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px -4px rgba(245, 158, 11, 0.18);
+  border-color: rgba(240, 120, 50, 0.45);
 }
 
 .glass-input {
@@ -226,7 +224,7 @@ html.light dialog::backdrop {
 }
 
 .glass-input:focus {
-  border-color: rgba(245, 158, 11, 0.6);
+  border-color: rgba(240, 120, 50, 0.65);
   outline: none;
 }
 
@@ -254,30 +252,16 @@ dialog::backdrop {
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 158, 11, 0.6);
+  background: rgba(240, 120, 50, 0.6);
 }
 
-/* ---------- Hero accent gradient (readable in both themes) ---------- */
+/* ---------- Hero accent (readable in both themes) ---------- */
 .hero-accent {
-  background-image: linear-gradient(90deg, #fbbf24 0%, #fde68a 50%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #f07832;
 }
 
 html.light .hero-accent {
-  /* darker stops: amber-600 -> amber-800 -> sky-700 keep AA contrast on light backgrounds */
-  background-image: linear-gradient(90deg, #d97706 0%, #b45309 45%, #0369a1 100%) !important;
-}
-
-/* Hero photo fade: dark scrim on dark theme, soft white scrim on light theme */
-html.light .hero-fade {
-  background-image: linear-gradient(
-    to bottom,
-    rgba(248, 250, 252, 0.85) 0%,
-    rgba(248, 250, 252, 0.9) 55%,
-    #f8fafc 100%
-  ) !important;
+  color: #d9621f !important;
 }
 /* Table rows: skip layout/paint for rows outside the viewport */
 .table-row-cv {

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   LayoutGrid,
   Table2,
@@ -7,9 +7,30 @@ import {
   GraduationCap,
   Menu,
   X,
+  Home,
+  Car,
+  Wrench,
+  ScanLine,
+  ChevronRight,
 } from 'lucide-react';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 import ThemeToggle from './ThemeToggle';
+
+const NAV_ITEMS = [
+  { id: 'home', label: 'Главная', icon: Home },
+  { id: 'catalog', label: 'Каталог автомобилей', icon: Car },
+  { id: 'picker', label: 'Подбор запчастей', icon: Wrench },
+  { id: 'vin', label: 'VIN-декодер', icon: ScanLine },
+  { id: 'table', label: 'Таблица', icon: Table2 },
+  { id: 'guide', label: 'Обучение', icon: GraduationCap },
+  { id: 'compare', label: 'Сравнение', icon: Scale },
+];
+
+function scrollToId(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  else window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
 export default function Header({
   viewMode,
@@ -23,6 +44,7 @@ export default function Header({
   setWinterMode,
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [active, setActive] = useState('home');
 
   useBodyScrollLock(mobileMenuOpen);
 
@@ -35,48 +57,110 @@ export default function Header({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileMenuOpen]);
 
+  // Light scroll spy: the nav marks the section the reader is in.
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const filters = document.getElementById('filters');
+        const catalog = document.getElementById('catalog');
+        const y = window.scrollY;
+        if (y < 260) setActive('home');
+        else if (filters && filters.getBoundingClientRect().top < 140) setActive('picker');
+        else if (catalog) setActive('catalog');
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
+  const runAction = useCallback(
+    (id, closeMenu = false) => {
+      if (closeMenu) setMobileMenuOpen(false);
+      setActive(id);
+      if (id === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (id === 'catalog') {
+        scrollToId('catalog');
+      } else if (id === 'picker') {
+        scrollToId('filters');
+      } else if (id === 'vin') {
+        scrollToId('hero-search');
+        setTimeout(() => document.getElementById('hero-search')?.focus(), 420);
+      } else if (id === 'table') {
+        setViewMode('table');
+        scrollToId('catalog');
+      } else if (id === 'guide') {
+        onOpenGuide();
+      } else if (id === 'compare') {
+        setIsCompareOpen(true);
+      }
+    },
+    [onOpenGuide, setIsCompareOpen, setViewMode]
+  );
+
   return (
     <>
-      <header className="sticky top-0 z-40 w-full glass-panel border-b border-white/10 shadow-lg transition-shadow">
-        <span className="header-retro-line" aria-hidden="true" />
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
-          {/* Brand & Emblem */}
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="relative flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-xl overflow-hidden border border-white/15 shadow-lg cursor-pointer">
-              <img
-                src="assets/logo.svg"
-                alt="NV86 AuToMix Logo"
-                className="h-full w-full object-cover"
-              />
-            </div>
+      <header className="sticky top-0 z-40 w-full border-b border-[color:var(--border-color)] bg-[color:var(--bg-page)]/88 backdrop-blur-xl">
+        <span className="header-line" aria-hidden="true" />
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-3 sm:px-6 lg:px-8">
+          {/* Brand */}
+          <button
+            type="button"
+            onClick={() => runAction('home')}
+            className="flex min-w-0 shrink-0 items-center gap-2.5 text-left cursor-pointer"
+            aria-label="NV86 AutoMix — на главную"
+          >
+            <img
+              src="assets/logo.svg"
+              alt=""
+              className="h-9 w-9 shrink-0 rounded-[10px] border border-[color:var(--border-color)] object-cover sm:h-10 sm:w-10"
+            />
+            <span className="min-w-0">
+              <span className="block truncate text-[15px] font-black leading-tight tracking-tight text-[color:var(--text-primary)] sm:text-lg">
+                NV86 <span className="text-amberGold-500">Auto</span>Mix
+              </span>
+              <span className="hidden items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em] text-steel-400 sm:flex">
+                <Snowflake className="h-3 w-3 text-frost-400" />
+                ХМАО · 86
+              </span>
+            </span>
+          </button>
 
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="text-base sm:text-xl font-black tracking-tight text-white font-sans whitespace-nowrap">
-                  NV86 <span className="text-amberGold-400">AuTo</span>Mix
-                </span>
-                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-frost-500/15 text-frost-300 border border-frost-400/20 whitespace-nowrap">
-                  <Snowflake className="w-3 h-3 text-frost-400" />
-                  ХМАО · 86
-                </span>
-              </div>
-            </div>
-          </div>
+          {/* Desktop nav */}
+          <nav
+            className="mx-auto hidden items-center gap-0.5 xl:flex"
+            aria-label="Основная навигация"
+          >
+            {NAV_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => runAction(item.id)}
+                className={`nav-link ${active === item.id ? 'is-active' : ''}`}
+                aria-current={active === item.id ? 'page' : undefined}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
 
-          {/* Desktop Controls (md and above) */}
-          <div className="hidden md:flex items-center gap-2 shrink-0">
-            {/* Winter -40°C / Standard Interval Toggle (Liquid Glass) */}
+          {/* Right side controls */}
+                      <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
             <button
               type="button"
               onClick={() => setWinterMode((prev) => !prev)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs font-semibold tracking-wide transition-all backdrop-blur-md border cursor-pointer ${
+              className={`hidden items-center gap-1.5 rounded-xl border px-2.5 py-1.5 font-mono text-[11px] font-bold tracking-wide transition-colors cursor-pointer sm:flex ${
                 winterMode
-                  ? 'bg-gradient-to-b from-sky-100/90 to-sky-200/75 dark:from-[#1b3a66]/90 dark:to-[#0f2444]/95 text-sky-900 dark:text-[#bae6fd] border-sky-300 dark:border-[#7dd3fc]/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_4px_12px_-3px_rgba(14,165,233,0.25)] dark:shadow-[inset_0_1px_1px_rgba(186,230,253,0.3),0_4px_12px_-3px_rgba(2,6,23,0.5)]'
-                  : 'bg-slate-200/70 dark:bg-[#0b162a]/70 text-slate-700 dark:text-slate-300 border-slate-300/80 dark:border-white/15 hover:bg-slate-200 dark:hover:bg-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5)] dark:shadow-none'
+                  ? 'border-frost-400/40 bg-frost-500/12 text-frost-300'
+                  : 'border-[color:var(--border-color)] text-steel-400 hover:text-[color:var(--text-primary)]'
               }`}
               title={
                 winterMode
@@ -84,336 +168,152 @@ export default function Header({
                   : 'Штатный режим: показаны заводские интервалы замены'
               }
             >
-              <Snowflake className={`w-3.5 h-3.5 ${winterMode ? 'text-sky-600 dark:text-sky-300' : 'text-slate-500 dark:text-slate-400'}`} />
-              <span className="hidden xl:inline">{winterMode ? '-40°C' : 'Штат'}</span>
+              <Snowflake className="h-3.5 w-3.5" />
+              {winterMode ? '-40°C' : 'Штат'}
             </button>
 
-            {/* Day / Night Glassmorphism Toggle */}
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
 
-            {/* View Mode Toggle: Grid / Table (Liquid Glass Pill) */}
-            <div className="relative flex items-center p-1 rounded-2xl bg-slate-200/70 dark:bg-[#0b162a]/75 backdrop-blur-md border border-slate-300/80 dark:border-[#60a5fa]/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.45)] dark:shadow-[inset_0_1px_2px_rgba(147,197,253,0.12)]">
+            <div className="hidden items-center rounded-xl border border-[color:var(--border-color)] p-0.5 2xl:flex">
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
-                className={`relative z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 cursor-pointer ${
+                className={`flex items-center gap-1 rounded-[9px] px-2 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
                   viewMode === 'grid'
-                    ? 'text-slate-900 dark:text-[#e0f2fe]'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    ? 'bg-[color:var(--bg-card-hover)] text-[color:var(--text-primary)]'
+                    : 'text-steel-400 hover:text-[color:var(--text-primary)]'
                 }`}
-                title="Вид: Карточки"
+                title="Вид: карточки"
               >
-                {viewMode === 'grid' && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 -z-10 rounded-xl bg-white dark:bg-white/10 border border-slate-300 dark:border-white/20 shadow-sm"
-                  />
-                )}
-                <LayoutGrid className="w-3.5 h-3.5" />
-                <span className="hidden lg:inline">Карточки</span>
+                <LayoutGrid className="h-3.5 w-3.5" />
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode('table')}
-                className={`relative z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 cursor-pointer ${
+                className={`flex items-center gap-1 rounded-[9px] px-2 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
                   viewMode === 'table'
-                    ? 'text-slate-900 dark:text-[#e0f2fe]'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    ? 'bg-[color:var(--bg-card-hover)] text-[color:var(--text-primary)]'
+                    : 'text-steel-400 hover:text-[color:var(--text-primary)]'
                 }`}
-                title="Вид: Таблица спецификаций"
+                title="Вид: таблица"
               >
-                {viewMode === 'table' && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 -z-10 rounded-xl bg-white dark:bg-white/10 border border-slate-300 dark:border-white/20 shadow-sm"
-                  />
-                )}
-                <Table2 className="w-3.5 h-3.5" />
-                <span className="hidden lg:inline">Таблица</span>
+                <Table2 className="h-3.5 w-3.5" />
               </button>
             </div>
 
-            {/* Spark Plug Training Presentation Trigger (Liquid Glass) */}
-            <button
-              type="button"
-              onClick={onOpenGuide}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl text-xs font-semibold tracking-wide transition-all backdrop-blur-md border cursor-pointer bg-slate-200/70 dark:bg-[#0b162a]/70 text-slate-700 dark:text-slate-300 border-slate-300/80 dark:border-white/15 hover:bg-slate-200 dark:hover:bg-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5)] dark:shadow-none active:scale-[0.97]"
-              title="Обучение по свечам NGK и Denso (презентация)"
-            >
-              <GraduationCap className="w-4 h-4 text-amberGold-600 dark:text-amberGold-400 shrink-0" />
-              <span>Обучение</span>
-            </button>
-
-            {/* Comparison Drawer Trigger (Liquid Glass) */}
             <button
               type="button"
               onClick={() => setIsCompareOpen(true)}
-              className={`relative flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl text-xs font-semibold tracking-wide transition-all backdrop-blur-md border cursor-pointer ${
+              className={`hidden items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer sm:flex ${
                 compareList.length > 0
-                  ? 'bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 border-amber-300 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_4px_14px_-2px_rgba(245,158,11,0.45)]'
-                  : 'bg-slate-200/70 dark:bg-[#0b162a]/70 text-slate-700 dark:text-slate-300 border-slate-300/80 dark:border-white/15 hover:bg-slate-200 dark:hover:bg-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5)] dark:shadow-none'
+                  ? 'border-amberGold-500/60 bg-amberGold-500 text-[#14181d]'
+                  : 'border-[color:var(--border-color)] text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)]'
               }`}
-              title="Сравнение"
             >
-              <Scale className="w-4 h-4" />
-              <span>Сравнение</span>
+              <Scale className="h-3.5 w-3.5" />
+              <span className="hidden md:inline">Сравнение</span>
               {compareList.length > 0 && (
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-950 text-amberGold-400 text-[11px] font-bold font-mono">
+                <span className="rounded-full bg-[#14181d] px-1.5 font-mono text-[10px] font-bold text-amberGold-400">
                   {compareList.length}
                 </span>
               )}
             </button>
-          </div>
 
-          {/* Mobile App Menu Trigger (< md, Liquid Glass) */}
-          <div className="flex md:hidden items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
+              className="flex items-center gap-1.5 rounded-xl border border-[color:var(--border-color)] px-3 py-1.5 text-xs font-semibold text-[color:var(--text-secondary)] transition-colors hover:text-[color:var(--text-primary)] xl:hidden cursor-pointer"
               aria-label="Открыть меню"
-              className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl backdrop-blur-md border text-xs font-semibold transition-colors cursor-pointer ${
-                theme === 'light'
-                  ? 'bg-white/85 hover:bg-white border-sky-300/80 text-slate-900 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_12px_-3px_rgba(14,165,233,0.2)]'
-                  : 'bg-[#122647]/80 hover:bg-[#1a335c]/90 border-[#7dd3fc]/30 text-white shadow-[inset_0_1px_1px_rgba(186,230,253,0.25),0_4px_12px_-3px_rgba(2,6,23,0.5)]'
-              }`}
             >
-              <Menu className="w-4 h-4 text-sky-600 dark:text-sky-300" />
-              <span>Меню</span>
-              {compareList.length > 0 && (
-                <span className="flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-amberGold-500 text-slate-950 text-[10px] font-bold font-mono">
-                  {compareList.length}
-                </span>
-              )}
+              <Menu className="h-4 w-4" />
+              <span className="hidden sm:inline">Меню</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Side App Drawer */}
+      {/* Mobile drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 md:hidden">
-            <div
-              onClick={() => setMobileMenuOpen(false)}
-              className="ui-fade absolute inset-0 bg-black/75"
-            />
+        <div className="fixed inset-0 z-50 xl:hidden">
+          <div
+            onClick={() => setMobileMenuOpen(false)}
+            className="ui-fade absolute inset-0 bg-black/70 backdrop-blur-sm"
+          />
 
-            <aside
-              className={`ui-drawer absolute right-0 top-0 bottom-0 w-[82vw] max-w-xs shadow-2xl flex flex-col border-l ${
-                theme === 'light'
-                  ? 'bg-white border-slate-200 text-slate-900'
-                  : 'bg-[#11151d] border-white/15 text-white'
-              }`}
-            >
-              {/* Drawer Header */}
-              <div
-                className={`flex items-center justify-between px-4 py-4 border-b ${
-                  theme === 'light' ? 'border-slate-200' : 'border-white/10'
+          <aside className="ui-drawer absolute inset-y-0 right-0 flex w-[86vw] max-w-sm flex-col border-l border-[color:var(--border-color)] bg-[color:var(--bg-panel)]">
+            <div className="flex items-center justify-between border-b border-[color:var(--border-color)] px-4 py-4">
+              <div className="flex items-center gap-2.5">
+                <img src="assets/logo.svg" alt="" className="h-9 w-9 rounded-[10px] border border-[color:var(--border-color)]" />
+                <div>
+                  <div className="text-sm font-black tracking-tight text-[color:var(--text-primary)]">
+                    NV86 <span className="text-amberGold-500">Auto</span>Mix
+                  </div>
+                  <div className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-steel-400">
+                    <Snowflake className="h-3 w-3 text-frost-400" />
+                    ХМАО · 86 регион
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Закрыть меню"
+                className="rounded-xl border border-[color:var(--border-color)] p-2 text-[color:var(--text-secondary)] cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <nav className="flex-1 overflow-y-auto p-3" aria-label="Мобильная навигация">
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => runAction(item.id, true)}
+                    className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-[color:var(--text-secondary)] transition-colors hover:bg-[color:var(--bg-card-hover)] hover:text-[color:var(--text-primary)] cursor-pointer"
+                  >
+                    <Icon className="h-4 w-4 text-amberGold-500" />
+                    <span className="flex-1">{item.label}</span>
+                    {item.id === 'compare' && compareList.length > 0 && (
+                      <span className="rounded-full bg-amberGold-500 px-1.5 font-mono text-[10px] font-bold text-[#14181d]">
+                        {compareList.length}
+                      </span>
+                    )}
+                    <ChevronRight className="h-4 w-4 text-steel-500" />
+                  </button>
+                );
+              })}
+            </nav>
+
+            <div className="space-y-2 border-t border-[color:var(--border-color)] p-3">
+              <button
+                type="button"
+                onClick={() => setWinterMode((prev) => !prev)}
+                className={`flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left cursor-pointer ${
+                  winterMode
+                    ? 'border-frost-400/40 bg-frost-500/12'
+                    : 'border-[color:var(--border-color)]'
                 }`}
               >
-                <div className="flex items-center gap-2.5">
-                  <img
-                    src="assets/logo.svg"
-                    alt="NV86 AuToMix"
-                    className={`h-8 w-8 rounded-lg object-cover border ${
-                      theme === 'light' ? 'border-slate-200' : 'border-white/20'
-                    }`}
-                  />
-                  <div>
-                    <div className="text-sm font-black tracking-tight">
-                      NV86 <span className="text-amberGold-500">AuTo</span>Mix
-                    </div>
-                    <div
-                      className={`text-[11px] flex items-center gap-1 ${
-                        theme === 'light' ? 'text-sky-700' : 'text-frost-300'
-                      }`}
-                    >
-                      <Snowflake className="w-3 h-3 text-frost-500" />
-                      <span>ХМАО · 86 регион</span>
-                    </div>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-label="Закрыть меню"
-                  className={`p-2 rounded-xl border ${
-                    theme === 'light'
-                      ? 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700'
-                      : 'bg-white/5 hover:bg-white/10 border-white/10 text-slate-300'
-                  }`}
-                >
-                  <X className="w-4 h-4" />
-                </button>
+                <span className="flex items-center gap-2 text-xs font-semibold text-[color:var(--text-primary)]">
+                  <Snowflake className="h-4 w-4 text-frost-400" />
+                  Режим ХМАО (-40 °C)
+                </span>
+                <span className="font-mono text-[10px] font-bold text-steel-400">
+                  {winterMode ? 'ВКЛ' : 'ВЫКЛ'}
+                </span>
+              </button>
+
+              <div className="flex items-center justify-between rounded-xl border border-[color:var(--border-color)] px-3 py-2.5">
+                <span className="text-xs font-semibold text-[color:var(--text-primary)]">
+                  Тема
+                </span>
+                <ThemeToggle theme={theme} onToggle={toggleTheme} />
               </div>
-
-              {/* Drawer Actions */}
-              <div className="flex-1 overflow-y-auto p-4 space-y-3">
-                {/* Winter mode */}
-                <button
-                  type="button"
-                  onClick={() => setWinterMode((prev) => !prev)}
-                  className={`w-full flex items-center justify-between p-3.5 rounded-xl border text-left transition-colors ${
-                    winterMode
-                      ? theme === 'light'
-                        ? 'bg-sky-50 border-sky-300 text-slate-900'
-                        : 'bg-frost-500/15 border-frost-400/35 text-white'
-                      : theme === 'light'
-                        ? 'bg-slate-50 border-slate-200 text-slate-700'
-                        : 'bg-white/5 border-white/10 text-slate-300'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Snowflake
-                      className={`w-4 h-4 ${winterMode ? 'text-sky-500' : 'text-slate-400'}`}
-                    />
-                    <div>
-                      <div className="text-xs font-bold">Режим ХМАО (-40 °C)</div>
-                      <div className={`text-[11px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
-                        {winterMode ? 'Включены зимние интервалы' : 'Штатные интервалы РФ'}
-                      </div>
-                    </div>
-                  </div>
-                  <span
-                    className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
-                      winterMode
-                        ? theme === 'light'
-                          ? 'bg-sky-200 text-sky-900'
-                          : 'bg-frost-400/20 text-frost-300'
-                        : theme === 'light'
-                          ? 'bg-slate-200 text-slate-600'
-                          : 'bg-white/10 text-slate-400'
-                    }`}
-                  >
-                    {winterMode ? 'ВКЛ' : 'ВЫКЛ'}
-                  </span>
-                </button>
-
-                {/* Theme */}
-                <div
-                  className={`w-full flex items-center justify-between p-3.5 rounded-xl border ${
-                    theme === 'light'
-                      ? 'bg-slate-50 border-slate-200 text-slate-900'
-                      : 'bg-white/5 border-white/10 text-white'
-                  }`}
-                >
-                  <div>
-                    <div className="text-xs font-bold">Тема оформления</div>
-                    <div className={`text-[11px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
-                      {theme === 'dark' ? 'Тёмная (ночная)' : 'Светлая (дневная)'}
-                    </div>
-                  </div>
-                  <ThemeToggle theme={theme} onToggle={toggleTheme} />
-                </div>
-
-                {/* View Mode */}
-                <div
-                  className={`p-3.5 rounded-xl border space-y-2 ${
-                    theme === 'light'
-                      ? 'bg-slate-50 border-slate-200'
-                      : 'bg-white/5 border-white/10'
-                  }`}
-                >
-                  <div className={`text-xs font-bold ${theme === 'light' ? 'text-slate-900' : 'text-slate-200'}`}>
-                    Вид каталога
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setViewMode('grid');
-                        setMobileMenuOpen(false);
-                      }}
-                      className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold border ${
-                        viewMode === 'grid'
-                          ? theme === 'light'
-                            ? 'bg-amber-100 text-amber-900 border-amber-400'
-                            : 'bg-amberGold-500/20 text-amberGold-300 border-amberGold-500/40'
-                          : theme === 'light'
-                            ? 'bg-white text-slate-600 border-slate-200'
-                            : 'bg-black/20 text-slate-400 border-white/10'
-                      }`}
-                    >
-                      <LayoutGrid className="w-3.5 h-3.5" />
-                      <span>Карточки</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setViewMode('table');
-                        setMobileMenuOpen(false);
-                      }}
-                      className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold border ${
-                        viewMode === 'table'
-                          ? theme === 'light'
-                            ? 'bg-amber-100 text-amber-900 border-amber-400'
-                            : 'bg-amberGold-500/20 text-amberGold-300 border-amberGold-500/40'
-                          : theme === 'light'
-                            ? 'bg-white text-slate-600 border-slate-200'
-                            : 'bg-black/20 text-slate-400 border-white/10'
-                      }`}
-                    >
-                      <Table2 className="w-3.5 h-3.5" />
-                      <span>Таблица</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Training Presentation */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onOpenGuide();
-                  }}
-                  className={`w-full flex items-center gap-3 p-3.5 rounded-xl border text-left ${
-                    theme === 'light'
-                      ? 'bg-amber-50 border-amber-300 text-slate-900'
-                      : 'bg-amberGold-500/15 border-amberGold-500/35 text-white'
-                  }`}
-                >
-                  <GraduationCap className={`w-5 h-5 shrink-0 ${theme === 'light' ? 'text-amber-700' : 'text-amberGold-400'}`} />
-                  <div>
-                    <div className={`text-xs font-bold ${theme === 'light' ? 'text-amber-900' : 'text-amberGold-300'}`}>
-                      Обучение по свечам
-                    </div>
-                    <div className={`text-[11px] ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`}>
-                      NGK &amp; Denso: 9 слайдов, коды, фото
-                    </div>
-                  </div>
-                </button>
-
-                {/* Compare */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setIsCompareOpen(true);
-                  }}
-                  className={`w-full flex items-center justify-between p-3.5 rounded-xl border text-left ${
-                    theme === 'light'
-                      ? 'bg-slate-50 border-slate-200 text-slate-900'
-                      : 'bg-white/5 border-white/10 text-white'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Scale className={`w-4 h-4 ${theme === 'light' ? 'text-slate-700' : 'text-slate-300'}`} />
-                    <div>
-                      <div className="text-xs font-bold">Сравнение авто</div>
-                      <div className={`text-[11px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
-                        {compareList.length > 0
-                          ? `Выбрано: ${compareList.length}`
-                          : 'Пока ничего не выбрано'}
-                      </div>
-                    </div>
-                  </div>
-                  {compareList.length > 0 && (
-                    <span className="px-2 py-0.5 rounded-full bg-amberGold-500 text-slate-950 text-xs font-bold font-mono">
-                      {compareList.length}
-                    </span>
-                  )}
-                </button>
-              </div>
-            </aside>
+            </div>
+          </aside>
         </div>
       )}
     </>

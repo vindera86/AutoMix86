@@ -1,0 +1,495 @@
+/* =========================================================================
+   NV86 AutoMix — design layer
+   Loaded after index.css on purpose: it re-declares the theme tokens and the
+   surface recipes, so every component picks up the palette from one place.
+
+   Palette
+     page      #0B0E12
+     panel     #11161D
+     card      #171E27
+     elevated  #202A35
+     border    #293441
+     orange    #F07832 / hover #FF914D
+     steel     #82909E
+     cold blue #59B8D5
+     text      #F2F4F7 / #A3ADB8 / #697582
+   ========================================================================= */
+
+:root {
+  --bg-page: #0b0e12;
+  --bg-panel: #11161d;
+  --bg-card: #171e27;
+  --bg-card-hover: #202a35;
+  --bg-input: #0e1319;
+  --border-color: #293441;
+  --border-card: #222b36;
+  --text-primary: #f2f4f7;
+  --text-secondary: #a3adb8;
+  --text-muted: #697582;
+  --accent: #f07832;
+  --accent-hover: #ff914d;
+  --cold: #59b8d5;
+  --ambient-grad:
+    radial-gradient(48% 40% at 6% -8%, rgba(240, 120, 50, 0.14) 0%, transparent 62%),
+    radial-gradient(46% 38% at 98% -4%, rgba(89, 184, 213, 0.1) 0%, transparent 64%),
+    linear-gradient(180deg, #0b0e12 0%, #0b0e12 58%, #090c10 100%);
+  --glass-highlight: rgba(255, 255, 255, 0.06);
+  --glass-tint: rgba(255, 255, 255, 0.025);
+  --glass-shadow: rgba(0, 0, 0, 0.62);
+}
+
+html.light {
+  --bg-page: #eef1f5;
+  --bg-panel: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f4f7fa;
+  --bg-input: #ffffff;
+  --border-color: #d5dde6;
+  --border-card: #e2e8ef;
+  --text-primary: #0b0e12;
+  --text-secondary: #3d4752;
+  --text-muted: #5f6b77;
+  --ambient-grad:
+    radial-gradient(48% 40% at 6% -8%, rgba(240, 120, 50, 0.1) 0%, transparent 62%),
+    radial-gradient(46% 38% at 98% -4%, rgba(89, 184, 213, 0.14) 0%, transparent 64%),
+    linear-gradient(180deg, #f6f8fa 0%, #eef1f5 60%, #e9edf2 100%);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-tint: rgba(255, 255, 255, 0.6);
+  --glass-shadow: rgba(15, 23, 42, 0.14);
+}
+
+html.light body {
+  background-color: var(--bg-page) !important;
+  color: var(--text-primary);
+}
+
+/* ================= SURFACES ================= */
+
+.glass-panel {
+  position: relative;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 18px 44px -32px var(--glass-shadow);
+}
+
+.glass-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 14px 30px -24px var(--glass-shadow);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+@media (hover: hover) {
+  .glass-card:hover {
+    background-color: var(--bg-card-hover);
+    border-color: rgba(240, 120, 50, 0.45);
+    box-shadow: 0 22px 40px -26px var(--glass-shadow);
+  }
+
+  html.light .glass-card:hover {
+    border-color: rgba(217, 98, 31, 0.4);
+  }
+}
+
+.glass-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.glass-input:focus {
+  border-color: rgba(240, 120, 50, 0.7);
+  box-shadow: 0 0 0 3px rgba(240, 120, 50, 0.16);
+  outline: none;
+}
+
+/* ================= TYPOGRAPHY / ACCENT ================= */
+
+.hero-accent {
+  color: var(--accent);
+}
+
+html.light .hero-accent {
+  color: #d9621f;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ================= BUTTONS ================= */
+
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #14181d;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 145, 77, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 12px 26px -14px rgba(240, 120, 50, 0.7);
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 16px 30px -14px rgba(255, 145, 77, 0.75);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(240, 120, 50, 0.45);
+  transform: translateY(-1px);
+}
+
+html.light .btn-secondary:hover {
+  background: rgba(11, 14, 18, 0.04);
+}
+
+/* Light sweep used by the main call to action and card buttons */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-shine::before {
+  content: '';
+  position: absolute;
+  inset: -30% -45%;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 62%
+  );
+  transform: translate3d(-72%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.btn-shine:hover::before {
+  opacity: 1;
+  transform: translate3d(72%, 0, 0);
+}
+
+/* ================= HERO ================= */
+
+.hero-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+  opacity: 0.9;
+}
+
+.hero-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--bg-page) 4%, rgba(11, 14, 18, 0.86) 38%, rgba(11, 14, 18, 0.2) 72%),
+    linear-gradient(180deg, rgba(11, 14, 18, 0.2) 0%, rgba(11, 14, 18, 0.5) 62%, var(--bg-page) 100%);
+}
+
+html.light .hero-stage::after {
+  background:
+    linear-gradient(90deg, var(--bg-page) 4%, rgba(238, 241, 245, 0.9) 38%, rgba(238, 241, 245, 0.35) 72%),
+    linear-gradient(180deg, rgba(238, 241, 245, 0.3) 0%, rgba(238, 241, 245, 0.65) 62%, var(--bg-page) 100%);
+}
+
+html.light .hero-stage img {
+  opacity: 0.85;
+}
+
+/* On phones the car sits right behind the text: deepen the scrim. */
+@media (max-width: 640px) {
+  .hero-stage::after {
+    background:
+      linear-gradient(180deg, rgba(11, 14, 18, 0.82) 0%, rgba(11, 14, 18, 0.9) 46%, rgba(11, 14, 18, 0.96) 100%);
+  }
+  html.light .hero-stage::after {
+    background:
+      linear-gradient(180deg, rgba(238, 241, 245, 0.9) 0%, rgba(238, 241, 245, 0.94) 46%, rgba(238, 241, 245, 0.98) 100%);
+  }
+  .hero-stage img {
+    opacity: 0.7;
+  }
+}
+
+/* Horizontal chip rail: fade the cut edge so it reads as scrollable. */
+.chip-rail {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
+}
+
+@media (min-width: 640px) {
+  .chip-rail {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* ================= NAV ================= */
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color 0.16s ease, background-color 0.16s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+html.light .nav-link:hover {
+  background: rgba(11, 14, 18, 0.05);
+}
+
+.nav-link.is-active {
+  color: var(--text-primary);
+}
+
+.nav-link.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* ================= CAR CARD: GLASS OVER PHOTO ================= */
+
+.car-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  box-shadow: 0 14px 30px -26px var(--glass-shadow);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 430px;
+}
+
+.car-card:hover {
+  border-color: rgba(240, 120, 50, 0.5);
+  box-shadow: 0 24px 46px -28px var(--glass-shadow);
+  transform: translateY(-2px);
+}
+
+/* The car photo sits behind the glass. The frost is baked into this layer
+   instead of a live backdrop-filter: 24 cards with a real backdrop blur keep
+   the compositor busy while the grid scrolls. */
+.car-photo {
+  position: relative;
+  flex: none;
+  height: 184px;
+  overflow: hidden;
+  background: #0e1319;
+}
+
+.car-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  filter: blur(2.2px) saturate(1.05) contrast(1.04) brightness(1.06);
+  transition:
+    filter 0.5s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.car-card:hover .car-photo-img {
+  filter: blur(1.2px) saturate(1.12) contrast(1.05) brightness(1.1);
+  transform: scale(1.09);
+}
+
+/* Model names can run long: keep the glass head to two lines so the car
+   behind it stays visible. */
+.car-glass h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Cut-out renders (official LADA shots and the exist.ru photos) sit on a tinted
+   panel instead of a photograph and stay sharp. */
+.car-photo.is-render {
+  background:
+    radial-gradient(110% 90% at 74% 4%, rgba(240, 120, 50, 0.16) 0%, transparent 60%),
+    radial-gradient(90% 80% at 10% 98%, rgba(89, 184, 213, 0.12) 0%, transparent 58%),
+    linear-gradient(160deg, #202a35 0%, #171e27 56%, #0e1319 100%);
+}
+
+.car-photo-img--render,
+.car-card:hover .car-photo-img--render {
+  object-fit: contain;
+  object-position: 50% 42%;
+  padding: 4px 12px 20px;
+  transform: none;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.55));
+}
+
+.car-glass {
+  position: absolute;
+  inset: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  color: #f2f4f7;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 14, 18, 0.12) 0%,
+    rgba(11, 14, 18, 0.58) 46%,
+    rgba(9, 12, 16, 0.9) 100%
+  );
+  border: 1px solid rgba(242, 244, 247, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* ================= HEADER LINE ================= */
+
+.header-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(240, 120, 50, 0.55) 22%,
+    rgba(89, 184, 213, 0.35) 62%,
+    transparent 100%
+  );
+}
+
+/* ================= SCROLL REVEAL ================= */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ================= BACKGROUND TAB ================= */
+
+html.is-hidden .sky-star,
+html.is-hidden .sky-cloud,
+html.is-hidden .sky-shooting-star {
+  animation-play-state: paused;
+}
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::before {
+    transition: none !important;
+    opacity: 0 !important;
+  }
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .car-card:hover {
+    transform: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .car-photo-img,
+  .car-card:hover .car-photo-img {
+    transform: none !important;
+  }
+}

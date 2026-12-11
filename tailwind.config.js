@@ -8,56 +8,38 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Retro navy ink (reference: deep indigo background of the ribbon art)
+        // Dark automotive surfaces: page -> panel -> card -> elevated -> border
         carbon: {
-          950: '#090B1A',
-          900: '#0E1124',
-          850: '#141832',
-          800: '#1B2040',
-          700: '#272E55',
+          950: '#0B0E12',
+          900: '#11161D',
+          850: '#171E27',
+          800: '#202A35',
+          700: '#293441',
         },
-        // Retro gold / burnt orange (replaces the old amber)
+        // Primary accent (orange)
         amberGold: {
-          200: '#F8E7C9',
-          300: '#F2D19C',
-          400: '#E9A45B',
-          500: '#E07B39',
-          600: '#C4622A',
-          700: '#A04E23',
-          950: '#3A1F14',
+          200: '#FFD9C0',
+          300: '#FFB27D',
+          400: '#FF914D',
+          500: '#F07832',
+          600: '#D9621F',
+          700: '#B44E17',
+          950: '#331508',
         },
-        // Retro teal (replaces the old cold blue accent)
+        // Cold steel-blue accent
         frost: {
-          200: '#C6E8E3',
-          300: '#95D6CE',
-          400: '#5CBFB5',
-          500: '#45B3A8',
-          950: '#0C2B2A',
+          200: '#CBEBF5',
+          300: '#96D7E9',
+          400: '#59B8D5',
+          500: '#3E9EBC',
+          950: '#0C2A34',
         },
-        // Retro ribbon ramp, for stripe art and highlights
-        cream: {
-          100: '#FBF5E7',
-          200: '#F4E8CE',
-          300: '#EADCC0',
-          400: '#DCC9A6',
-        },
-        plum: {
-          400: '#A855C7',
-          500: '#8A3AA8',
-          600: '#6E2A7F',
-        },
-        magenta: {
-          400: '#D9426B',
-          500: '#B4284F',
-        },
-        retroRed: {
-          400: '#E2624A',
-          500: '#D64A3B',
-        },
-        olive: {
-          400: '#C4CB5E',
-          500: '#AEB63F',
-          600: '#8E9530',
+        // Neutral steel greys for captions and dividers
+        steel: {
+          300: '#A3ADB8',
+          400: '#82909E',
+          500: '#697582',
+          600: '#4C5661',
         },
       },
       fontFamily: {
@@ -65,9 +47,13 @@ export default {
         mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        'glass-inset': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.25)',
-        'glow-amber': '0 0 25px -5px rgba(224, 123, 57, 0.4)',
-        'glow-frost': '0 0 25px -5px rgba(69, 179, 168, 0.4)',
+        'glass-inset': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.06)',
+        'glow-amber': '0 0 30px -8px rgba(240, 120, 50, 0.45)',
+        'glow-frost': '0 0 30px -8px rgba(89, 184, 213, 0.4)',
+        'panel': '0 18px 44px -30px rgba(0, 0, 0, 0.9)',
+      },
+      maxWidth: {
+        page: '80rem',
       },
     },
   },

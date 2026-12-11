@@ -23,7 +23,6 @@ import ScrollToTop from './components/ScrollToTop';
 import QuickResultBanner from './components/QuickResultBanner';
 import VinDecodeBanner from './components/VinDecodeBanner';
 import Reveal from './components/Reveal';
-import RetroRibbons from './components/RetroRibbons';
 import {
   isValidVinFormat,
   isVinOrFrameFormat,
@@ -476,12 +475,9 @@ export default function App() {
   return (
     <div className="relative flex flex-col min-h-screen font-sans selection:bg-amberGold-500/30">
       
-      {/* Hardware-accelerated ambient background & serene sky */}
+      {/* Hardware-accelerated ambient background and light depth */}
       <div className="ambient-bg" />
       <AmbientSky theme={theme} />
-
-      {/* Retro ribbon rail down the left edge of the whole site */}
-      <RetroRibbons />
 
       {/* Toast popup */}
       <Toast message={toastMessage} visible={isToastVisible} />
@@ -517,9 +513,13 @@ export default function App() {
       />
 
       {/* Main Catalog Workspace */}
-      <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+      <main
+        id="catalog"
+        className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20"
+      >
         
         {/* Step-by-step cascading filters */}
+        <div id="filters" className="scroll-mt-20">
         <FilterBar
           brands={brands}
           families={families}
@@ -539,6 +539,7 @@ export default function App() {
           totalCars={carsData.length}
           hasActiveFilters={hasActiveFilters}
         />
+        </div>
 
         {/* VIN Decoder Result Banner */}
         {isVinSearch && vinInfo && (

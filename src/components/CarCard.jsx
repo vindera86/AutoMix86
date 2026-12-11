@@ -123,13 +123,13 @@ export default React.memo(function CarCard({
         <div className="car-glass">
           <div className="flex items-start justify-between gap-2">
             <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="rounded-md border border-amberGold-300/55 bg-[#0b0e20]/72 px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-amberGold-200">
+              <span className="rounded-md border border-amberGold-500/45 bg-[#0b0e12]/75 px-2 py-0.5 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-amberGold-300">
                 {highlightMatch(car.brand, searchQuery)}
               </span>
               <span className="font-mono text-[11px] text-white/80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
                 {car.years || 'Года не указ.'}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-md border border-white/22 bg-[#0b0e20]/62 px-2 py-0.5 text-[10px] font-semibold text-white/90">
+              <span className="inline-flex items-center gap-1 rounded-md border border-white/16 bg-[#0b0e12]/65 px-2 py-0.5 text-[10px] font-semibold text-white/90">
                 <span className={`h-1.5 w-1.5 rounded-full ${driveDot}`} aria-hidden="true" />
                 {drive.label}
               </span>
@@ -146,7 +146,7 @@ export default React.memo(function CarCard({
               className={`shrink-0 rounded-lg border p-1.5 transition-colors cursor-pointer ${
                 isCompared
                   ? 'bg-amberGold-400 text-slate-950 border-amberGold-300'
-                  : 'bg-[#0b0e20]/62 text-white/80 border-white/25 hover:bg-white/20 hover:text-white'
+                  : 'bg-[#0b0e12]/65 text-white/80 border-white/20 hover:bg-white/20 hover:text-white'
               }`}
               title={isCompared ? 'Убрать из сравнения' : 'Добавить к сравнению'}
             >
@@ -154,12 +154,12 @@ export default React.memo(function CarCard({
             </button>
           </div>
 
-          <h3 className="text-[15px] font-extrabold leading-snug tracking-tight text-[#f7f1e4] drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)] sm:text-base">
+          <h3 className="text-[15px] font-extrabold leading-snug tracking-tight text-[#f2f4f7] drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)] sm:text-base">
             {highlightMatch(cleanTitle, searchQuery)}
           </h3>
 
           <div className="flex items-start gap-1.5 text-[11px] text-white/72">
-            <Wrench className="mt-0.5 h-3 w-3 shrink-0 text-amberGold-300" />
+            <Wrench className="mt-0.5 h-3 w-3 shrink-0 text-amberGold-400" />
             <span className="leading-snug break-words">{highlightMatch(car.engine, searchQuery)}</span>
           </div>
         </div>
@@ -196,7 +196,7 @@ export default React.memo(function CarCard({
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-1 -bottom-px h-[2px] rounded-full bg-[linear-gradient(90deg,#E07B39,#D64A3B)]"
+                    className="absolute inset-x-1 -bottom-px h-[2px] rounded-full bg-[linear-gradient(90deg,#F07832,#FF914D)]"
                   />
                 )}
               </button>
@@ -204,7 +204,7 @@ export default React.memo(function CarCard({
           })}
         </div>
 
-        <div className="mb-3 flex min-h-[146px] flex-1 flex-col justify-between rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3.5 text-xs dark:border-white/10 dark:bg-black/25">
+        <div className="mb-3 flex min-h-[146px] flex-1 flex-col justify-between rounded-2xl border border-[color:var(--border-card)] bg-[color:var(--bg-input)] p-3.5 text-xs">
           {cardTab === 'plugs' && (
             <div className="space-y-2.5">
               <div className="space-y-1.5">
@@ -339,7 +339,7 @@ export default React.memo(function CarCard({
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between gap-2 border-t border-slate-200 px-4 py-3 dark:border-white/10 sm:px-5">
+      <div className="flex items-center justify-between gap-2 border-t border-[color:var(--border-card)] px-4 py-3 sm:px-5">
         <span className="font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
           № {car.id}
         </span>
@@ -350,7 +350,7 @@ export default React.memo(function CarCard({
             e.stopPropagation();
             onSelectCar(car, cardTab);
           }}
-          className="btn-shine flex items-center gap-1.5 rounded-xl border border-amberGold-400 bg-gradient-to-b from-amberGold-400 to-amberGold-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),0_4px_12px_-3px_rgba(224,123,57,0.45)] transition-all hover:from-amberGold-300 hover:to-amberGold-400 active:scale-[0.97] cursor-pointer"
+          className="btn-shine flex items-center gap-1.5 rounded-xl border border-amberGold-400/70 bg-gradient-to-b from-amberGold-400 to-amberGold-500 px-3.5 py-1.5 text-xs font-bold text-[#14181d] shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_6px_16px_-6px_rgba(240,120,50,0.6)] transition-all hover:from-amberGold-300 hover:to-amberGold-400 active:scale-[0.97] cursor-pointer"
         >
           <span>Техкарта</span>
           <ChevronRight className="w-3.5 h-3.5" />
