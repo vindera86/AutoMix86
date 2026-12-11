@@ -76,7 +76,7 @@ export default function PartsSection({ cars = [], activePart, onSelectPart }) {
         })}
       </div>
 
-      <div className="mt-3 flex items-start gap-2 rounded-xl border border-[color:var(--border-color)] bg-[color:var(--bg-panel)] px-3 py-2.5 text-[11px] leading-relaxed text-[color:var(--text-muted)]">
+      <div className="mt-3 flex items-start gap-2 rounded-xl border border-[color:var(--border-color)] bg-[color:var(--bg-panel)] px-3 py-2.5 text-[12px] leading-relaxed text-[color:var(--text-muted)]">
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amberGold-500" />
         <span>
           Артикулы свечей, ремней и дворников берутся из базы. Катушки, бронепровода и часть

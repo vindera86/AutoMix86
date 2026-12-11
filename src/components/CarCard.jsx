@@ -18,6 +18,13 @@ function short(value = '', limit = 34) {
   return text.length > limit ? `${text.slice(0, limit - 1).trimEnd()}…` : text;
 }
 
+// В карточке — только основной артикул без пояснений в скобках:
+// полный список с типами есть во вкладке автомобиля.
+function primary(value = '') {
+  const text = String(value).split(/[(,|]/)[0].replace(/\s+/g, ' ').trim();
+  return text || '—';
+}
+
 function PanelRow({ label, value, onCopy, copyTitle }) {
   return (
     <div className="car-panel-row">
@@ -137,11 +144,11 @@ export default React.memo(function CarCard({
       <div className="car-facts">
         <div className="car-fact">
           <div className="car-fact-label">Свеча NGK</div>
-          <div className="car-fact-value">{short(car.ngk, 22)}</div>
+          <div className="car-fact-value">{primary(car.ngk)}</div>
         </div>
         <div className="car-fact">
           <div className="car-fact-label">Denso</div>
-          <div className="car-fact-value">{short(car.denso, 22)}</div>
+          <div className="car-fact-value">{primary(car.denso)}</div>
         </div>
         <div className="car-fact">
           <div className="car-fact-label">ГРМ</div>
@@ -149,7 +156,7 @@ export default React.memo(function CarCard({
         </div>
         <div className="car-fact">
           <div className="car-fact-label">Дворники</div>
-          <div className="car-fact-value">{short(car.wipers, 22)}</div>
+          <div className="car-fact-value">{primary(car.wipers)}</div>
         </div>
       </div>
 

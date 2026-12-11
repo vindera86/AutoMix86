@@ -17,7 +17,7 @@ export default function Footer({ totalCars = 0 }) {
                 <div className="text-base font-black tracking-tight text-[color:var(--text-primary)]">
                   NV86 <span className="text-amberGold-500">Auto</span>Mix
                 </div>
-                <p className="flex items-center gap-1 text-[11px] text-steel-400">
+                <p className="flex items-center gap-1 text-[12px] text-steel-400">
                   <MapPin className="h-3 w-3 text-frost-400" />
                   Нижневартовск · ХМАО-Югра · 86
                 </p>
@@ -30,7 +30,7 @@ export default function Footer({ totalCars = 0 }) {
           </div>
 
           <div>
-            <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-steel-500">
+            <h3 className="font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-steel-500">
               Категории
             </h3>
             <ul className="mt-3 space-y-2 text-xs text-steel-300">
@@ -47,7 +47,7 @@ export default function Footer({ totalCars = 0 }) {
           </div>
 
           <div>
-            <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-steel-500">
+            <h3 className="font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-steel-500">
               Платформа
             </h3>
             <ul className="mt-3 space-y-2 text-xs text-steel-300">
@@ -67,7 +67,7 @@ export default function Footer({ totalCars = 0 }) {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-[color:var(--border-color)] pt-5 font-mono text-[11px] text-steel-500 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-[color:var(--border-color)] pt-5 font-sans text-[12px] text-steel-500 sm:flex-row sm:items-center">
           <span>© {new Date().getFullYear()} NV86 AutoMix</span>
           <span>Данные: OEM-каталоги, NGK, Denso, Bosch, Brisk</span>
         </div>

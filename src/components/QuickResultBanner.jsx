@@ -73,9 +73,9 @@ export default function QuickResultBanner({ car, winterMode, onOpenModal, onCopy
           </span>
           <h3 className="mt-1.5 text-lg font-extrabold leading-tight text-[color:var(--text-primary)] sm:text-xl">
             {fullTitle}
-            <span className="ml-2 font-mono text-xs font-normal text-[color:var(--text-muted)]">({car.years})</span>
+            <span className="ml-2 font-sans text-xs font-normal text-[color:var(--text-muted)]">({car.years})</span>
           </h3>
-          <p className="mt-0.5 font-mono text-[11.5px] text-[color:var(--text-muted)]">{car.engine}</p>
+          <p className="mt-0.5 font-sans text-[12.5px] text-[color:var(--text-muted)]">{car.engine}</p>
         </div>
 
         <button
@@ -98,18 +98,18 @@ export default function QuickResultBanner({ car, winterMode, onOpenModal, onCopy
               onClick={() => onOpenModal(car, tile.id)}
               className="group flex flex-col gap-1 rounded-xl border border-[color:var(--border-card)] bg-[color:var(--bg-input)] p-3 text-left transition-colors hover:border-amberGold-500/50 hover:bg-[color:var(--bg-card-hover)] cursor-pointer"
             >
-              <span className="flex items-center gap-1.5 text-[11px] font-bold text-[color:var(--text-secondary)]">
+              <span className="flex items-center gap-1.5 text-[12px] font-bold text-[color:var(--text-secondary)]">
                 <Icon
                   className={`h-3.5 w-3.5 ${tile.accent === 'frost' ? 'text-frost-400' : 'text-amberGold-500'}`}
                 />
                 {tile.title}
                 <ChevronRight className="ml-auto h-3.5 w-3.5 text-[color:var(--text-muted)] transition-transform group-hover:translate-x-0.5" />
               </span>
-              <span className="line-clamp-2 font-mono text-[11.5px] font-semibold leading-snug text-[color:var(--text-primary)]">
+              <span className="line-clamp-2 font-sans text-[12.5px] font-semibold leading-snug text-[color:var(--text-primary)]">
                 {tile.value}
               </span>
               {tile.extra && (
-                <span className="truncate font-mono text-[10.5px] text-[color:var(--text-muted)]">{tile.extra}</span>
+                <span className="truncate font-sans text-[11.5px] text-[color:var(--text-muted)]">{tile.extra}</span>
               )}
             </button>
           );

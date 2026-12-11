@@ -157,10 +157,10 @@ export default function Hero({
           >
             {stats.map((s) => (
               <div key={s.label}>
-                <dt className="font-mono text-lg font-bold leading-none text-[color:var(--text-primary)] sm:text-xl">
+                <dt className="font-sans text-lg font-bold leading-none text-[color:var(--text-primary)] sm:text-xl">
                   {s.value}
                 </dt>
-                <dd className="mt-1.5 text-[11px] leading-tight text-steel-400">{s.label}</dd>
+                <dd className="mt-1.5 text-[12px] leading-tight text-steel-400">{s.label}</dd>
               </div>
             ))}
           </dl>
@@ -209,7 +209,7 @@ export default function Hero({
             )}
 
             <div className="hidden shrink-0 items-center pr-2 sm:flex">
-              <span className="whitespace-nowrap rounded-lg border border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-2.5 py-1 font-mono text-[11px] font-medium text-steel-300">
+              <span className="whitespace-nowrap rounded-lg border border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-2.5 py-1 font-sans text-[12px] font-medium text-steel-300">
                 {filteredCount} из {totalCars}
               </span>
             </div>
@@ -221,7 +221,7 @@ export default function Hero({
                 <>
                   {wordChips.length > 0 && (
                     <div className="flex flex-wrap items-center gap-1.5 border-b border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-3.5 py-2.5">
-                      <span className="mr-1 font-mono text-[11px] text-steel-500">Уточнить:</span>
+                      <span className="mr-1 font-sans text-[12px] text-steel-500">Уточнить:</span>
                       {wordChips.map((chip) => (
                         <button
                           key={chip}
@@ -256,20 +256,20 @@ export default function Hero({
                             >
                               <div className="min-w-0 flex-1">
                                 <div className="mb-0.5 flex items-center gap-2">
-                                  <span className="shrink-0 rounded border border-amberGold-500/35 bg-amberGold-500/12 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-amberGold-300">
+                                  <span className="shrink-0 rounded border border-amberGold-500/35 bg-amberGold-500/12 px-1.5 py-0.5 font-sans text-[11px] font-bold uppercase text-amberGold-300">
                                     {highlightMatch(car.brand, searchQuery)}
                                   </span>
                                   <span className="truncate text-xs font-bold text-[color:var(--text-primary)] sm:text-sm">
                                     {highlightMatch(formatCarTitle(car), searchQuery)}
                                   </span>
                                 </div>
-                                <div className="flex items-center gap-2 truncate font-mono text-[11px] text-steel-400">
+                                <div className="flex items-center gap-2 truncate font-sans text-[12px] text-steel-400">
                                   <Wrench className="h-3 w-3 shrink-0 text-amberGold-500" />
                                   <span className="truncate">{highlightMatch(car.engine, searchQuery)}</span>
                                 </div>
                               </div>
                               <div className="flex shrink-0 items-center gap-1.5 text-steel-500">
-                                <span className="hidden font-mono text-[11px] sm:inline">{car.years}</span>
+                                <span className="hidden font-sans text-[12px] sm:inline">{car.years}</span>
                                 {isActive ? (
                                   <CornerDownLeft className="h-4 w-4 text-amberGold-500" />
                                 ) : (
@@ -283,7 +283,7 @@ export default function Hero({
                     </ul>
                   )}
 
-                  <div className="flex items-center justify-between border-t border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-3.5 py-1.5 font-mono text-[11px] text-steel-500">
+                  <div className="flex items-center justify-between border-t border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-3.5 py-1.5 font-sans text-[12px] text-steel-500">
                     <span>Найдено: {filteredCount} из {totalCars}</span>
                     <span className="hidden items-center gap-1 sm:flex">
                       <EnterIcon className="h-3 w-3" /> — открыть · Esc

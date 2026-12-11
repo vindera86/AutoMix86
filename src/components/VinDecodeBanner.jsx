@@ -31,14 +31,14 @@ export default function VinDecodeBanner({ vinInfo, loading, brandMissing, modelM
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-sky-700 dark:text-frost-300">
+              <span className="text-xs font-sans font-bold uppercase tracking-wider text-sky-700 dark:text-frost-300">
                 {vinInfo.isFrame ? 'Номер кузова (Frame)' : 'VIN-поиск'}
               </span>
-              <span className="rounded border border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-2 py-0.5 font-mono text-xs font-bold text-[color:var(--text-primary)]">
+              <span className="rounded border border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-2 py-0.5 font-sans text-xs font-bold text-[color:var(--text-primary)]">
                 {vinInfo.vin}
               </span>
               {loading && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                <span className="inline-flex items-center gap-1 text-[12px] font-sans text-slate-500 dark:text-slate-400">
                   <Loader2 className="w-3 h-3 animate-spin" />
                   уточнение через NHTSA...
                 </span>
@@ -53,27 +53,27 @@ export default function VinDecodeBanner({ vinInfo, loading, brandMissing, modelM
               </span>
 
               {vinInfo.year && (
-                <span className="inline-flex items-center gap-1 font-mono">
+                <span className="inline-flex items-center gap-1 font-sans">
                   <Calendar className="w-3.5 h-3.5 text-frost-400" />
                   {vinInfo.year} г.
                 </span>
               )}
 
               {vinInfo.displacement && (
-                <span className="inline-flex items-center gap-1 font-mono">
+                <span className="inline-flex items-center gap-1 font-sans">
                   <Cpu className="w-3.5 h-3.5 text-emerald-400" />
                   {vinInfo.displacement}
                 </span>
               )}
 
               {vinInfo.modelSeries && (
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                <span className="text-[12px] text-slate-500 dark:text-slate-400">
                   {vinInfo.modelSeries}
                 </span>
               )}
 
               {vinInfo.plant && (
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                <span className="text-[12px] text-slate-500 dark:text-slate-400">
                   {vinInfo.plant}
                 </span>
               )}
@@ -84,7 +84,7 @@ export default function VinDecodeBanner({ vinInfo, loading, brandMissing, modelM
                 {notes.map((note) => (
                   <p
                     key={note}
-                    className="flex items-start gap-1.5 text-[11px] leading-snug text-amber-700 dark:text-amberGold-400"
+                    className="flex items-start gap-1.5 text-[12px] leading-snug text-amber-700 dark:text-amberGold-400"
                   >
                     <AlertCircle className="w-3.5 h-3.5 mt-px shrink-0" />
                     <span>{note}</span>

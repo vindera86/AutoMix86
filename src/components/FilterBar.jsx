@@ -156,7 +156,7 @@ export default function FilterBar({
               <SlidersHorizontal className="h-3.5 w-3.5" />
             </span>
             <h2 className="text-sm font-bold tracking-wide text-[color:var(--text-primary)]">Подбор по авто</h2>
-            <span className="rounded-md border border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-2 py-0.5 font-mono text-[11px] text-steel-400">
+            <span className="rounded-md border border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-2 py-0.5 font-sans text-[12px] text-steel-400">
               Найдено <strong className="font-semibold text-amberGold-500">{filteredCount}</strong>
             </span>
           </div>
@@ -172,7 +172,7 @@ export default function FilterBar({
               <SlidersHorizontal className="h-3.5 w-3.5" />
               {filtersOpen ? 'Скрыть' : 'Фильтры'}
               {activeCount > 0 && (
-                <span className="min-w-[16px] rounded-full bg-amberGold-500 px-1 text-center text-[10px] font-bold text-slate-950">
+                <span className="min-w-[16px] rounded-full bg-amberGold-500 px-1 text-center text-[11px] font-bold text-slate-950">
                   {activeCount}
                 </span>
               )}
@@ -192,7 +192,7 @@ export default function FilterBar({
 
         {hasActiveFilters && (
           <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
-            <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-steel-500">Выбрано:</span>
+            <span className="shrink-0 font-sans text-[11px] uppercase tracking-wider text-steel-500">Выбрано:</span>
             {selectedBrand && (
               <FilterChip label={selectedBrand} onClear={() => select('brand', '')} />
             )}
@@ -212,7 +212,7 @@ export default function FilterBar({
             const options = isBrand ? null : step.options || [];
             return (
               <div key={step.id} className="flex flex-col gap-1.5">
-                <label className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-steel-500">
+                <label className="flex items-center gap-1.5 font-sans text-[11px] font-semibold uppercase tracking-wider text-steel-500">
                   <Icon className="h-3.5 w-3.5 text-amberGold-500" />
                   {step.label}
                 </label>
@@ -258,7 +258,7 @@ export default function FilterBar({
                         ? groupedBrands.map((group) => (
                             <div key={group.letter}>
                               <div className="flex items-center gap-2 px-3 pb-1 pt-2">
-                                <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-md border border-amberGold-500/25 bg-amberGold-500/12 px-1 font-mono text-[10px] font-bold text-amberGold-500">
+                                <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-md border border-amberGold-500/25 bg-amberGold-500/12 px-1 font-sans text-[11px] font-bold text-amberGold-500">
                                   {group.letter}
                                 </span>
                                 <span className="h-px flex-1 bg-[color:var(--border-color)]" />
@@ -306,7 +306,7 @@ export default function FilterBar({
           })}
 
           <div className="flex flex-col gap-1.5">
-            <label className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-steel-500">
+            <label className="flex items-center gap-1.5 font-sans text-[11px] font-semibold uppercase tracking-wider text-steel-500">
               <Calendar className="h-3.5 w-3.5 text-amberGold-500" />
               4. Год выпуска
             </label>
@@ -318,7 +318,7 @@ export default function FilterBar({
                 onChange={(e) => setYear(e.target.value)}
                 placeholder="2010 или 2010-2015"
                 aria-label="Фильтр по году выпуска или диапазону лет"
-                className="glass-input w-full rounded-xl px-3.5 py-2.5 pr-9 font-mono text-sm text-[color:var(--text-primary)] placeholder:text-steel-500 focus:outline-none"
+                className="glass-input w-full rounded-xl px-3.5 py-2.5 pr-9 font-sans text-sm text-[color:var(--text-primary)] placeholder:text-steel-500 focus:outline-none"
               />
               {selectedYear ? (
                 <button
@@ -333,7 +333,7 @@ export default function FilterBar({
                 <Calendar className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-steel-500/60" />
               )}
             </div>
-            <span className="text-[10px] leading-tight text-steel-500">
+            <span className="text-[11px] leading-tight text-steel-500">
               Диапазон: 2010-2015. Учитываются все годы выпуска карточки.
             </span>
           </div>
@@ -350,7 +350,7 @@ export default function FilterBar({
             />
           </div>
 
-          <div className="hidden shrink-0 items-center gap-2 font-mono text-[11px] text-steel-500 sm:flex">
+          <div className="hidden shrink-0 items-center gap-2 font-sans text-[12px] text-steel-500 sm:flex">
             <span className="inline-block h-2 w-2 rounded-full bg-emerald-500/80" aria-hidden="true" />
             <span>{totalCars} конфигураций · работает офлайн</span>
           </div>

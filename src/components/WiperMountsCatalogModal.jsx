@@ -48,7 +48,7 @@ export default function WiperMountsCatalogModal({ isOpen, onClose }) {
               >
                 <div>
                   <div className="flex items-center justify-between mb-3 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300/90 p-2.5 rounded-xl border border-slate-300 dark:border-white/20 shadow-sm">
-                    <span className="text-xs font-mono font-bold text-slate-800">
+                    <span className="text-xs font-sans font-bold text-slate-800">
                       {m.name.split('(')[0].trim()}
                     </span>
                     <img 

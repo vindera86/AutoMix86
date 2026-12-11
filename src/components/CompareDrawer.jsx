@@ -100,7 +100,7 @@ export default function CompareDrawer({
           ) : (
             <div className="min-w-[720px] space-y-3">
               <div className="grid items-stretch gap-2.5 pb-2" style={gridStyle}>
-                <div className="flex items-end pb-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[color:var(--text-muted)]">
+                <div className="flex items-end pb-1 font-sans text-[11px] uppercase tracking-[0.1em] text-[color:var(--text-muted)]">
                   Параметр
                 </div>
                 {compareList.map((c) => (
@@ -121,9 +121,9 @@ export default function CompareDrawer({
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-amberGold-500">{c.brand}</span>
+                    <span className="font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-amberGold-500">{c.brand}</span>
                     <h4 className="mt-0.5 text-[13px] font-bold leading-tight text-[color:var(--text-primary)]">{c.model}</h4>
-                    <span className="mt-1 block truncate font-mono text-[10.5px] text-[color:var(--text-muted)]">{c.engine}</span>
+                    <span className="mt-1 block truncate font-sans text-[11.5px] text-[color:var(--text-muted)]">{c.engine}</span>
                   </div>
                 ))}
               </div>
@@ -142,13 +142,13 @@ export default function CompareDrawer({
                     }`}
                   >
                     <div className="flex flex-col justify-center gap-1 pr-2">
-                      <div className="flex items-center gap-1.5 text-[12px] font-bold text-[color:var(--text-primary)]">
+                      <div className="flex items-center gap-1.5 text-[13px] font-bold text-[color:var(--text-primary)]">
                         {Icon && <Icon className="h-3.5 w-3.5 shrink-0 text-amberGold-500" />}
                         {row.label}
                       </div>
                       {compareList.length > 1 && (
                         <span
-                          className={`inline-flex w-fit items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-wider ${
+                          className={`inline-flex w-fit items-center gap-1 rounded border px-1.5 py-0.5 font-sans text-[11px] font-bold uppercase tracking-wider ${
                             diff
                               ? 'border-amberGold-500/30 bg-amberGold-500/12 text-amberGold-400'
                               : 'border-emerald-500/25 bg-emerald-500/10 text-emerald-400'
@@ -163,7 +163,7 @@ export default function CompareDrawer({
                     {compareList.map((c) => (
                       <div
                         key={c.id}
-                        className="break-words rounded-lg px-2 py-1.5 font-mono text-[11.5px] leading-relaxed text-[color:var(--text-secondary)]"
+                        className="break-words rounded-lg px-2 py-1.5 font-sans text-[12.5px] leading-relaxed text-[color:var(--text-secondary)]"
                       >
                         {c[row.key] || '—'}
                       </div>
@@ -176,7 +176,7 @@ export default function CompareDrawer({
         </div>
 
         <div className="flex flex-none items-center justify-between gap-3 border-t border-[color:var(--border-card)] px-4 py-3">
-          <span className="hidden font-mono text-[10px] uppercase tracking-wider text-[color:var(--text-muted)] sm:inline">
+          <span className="hidden font-sans text-[11px] uppercase tracking-wider text-[color:var(--text-muted)] sm:inline">
             NV86 AutoMix · сравнение
           </span>
           <div className="ml-auto flex items-center gap-2">

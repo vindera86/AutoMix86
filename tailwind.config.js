@@ -42,9 +42,18 @@ export default {
           600: '#4C5661',
         },
       },
+      // Обычный системный шрифт: знакомый всем и без загрузки из сети.
       fontFamily: {
-        sans: ['Golos Text', 'Segoe UI', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+        sans: [
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'Roboto',
+          '"Helvetica Neue"',
+          'Arial',
+          'sans-serif',
+        ],
+        mono: ['ui-monospace', '"Cascadia Mono"', '"Segoe UI Mono"', 'Consolas', 'monospace'],
       },
       boxShadow: {
         'glass-inset': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.06)',

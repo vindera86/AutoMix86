@@ -16,7 +16,7 @@ function CopyCell({ text, onCopy, label }) {
   if (!text) return <span className="text-[color:var(--text-muted)]">—</span>;
   return (
     <span className="flex items-start gap-1.5">
-      <span className="min-w-0 break-words font-mono text-[11.5px] leading-snug text-[color:var(--text-primary)]">
+      <span className="min-w-0 break-words font-sans text-[12.5px] leading-snug text-[color:var(--text-primary)]">
         {text}
       </span>
       <button
@@ -49,7 +49,7 @@ export default function TableView({
   const Th = ({ children, sortKey, className = '' }) => (
     <th
       scope="col"
-      className={`sticky top-0 z-20 border-b border-[color:var(--border-color)] bg-[color:var(--bg-panel)] px-3 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[color:var(--text-muted)] ${className}`}
+      className={`sticky top-0 z-20 border-b border-[color:var(--border-color)] bg-[color:var(--bg-panel)] px-3 py-2.5 font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-[color:var(--text-muted)] ${className}`}
     >
       {sortKey ? (
         <button
@@ -103,18 +103,18 @@ export default function TableView({
               >
                 <td className="px-3 py-3 align-top">
                   <div className="flex items-start gap-2">
-                    <span className="mt-0.5 shrink-0 font-mono text-[10.5px] font-bold text-[color:var(--text-muted)]">
+                    <span className="mt-0.5 shrink-0 font-sans text-[11.5px] font-bold text-[color:var(--text-muted)]">
                       #{car.id}
                     </span>
                     <div className="min-w-0">
-                      <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-amberGold-500">
+                      <span className="block font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-amberGold-500">
                         {highlightMatch(car.brand, searchQuery)}
                       </span>
                       <span className="block text-[13px] font-bold leading-snug text-[color:var(--text-primary)]">
                         {highlightMatch(car.model, searchQuery)}
                       </span>
                       {car.family && car.family !== car.model && (
-                        <span className="mt-0.5 block font-mono text-[10.5px] text-[color:var(--text-muted)]">
+                        <span className="mt-0.5 block font-sans text-[11.5px] text-[color:var(--text-muted)]">
                           {highlightMatch(car.family, searchQuery)}
                         </span>
                       )}
@@ -123,17 +123,17 @@ export default function TableView({
                 </td>
 
                 <td className="px-3 py-3 align-top">
-                  <div className="text-[12px] font-semibold leading-snug text-[color:var(--text-primary)]">
+                  <div className="text-[13px] font-semibold leading-snug text-[color:var(--text-primary)]">
                     {highlightMatch(car.engine, searchQuery)}
                   </div>
-                  <div className="mt-1 font-mono text-[10.5px] text-[color:var(--text-muted)]">
+                  <div className="mt-1 font-sans text-[11.5px] text-[color:var(--text-muted)]">
                     {car.years || 'Года не указ.'}
                   </div>
                 </td>
 
                 <td className="px-3 py-3 align-top">
                   {/VIN/i.test(car.oem || '') && (
-                    <span className="mb-1 inline-block rounded border border-amberGold-500/30 bg-amberGold-500/14 px-1.5 py-0.5 font-mono text-[9.5px] font-bold uppercase text-amberGold-400">
+                    <span className="mb-1 inline-block rounded border border-amberGold-500/30 bg-amberGold-500/14 px-1.5 py-0.5 font-sans text-[11px] font-bold uppercase text-amberGold-400">
                       VIN
                     </span>
                   )}
@@ -145,7 +145,7 @@ export default function TableView({
                 </td>
 
                 <td className="px-3 py-3 align-top">
-                  <div className="line-clamp-3 font-mono text-[11px] leading-snug text-[color:var(--text-secondary)]" title={car.thread}>
+                  <div className="line-clamp-3 font-sans text-[12px] leading-snug text-[color:var(--text-secondary)]" title={car.thread}>
                     {car.thread || '—'}
                   </div>
                 </td>
@@ -153,15 +153,15 @@ export default function TableView({
                 <td className="px-3 py-3 align-top">
                   {winterMode ? (
                     <>
-                      <span className="block font-mono text-[11.5px] font-bold leading-tight text-frost-300">
+                      <span className="block font-sans text-[12.5px] font-bold leading-tight text-frost-300">
                         {car.intervalWinter || car.intervalNormal || '—'}
                       </span>
-                      <span className="mt-0.5 block font-mono text-[9.5px] uppercase tracking-wider text-[color:var(--text-muted)]">
+                      <span className="mt-0.5 block font-sans text-[11px] uppercase tracking-wider text-[color:var(--text-muted)]">
                         ХМАО · −40 °C
                       </span>
                     </>
                   ) : (
-                    <span className="block font-mono text-[11.5px] leading-snug text-[color:var(--text-secondary)]">
+                    <span className="block font-sans text-[12.5px] leading-snug text-[color:var(--text-secondary)]">
                       {car.intervalNormal || '—'}
                     </span>
                   )}
@@ -169,7 +169,7 @@ export default function TableView({
 
                 <td className="px-3 py-3 align-top">
                   <span
-                    className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                    className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 font-sans text-[11px] font-bold ${
                       drive.type === 'chain'
                         ? 'border-emerald-500/30 bg-emerald-500/12 text-emerald-400'
                         : drive.type === 'none' || drive.type === 'gear'
@@ -179,7 +179,7 @@ export default function TableView({
                   >
                     {drive.label}
                   </span>
-                  <div className="mt-1 line-clamp-2 break-words font-mono text-[11px] leading-snug text-[color:var(--text-secondary)]" title={car.timing}>
+                  <div className="mt-1 line-clamp-2 break-words font-sans text-[12px] leading-snug text-[color:var(--text-secondary)]" title={car.timing}>
                     {car.timing ? highlightMatch(car.timing, searchQuery) : '—'}
                   </div>
                 </td>

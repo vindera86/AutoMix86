@@ -697,7 +697,7 @@ export default function App() {
                 >
                   Показать еще ({filteredCars.length - visibleCount} осталось)
                 </button>
-                <span className="text-xs text-slate-400 font-mono">
+                <span className="text-xs text-slate-400 font-sans">
                   Отображено {displayedCars.length} из {filteredCars.length} версий
                 </span>
               </div>
@@ -726,7 +726,7 @@ export default function App() {
                 >
                   Показать еще ({filteredCars.length - visibleCount} осталось)
                 </button>
-                <span className="text-xs text-slate-500 font-mono">
+                <span className="text-xs text-slate-500 font-sans">
                   Отображено {displayedCars.length} из {filteredCars.length} версий
                 </span>
               </div>

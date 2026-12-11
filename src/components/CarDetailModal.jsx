@@ -85,10 +85,10 @@ function Field({ label, value }) {
   if (!value) return null;
   return (
     <div className="flex flex-col gap-0.5">
-      <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-[color:var(--text-muted)]">
+      <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.1em] text-[color:var(--text-muted)]">
         {label}
       </span>
-      <span className="break-words text-[12.5px] leading-snug text-[color:var(--text-primary)]">{value}</span>
+      <span className="break-words text-[13.5px] leading-snug text-[color:var(--text-primary)]">{value}</span>
     </div>
   );
 }
@@ -182,26 +182,26 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="rounded-md border border-amberGold-500/40 bg-amberGold-500/12 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-amberGold-400">
+                <span className="rounded-md border border-amberGold-500/40 bg-amberGold-500/12 px-2 py-0.5 font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-amberGold-400">
                   {car.brand}
                 </span>
-                <span className="rounded-md border border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-2 py-0.5 font-mono text-[10px] text-[color:var(--text-secondary)]">
+                <span className="rounded-md border border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-2 py-0.5 font-sans text-[11px] text-[color:var(--text-secondary)]">
                   {car.years}
                 </span>
-                <span className="font-mono text-[10px] text-[color:var(--text-muted)]">№ {car.id}</span>
+                <span className="font-sans text-[11px] text-[color:var(--text-muted)]">№ {car.id}</span>
               </div>
 
               <h2 id="car-dialog-title" className="sheet-title">
                 {formatCarTitle(car)}
               </h2>
 
-              <p className="mt-1 flex items-start gap-1.5 font-mono text-[11.5px] text-[color:var(--text-muted)]">
+              <p className="mt-1 flex items-start gap-1.5 font-sans text-[12.5px] text-[color:var(--text-muted)]">
                 <Wrench className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amberGold-500" />
                 <span>{car.engine}</span>
               </p>
 
               {hasMultiEngine && (
-                <p className="mt-1.5 flex max-w-xl items-start gap-1.5 text-[11px] leading-relaxed text-amberGold-300">
+                <p className="mt-1.5 flex max-w-xl items-start gap-1.5 text-[12px] leading-relaxed text-amberGold-300">
                   <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                   <span>
                     Запись охватывает моторы {engineVariants.join(' / ')} л. Артикулы могут отличаться — сверьте по VIN.
@@ -267,7 +267,7 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
                   <button
                     type="button"
                     onClick={() => copy(oem, 'OEM')}
-                    className="flex items-center gap-1 text-[11px] text-[color:var(--text-muted)] transition-colors hover:text-amberGold-500 cursor-pointer"
+                    className="flex items-center gap-1 text-[12px] text-[color:var(--text-muted)] transition-colors hover:text-amberGold-500 cursor-pointer"
                   >
                     <Copy className="h-3 w-3" /> Копировать
                   </button>
@@ -330,11 +330,11 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
             <>
               <div className="spec-block spec-block--accent">
                 <span className="spec-block-title">Привод ГРМ · {drive.label}</span>
-                <p className="mt-2 break-words font-mono text-[13px] font-semibold leading-relaxed text-[color:var(--text-primary)]">
+                <p className="mt-2 break-words font-sans text-[13px] font-semibold leading-relaxed text-[color:var(--text-primary)]">
                   {info.timing.primary}
                 </p>
                 {info.timing.secondary && (
-                  <p className="mt-2 break-words font-mono text-[11.5px] leading-relaxed text-[color:var(--text-secondary)]">
+                  <p className="mt-2 break-words font-sans text-[12.5px] leading-relaxed text-[color:var(--text-secondary)]">
                     {info.timing.secondary}
                   </p>
                 )}
@@ -353,7 +353,7 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
 
               <div className="spec-block">
                 <span className="spec-block-title">Регламент</span>
-                <ul className="mt-2 list-disc space-y-1 pl-4 text-[12.5px] text-[color:var(--text-secondary)]">
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-[13.5px] text-[color:var(--text-secondary)]">
                   <li>{drive.type === 'chain' ? 'Осмотр цепи — каждые 60–90 тыс. км, по регламенту.' : 'Ремень ГРМ — 60–90 тыс. км или 5 лет.'}</li>
                   <li>Ролики и помпа меняются вместе с ремнём.</li>
                   <li>После замены проверьте метки и натяжение.</li>
@@ -366,11 +366,11 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
             <>
               <div className="spec-block spec-block--accent">
                 <span className="spec-block-title">Навесные ремни</span>
-                <p className="mt-2 break-words font-mono text-[13px] font-semibold leading-relaxed text-[color:var(--text-primary)]">
+                <p className="mt-2 break-words font-sans text-[13px] font-semibold leading-relaxed text-[color:var(--text-primary)]">
                   {info.belts.primary}
                 </p>
                 {info.belts.secondary && (
-                  <p className="mt-2 break-words font-mono text-[11.5px] leading-relaxed text-[color:var(--text-secondary)]">
+                  <p className="mt-2 break-words font-sans text-[12.5px] leading-relaxed text-[color:var(--text-secondary)]">
                     {info.belts.secondary}
                   </p>
                 )}
@@ -381,13 +381,13 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="spec-block">
                   <span className="spec-block-title">Ролики ГРМ</span>
-                  <p className="mt-2 text-[12.5px] font-semibold text-[color:var(--text-primary)]">{info.rollers.primary}</p>
-                  <p className="mt-1 text-[11.5px] leading-relaxed text-[color:var(--text-muted)]">{info.rollers.note}</p>
+                  <p className="mt-2 text-[13.5px] font-semibold text-[color:var(--text-primary)]">{info.rollers.primary}</p>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">{info.rollers.note}</p>
                 </div>
                 <div className="spec-block">
                   <span className="spec-block-title">Ролики навесного</span>
-                  <p className="mt-2 text-[12.5px] font-semibold text-[color:var(--text-primary)]">Натяжной ролик приводного ремня</p>
-                  <p className="mt-1 text-[11.5px] leading-relaxed text-[color:var(--text-muted)]">
+                  <p className="mt-2 text-[13.5px] font-semibold text-[color:var(--text-primary)]">Натяжной ролик приводного ремня</p>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">
                     Подбирается по артикулу ремня. При свисте на холодную проверьте первым.
                   </p>
                 </div>
@@ -411,9 +411,9 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
                     <Zap className="h-3.5 w-3.5 text-amberGold-500" /> Катушки зажигания
                   </span>
                   <p className="mt-2 text-[13px] font-semibold text-[color:var(--text-primary)]">{info.coils.primary}</p>
-                  <p className="mt-1 break-words font-mono text-[11.5px] text-[color:var(--text-secondary)]">{info.coils.secondary}</p>
-                  <p className="mt-2 text-[11.5px] leading-relaxed text-[color:var(--text-muted)]">{info.coils.note}</p>
-                  <span className="mt-2 inline-flex rounded-md border border-frost-400/35 bg-frost-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-frost-300">
+                  <p className="mt-1 break-words font-sans text-[12.5px] text-[color:var(--text-secondary)]">{info.coils.secondary}</p>
+                  <p className="mt-2 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">{info.coils.note}</p>
+                  <span className="mt-2 inline-flex rounded-md border border-frost-400/35 bg-frost-500/10 px-2 py-0.5 font-sans text-[11px] font-bold text-frost-300">
                     по VIN
                   </span>
                 </div>
@@ -423,9 +423,9 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
                     <Cable className="h-3.5 w-3.5 text-frost-400" /> Бронепровода
                   </span>
                   <p className="mt-2 text-[13px] font-semibold text-[color:var(--text-primary)]">{info.wires.primary}</p>
-                  <p className="mt-1 break-words font-mono text-[11.5px] text-[color:var(--text-secondary)]">{info.wires.secondary}</p>
-                  <p className="mt-2 text-[11.5px] leading-relaxed text-[color:var(--text-muted)]">{info.wires.note}</p>
-                  <span className="mt-2 inline-flex rounded-md border border-frost-400/35 bg-frost-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-frost-300">
+                  <p className="mt-1 break-words font-sans text-[12.5px] text-[color:var(--text-secondary)]">{info.wires.secondary}</p>
+                  <p className="mt-2 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">{info.wires.note}</p>
+                  <span className="mt-2 inline-flex rounded-md border border-frost-400/35 bg-frost-500/10 px-2 py-0.5 font-sans text-[11px] font-bold text-frost-300">
                     по VIN
                   </span>
                 </div>
@@ -433,7 +433,7 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
 
               <div className="spec-block">
                 <span className="spec-block-title">Когда проверять</span>
-                <ul className="mt-2 list-disc space-y-1 pl-4 text-[12.5px] text-[color:var(--text-secondary)]">
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-[13.5px] text-[color:var(--text-secondary)]">
                   <li>Троит на холодную или после мойки двигателя.</li>
                   <li>Трещины и белые дорожки на корпусе катушки.</li>
                   <li>Провода дубеют, наконечники окислены.</li>
@@ -448,23 +448,23 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="spec-block spec-block--accent">
                   <span className="spec-block-title">Передние щётки</span>
-                  <p className="mt-2 font-mono text-lg font-black text-[color:var(--text-primary)]">{info.wipers.primary}</p>
+                  <p className="mt-2 font-sans text-lg font-black text-[color:var(--text-primary)]">{info.wipers.primary}</p>
                   {info.wipers.secondary && (
-                    <p className="mt-1 text-[12px] text-[color:var(--text-secondary)]">{info.wipers.secondary}</p>
+                    <p className="mt-1 text-[13px] text-[color:var(--text-secondary)]">{info.wipers.secondary}</p>
                   )}
                 </div>
                 <div className="spec-block">
                   <span className="spec-block-title">Крепление</span>
-                  <p className="mt-2 text-[12.5px] font-semibold text-[color:var(--text-primary)]">{wipers.mount}</p>
+                  <p className="mt-2 text-[13.5px] font-semibold text-[color:var(--text-primary)]">{wipers.mount}</p>
                   {mount && (
-                    <p className="mt-1 text-[11.5px] leading-relaxed text-[color:var(--text-muted)]">{mount.title || mount.name || 'Тип определён по базе'}</p>
+                    <p className="mt-1 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">{mount.title || mount.name || 'Тип определён по базе'}</p>
                   )}
                 </div>
               </div>
 
               <div className="spec-block">
                 <span className="spec-block-title">Полная строка базы</span>
-                <p className="mt-2 break-words font-mono text-[11.5px] leading-relaxed text-[color:var(--text-secondary)]">{car.wipers || '—'}</p>
+                <p className="mt-2 break-words font-sans text-[12.5px] leading-relaxed text-[color:var(--text-secondary)]">{car.wipers || '—'}</p>
               </div>
 
               <div className="guide-callout">
@@ -483,7 +483,7 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
                 <span className="spec-block-title">
                   <Package className="h-3.5 w-3.5 text-amberGold-500" /> Готовые наборы
                 </span>
-                <p className="mt-2 text-[12px] leading-relaxed text-[color:var(--text-secondary)]">
+                <p className="mt-2 text-[13px] leading-relaxed text-[color:var(--text-secondary)]">
                   Собраны из позиций этой карточки. Комплект дешевле и не требует искать каждую деталь.
                 </p>
               </div>
@@ -493,13 +493,13 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="text-[13px] font-bold text-[color:var(--text-primary)]">{kit.title}</div>
-                      <div className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[color:var(--text-muted)]">{kit.note}</div>
+                      <div className="mt-0.5 font-sans text-[11px] uppercase tracking-wider text-[color:var(--text-muted)]">{kit.note}</div>
                     </div>
                     <span className="kit-num">{i + 1}</span>
                   </div>
                   <ul className="mt-2 space-y-1">
                     {kit.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2 text-[12px] text-[color:var(--text-secondary)]">
+                      <li key={item} className="flex items-start gap-2 text-[13px] text-[color:var(--text-secondary)]">
                         <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
                         <span>{item}</span>
                       </li>
@@ -508,7 +508,7 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
                   <button
                     type="button"
                     onClick={() => copy(`${kit.title}\n${kit.items.join('\n')}`, 'Комплект')}
-                    className="mt-2 flex items-center gap-1 text-[11px] font-semibold text-amberGold-500 cursor-pointer"
+                    className="mt-2 flex items-center gap-1 text-[12px] font-semibold text-amberGold-500 cursor-pointer"
                   >
                     <Copy className="h-3 w-3" /> Скопировать состав
                   </button>

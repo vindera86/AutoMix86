@@ -16,7 +16,7 @@ function Block({ title, children, accent = false }) {
   return (
     <section className={`spec-block ${accent ? 'spec-block--accent' : ''}`}>
       {title && <h3 className="spec-block-title">{title}</h3>}
-      <div className="mt-2 space-y-2 text-[12.5px] leading-relaxed text-[color:var(--text-secondary)]">{children}</div>
+      <div className="mt-2 space-y-2 text-[13.5px] leading-relaxed text-[color:var(--text-secondary)]">{children}</div>
     </section>
   );
 }
@@ -38,8 +38,8 @@ function Step({ n, title, children }) {
     <div className="guide-step">
       <span className="guide-step-num">{n}</span>
       <div className="min-w-0">
-        <div className="text-[12.5px] font-bold text-[color:var(--text-primary)]">{title}</div>
-        <p className="mt-0.5 text-[12px] leading-relaxed text-[color:var(--text-muted)]">{children}</p>
+        <div className="text-[13.5px] font-bold text-[color:var(--text-primary)]">{title}</div>
+        <p className="mt-0.5 text-[13px] leading-relaxed text-[color:var(--text-muted)]">{children}</p>
       </div>
     </div>
   );
@@ -104,14 +104,14 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
             <>
               <div className="guide-hero">
                 <h3 className="text-[15px] font-extrabold text-[color:var(--text-primary)]">Зачем нужна свеча</h3>
-                <p className="mt-1.5 text-[12.5px] leading-relaxed text-[color:var(--text-secondary)]">
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-[color:var(--text-secondary)]">
                   Свеча даёт искру, которая поджигает топливо в цилиндре. Искра появляется 15–40 раз
                   в секунду при 3000 об/мин. Свеча также отводит тепло в головку блока.
                 </p>
-                <div className="mt-3 grid grid-cols-2 gap-2 text-[11.5px] sm:grid-cols-4">
+                <div className="mt-3 grid grid-cols-2 gap-2 text-[12.5px] sm:grid-cols-4">
                   {['Центральный электрод', 'Керамический изолятор', 'Боковой электрод', 'Корпус с резьбой'].map((x, i) => (
                     <div key={x} className="rounded-lg border border-[color:var(--border-color)] bg-[color:var(--bg-input)] p-2">
-                      <span className="font-mono text-[10px] text-amberGold-500">{i + 1}</span>
+                      <span className="font-sans text-[11px] text-amberGold-500">{i + 1}</span>
                       <div className="mt-0.5 font-semibold text-[color:var(--text-primary)]">{x}</div>
                     </div>
                   ))}
@@ -149,11 +149,11 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
               <Block title="Сроки в двух словах" accent>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-[color:var(--text-muted)]">Никель</div>
+                    <div className="font-sans text-[11px] uppercase tracking-wider text-[color:var(--text-muted)]">Никель</div>
                     <div className="text-lg font-black text-[color:var(--text-primary)]">20–30 тыс. км</div>
                   </div>
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-[color:var(--text-muted)]">Иридий / платина</div>
+                    <div className="font-sans text-[11px] uppercase tracking-wider text-[color:var(--text-muted)]">Иридий / платина</div>
                     <div className="text-lg font-black text-[color:var(--text-primary)]">60–100 тыс. км</div>
                   </div>
                 </div>
@@ -175,17 +175,17 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
                     <tr><td>Зазор</td><td>Щель между электродами</td><td>1,0–1,1 мм</td></tr>
                   </tbody>
                 </table>
-                <p className="text-[11.5px] text-[color:var(--text-muted)]">
+                <p className="text-[12.5px] text-[color:var(--text-muted)]">
                   Если длина резьбы не та, свеча упрётся в поршень или утопится в колодце.
                   Это самая частая и самая дорогая ошибка.
                 </p>
               </Block>
 
               <Block title="Как читать артикул NGK">
-                <p className="font-mono text-[13px] font-bold tracking-wide text-[color:var(--text-primary)]">
+                <p className="font-sans text-[13px] font-bold tracking-wide text-[color:var(--text-primary)]">
                   BCPR6E-11
                 </p>
-                <ul className="space-y-1 text-[12px]">
+                <ul className="space-y-1 text-[13px]">
                   <li><b>B</b> — резьба M14, ключ 16 мм</li>
                   <li><b>P</b> — выступающий изолятор</li>
                   <li><b>R</b> — встроенный резистор (для ЭБУ)</li>
@@ -272,7 +272,7 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
                     <tr><td>Иридий</td><td>90 000 км</td><td>45 000 км</td></tr>
                   </tbody>
                 </table>
-                <p className="text-[11.5px] text-[color:var(--text-muted)]">
+                <p className="text-[12.5px] text-[color:var(--text-muted)]">
                   Включите кнопку «−40 °C» в шапке — на карточках появится зимний интервал.
                 </p>
               </Block>

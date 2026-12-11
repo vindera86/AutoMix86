@@ -2,7 +2,7 @@ import React from 'react';
 
 function SpecBanner({ value, fallback, colorClass }) {
   return (
-    <div className="mt-2 rounded-lg bg-[#060912] border border-slate-700 px-3 py-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[11px] font-mono">
+    <div className="mt-2 rounded-lg bg-[#060912] border border-slate-700 px-3 py-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[12px] font-sans">
       <span className="text-slate-400 uppercase shrink-0">УСТАНОВЛЕНО НА АВТО:</span>
       <span className={`font-bold break-words min-w-0 ${colorClass}`}>
         {value || fallback}
@@ -19,11 +19,11 @@ export function TimingBeltDiagram({ timingText = '' }) {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-3 pb-2.5 border-b border-white/10">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse" />
-          <span className="font-mono text-xs sm:text-sm font-bold text-amber-400 uppercase tracking-wider">
+          <span className="font-sans text-xs sm:text-sm font-bold text-amber-400 uppercase tracking-wider">
             Спецификация зубчатого ремня ГРМ (Timing Belt)
           </span>
         </div>
-        <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 font-semibold">
+        <span className="text-[12px] font-sans px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 font-semibold">
           Синхронный привод клапанов
         </span>
       </div>
@@ -99,7 +99,7 @@ export function TimingBeltDiagram({ timingText = '' }) {
         colorClass="text-amber-400"
       />
 
-      <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono">
+      <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-sans">
         <div className="p-2.5 rounded-lg bg-black/50 border border-white/10">
           <span className="text-amber-400 font-bold block mb-0.5">⚙️ Принцип зацепления:</span>
           <span className="text-slate-300">Синхронная передача крутящего момента без малейшего проскальзывания.</span>
@@ -123,11 +123,11 @@ export function PolyVRibDiagram({ beltsText = '' }) {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-3 pb-2.5 border-b border-white/10">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse" />
-          <span className="font-mono text-xs sm:text-sm font-bold text-sky-400 uppercase tracking-wider">
+          <span className="font-sans text-xs sm:text-sm font-bold text-sky-400 uppercase tracking-wider">
             Спецификация поликлинового ручейкового ремня (Poly-V / Micro-V)
           </span>
         </div>
-        <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 font-semibold">
+        <span className="text-[12px] font-sans px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 font-semibold">
           Привод навесных агрегатов
         </span>
       </div>
@@ -183,7 +183,7 @@ export function PolyVRibDiagram({ beltsText = '' }) {
         colorClass="text-sky-400"
       />
 
-      <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono">
+      <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-sans">
         <div className="p-2.5 rounded-lg bg-black/50 border border-white/10">
           <span className="text-sky-400 font-bold block mb-0.5">🔄 Профиль PK:</span>
           <span className="text-slate-300">Высокая гибкость и большая площадь контакта ручьев для передачи мощности.</span>
@@ -207,11 +207,11 @@ export function ClassicVBeltDiagram({ beltsText = '' }) {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-3 pb-2.5 border-b border-white/10">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-          <span className="font-mono text-xs sm:text-sm font-bold text-amber-400 uppercase tracking-wider">
+          <span className="font-sans text-xs sm:text-sm font-bold text-amber-400 uppercase tracking-wider">
             Спецификация классического клинового ремня (Моноклин)
           </span>
         </div>
-        <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 font-semibold">
+        <span className="text-[12px] font-sans px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 font-semibold">
           Одиночный клиновой профиль
         </span>
       </div>
@@ -242,7 +242,7 @@ export function ClassicVBeltDiagram({ beltsText = '' }) {
         colorClass="text-amber-400"
       />
 
-      <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono">
+      <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-sans">
         <div className="p-2.5 rounded-lg bg-black/50 border border-white/10">
           <span className="text-amber-400 font-bold block mb-0.5">📐 Расклинивание:</span>
           <span className="text-slate-300">Передает усилие трением за счет заклинивания боковых поверхностей в клине.</span>
@@ -266,11 +266,11 @@ export function ChainDiagram({ timingText = '' }) {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-3 pb-2.5 border-b border-white/10">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="font-mono text-xs sm:text-sm font-bold text-emerald-400 uppercase tracking-wider">
+          <span className="font-sans text-xs sm:text-sm font-bold text-emerald-400 uppercase tracking-wider">
             Спецификация цепного привода ГРМ (Timing Chain)
           </span>
         </div>
-        <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-semibold">
+        <span className="text-[12px] font-sans px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-semibold">
           Цепь в масляной ванне ДВС
         </span>
       </div>
@@ -321,7 +321,7 @@ export function ChainDiagram({ timingText = '' }) {
         colorClass="text-emerald-400"
       />
 
-      <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono">
+      <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-sans">
         <div className="p-2.5 rounded-lg bg-black/50 border border-white/10">
           <span className="text-emerald-400 font-bold block mb-0.5">⛓️ Ресурс механизма:</span>
           <span className="text-slate-300">150 000–250 000 км. Полная стойкость к экстремальным морозам.</span>
