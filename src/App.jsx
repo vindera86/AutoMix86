@@ -23,6 +23,7 @@ import ScrollToTop from './components/ScrollToTop';
 import QuickResultBanner from './components/QuickResultBanner';
 import VinDecodeBanner from './components/VinDecodeBanner';
 import Reveal from './components/Reveal';
+import PartsSection from './components/PartsSection';
 import {
   isValidVinFormat,
   isVinOrFrameFormat,
@@ -30,8 +31,10 @@ import {
   decodeFrameNumber,
   decodeVinWithNhtsa,
   carMatchesYear,
+  parseYearRange,
 } from './utils/vinDecoder';
 import { scoreCarMatch } from './utils/smartSearch';
+import { getPartInfo } from './utils/parts';
 
 // The detail modal + blueprint diagrams are by far the heaviest part of the app
 // and are only needed once a card is opened, so they load in their own chunk.
@@ -100,6 +103,21 @@ export default function App() {
     return f === 'chain' || f === 'iridium' || f === 'vin' ? f : 'all';
   }); // 'all' | 'chain' | 'iridium' | 'vin'
   const [viewMode, setViewMode] = useState(() => (initialParams.get('view') === 'table' ? 'table' : 'grid')); // 'grid' | 'table'
+
+  // Выбранное направление запчастей (плитки над каталогом)
+  const [activePart, setActivePart] = useState(() => initialParams.get('part') || null);
+  const preferredCardTab = useMemo(() => {
+    if (!activePart) return 'plugs';
+    if (activePart === 'wipers') return 'wipers';
+    if (['timing', 'belts', 'rollers'].includes(activePart)) return 'timing';
+    return 'plugs';
+  }, [activePart]);
+
+  const handleSelectPart = useCallback((id) => {
+    setActivePart(id);
+    const el = document.getElementById('catalog');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
   
   const [selectedCar, setSelectedCar] = useState(null);
   const [selectedCarTab, setSelectedCarTab] = useState('plugs');
@@ -229,18 +247,19 @@ export default function App() {
     if (selectedYear) params.set('year', selectedYear);
     if (searchQuery.trim()) params.set('q', searchQuery.trim());
     if (activeQuickFilter !== 'all') params.set('filter', activeQuickFilter);
+    if (activePart) params.set('part', activePart);
     if (viewMode !== 'grid') params.set('view', viewMode);
     if (selectedCar) params.set('car', String(selectedCar.id));
     else if (pendingCarId.current) params.set('car', pendingCarId.current);
     const qs = params.toString();
     const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
     window.history.replaceState(null, '', nextUrl);
-  }, [selectedBrand, selectedFamily, selectedEngine, selectedYear, searchQuery, activeQuickFilter, viewMode, selectedCar]);
+  }, [selectedBrand, selectedFamily, selectedEngine, selectedYear, searchQuery, activeQuickFilter, viewMode, selectedCar, activePart]);
 
   // Reset pagination when search or filters change
   useEffect(() => {
     setVisibleCount(CARS_PER_PAGE);
-  }, [selectedBrand, selectedFamily, selectedEngine, selectedYear, searchQuery, activeQuickFilter]);
+  }, [selectedBrand, selectedFamily, selectedEngine, selectedYear, searchQuery, activeQuickFilter, activePart]);
 
   // Toast notification state
   const [toastMessage, setToastMessage] = useState('');
@@ -279,6 +298,22 @@ export default function App() {
     return Array.from(new Set(list)).sort();
   }, [carsData, selectedBrand]);
 
+  // Год: «2010» или диапазон «2010-2015»
+  const yearRange = useMemo(() => {
+    const m = String(selectedYear || '').match(/^(\d{4})(?:-(\d{4}))?$/);
+    if (!m) return null;
+    const a = Number(m[1]);
+    const b = Number(m[2] || m[1]);
+    return { from: Math.min(a, b), to: Math.max(a, b) };
+  }, [selectedYear]);
+
+  const matchesYearRange = useCallback((years) => {
+    if (!yearRange) return true;
+    const r = parseYearRange(years);
+    if (!r) return true;
+    return r.end >= yearRange.from && r.start <= yearRange.to;
+  }, [yearRange]);
+
   // Unique Engines for selected Brand, Family & optional Year
   const engines = useMemo(() => {
     let list = carsData;
@@ -288,28 +323,27 @@ export default function App() {
     if (selectedFamily) {
       list = list.filter((c) => (c.family || c.model) === selectedFamily);
     }
-    if (/^\d{4}$/.test(selectedYear)) {
-      const y = parseInt(selectedYear, 10);
-      list = list.filter((c) => carMatchesYear(c.years, y) || (c.years || '').includes(selectedYear));
+    if (yearRange) {
+      list = list.filter((c) => matchesYearRange(c.years));
     }
     const engSet = new Set(list.map((c) => c.engine).filter(Boolean));
     return Array.from(engSet).sort();
-  }, [carsData, selectedBrand, selectedFamily, selectedYear]);
+  }, [carsData, selectedBrand, selectedFamily, yearRange, matchesYearRange]);
 
   // Filtered cars logic.
   // The query is deferred: the input stays instant while the grid
   // re-renders at a lower priority, so typing never drops frames.
   const filteredCars = useMemo(() => {
     const q = deferredQuery.toLowerCase().trim();
-    const yearFilterNum = /^\d{4}$/.test(selectedYear) ? parseInt(selectedYear, 10) : null;
 
     let list = carsData.filter((car) => {
       if (selectedBrand && car.brand !== selectedBrand) return false;
       if (selectedFamily && (car.family || car.model) !== selectedFamily) return false;
       if (selectedEngine && car.engine !== selectedEngine) return false;
-      if (yearFilterNum && !carMatchesYear(car.years, yearFilterNum) && !(car.years || '').includes(selectedYear)) {
-        return false;
-      }
+      if (!matchesYearRange(car.years)) return false;
+
+      // Направление запчастей: скрываем авто, где позиция не применяется (например, ролики при цепи)
+      if (activePart && activePart !== 'kits' && getPartInfo(car, activePart).status === 'none') return false;
 
       // Smart technical filters
       if (activeQuickFilter === 'chain') {
@@ -370,7 +404,7 @@ export default function App() {
     }
 
     return list;
-  }, [carsData, selectedBrand, selectedFamily, selectedEngine, selectedYear, deferredQuery, activeQuickFilter, isVinSearch, vinInfo]);
+  }, [carsData, selectedBrand, selectedFamily, selectedEngine, matchesYearRange, deferredQuery, activeQuickFilter, isVinSearch, vinInfo, activePart]);
 
   // Explain a poor VIN result instead of leaving an unexplained empty grid:
   // the brand may be absent from the catalogue, or the decoded model may not
@@ -436,6 +470,7 @@ export default function App() {
     setSelectedYear('');
     setSearchQuery('');
     setActiveQuickFilter('all');
+    setActivePart(null);
     showToast('Фильтры сброшены');
   };
 
@@ -469,7 +504,7 @@ export default function App() {
   };
 
   const hasActiveFilters = Boolean(
-    selectedBrand || selectedFamily || selectedEngine || selectedYear || searchQuery || activeQuickFilter !== 'all'
+    selectedBrand || selectedFamily || selectedEngine || selectedYear || searchQuery || activeQuickFilter !== 'all' || activePart
   );
 
   return (
@@ -501,9 +536,6 @@ export default function App() {
       <Hero
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
-        selectedBrand={selectedBrand}
-        setSelectedBrand={setSelectedBrand}
-        brands={brands}
         carsData={carsData}
         onSelectCar={handleSelectCar}
         totalCars={carsData.length}
@@ -511,6 +543,9 @@ export default function App() {
         vinInfo={isVinSearch ? vinInfo : null}
         vinMatches={isVinSearch && vinInfo ? filteredCars : null}
       />
+
+      {/* Восемь направлений запчастей */}
+      <PartsSection cars={carsData} activePart={activePart} onSelectPart={handleSelectPart} />
 
       {/* Main Catalog Workspace */}
       <main
@@ -628,6 +663,7 @@ export default function App() {
                     onToggleCompare={handleToggleCompare}
                     isCompared={comparedIds.has(car.id)}
                     winterMode={winterMode}
+                    preferredTab={preferredCardTab}
                     searchQuery={isVinSearch ? '' : deferredQuery}
                     onCopyText={copyToClipboard}
                   />

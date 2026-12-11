@@ -1,77 +1,44 @@
-import React, { useState } from 'react';
-import {
-  Copy,
-  ChevronRight,
-  Snowflake,
-  Wrench,
-  Scale,
-  Flame,
-  Settings,
-  Wind
-} from 'lucide-react';
-import { highlightMatch, pickMatchingPart } from '../utils/highlightMatch';
+import React, { useEffect, useState } from 'react';
+import { Copy, ChevronRight, Snowflake, Wrench, Scale, Flame, Settings, Wind } from 'lucide-react';
+import LiquidTabs from './LiquidTabs';
+import { highlightMatch } from '../utils/highlightMatch';
 import { getCarImage } from '../utils/carImages';
-import {
-  formatCarTitle,
-  getTimingBadge,
-  parseSparkThreadSpecs,
-  parseWipersSpecs
-} from '../utils/smartSearch';
+import { formatCarTitle, getTimingBadge, parseSparkThreadSpecs } from '../utils/smartSearch';
+import { getPartInfo, getKits, countCarParts } from '../utils/parts';
 
 const CARD_TABS = [
   { id: 'plugs', label: 'Свечи', icon: Flame },
   { id: 'timing', label: 'ГРМ', icon: Settings },
-  { id: 'winter', label: 'Зима', icon: Snowflake },
   { id: 'wipers', label: 'Щётки', icon: Wind },
 ];
 
-/* One line of the spec sheet: label, dotted leader, value. */
-function SpecRow({ label, value, strong = false, onCopy, copyTitle }) {
+function short(value = '', limit = 34) {
+  const text = String(value).split(' | ')[0].replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  if (!text) return '—';
+  return text.length > limit ? `${text.slice(0, limit - 1).trimEnd()}…` : text;
+}
+
+function PanelRow({ label, value, onCopy, copyTitle }) {
   return (
-    <div className="flex items-baseline gap-1.5 font-mono text-[11px] leading-snug">
-      <span className="shrink-0 text-slate-500 dark:text-slate-400">{label}</span>
-      <span
-        aria-hidden="true"
-        className="min-w-[8px] flex-1 -translate-y-[3px] border-b border-dotted border-slate-400/45 dark:border-white/20"
-      />
-      <span
-        className={`text-right break-words ${
-          strong
-            ? 'font-bold text-slate-900 dark:text-white'
-            : 'font-semibold text-slate-800 dark:text-slate-200'
-        }`}
-      >
-        {value}
-      </span>
+    <div className="car-panel-row">
+      <span className="rp-label">{label}</span>
+      <span className="rp-lead" aria-hidden="true" />
+      <span className="rp-value">{value}</span>
       {onCopy && (
         <button
           type="button"
+          className="copy-mini"
           onClick={(e) => {
             e.stopPropagation();
             onCopy();
           }}
-          className="shrink-0 p-0.5 text-slate-400 hover:text-amberGold-600 dark:hover:text-amberGold-400 transition-colors cursor-pointer"
-          title={copyTitle}
+          title={copyTitle || 'Скопировать'}
+          aria-label={copyTitle || 'Скопировать'}
         >
-          <Copy className="w-3 h-3" />
+          <Copy className="h-3 w-3" />
         </button>
       )}
     </div>
-  );
-}
-
-/* Small uppercase caption above a block of mono text. */
-function SpecCaption({ children, tone = 'muted' }) {
-  return (
-    <span
-      className={`mb-0.5 block font-mono text-[10px] font-bold uppercase tracking-[0.12em] ${
-        tone === 'accent'
-          ? 'text-amberGold-700 dark:text-amberGold-300'
-          : 'text-slate-500 dark:text-slate-400'
-      }`}
-    >
-      {children}
-    </span>
   );
 }
 
@@ -82,10 +49,14 @@ export default React.memo(function CarCard({
   isCompared,
   winterMode,
   searchQuery = '',
-  onCopyText
+  onCopyText,
+  preferredTab = 'plugs',
 }) {
-  const [cardTab, setCardTab] = useState('plugs');
-  const [steeringSide, setSteeringSide] = useState('lhd'); // 'lhd' | 'rhd'
+  const [cardTab, setCardTab] = useState(preferredTab);
+
+  useEffect(() => {
+    setCardTab(preferredTab);
+  }, [preferredTab]);
 
   const drive = getTimingBadge(car.timing);
   const driveDot =
@@ -97,264 +68,165 @@ export default React.memo(function CarCard({
           ? 'bg-slate-400'
           : 'bg-amberGold-400';
 
-  const cleanTitle = formatCarTitle(car);
-  const displayedNgk = pickMatchingPart(car.ngk, searchQuery);
-  const displayedDenso = pickMatchingPart(car.denso, searchQuery);
-  const threadSpecs = parseSparkThreadSpecs(car.thread);
-  const wiperSpecs = parseWipersSpecs(car.wipers);
+  const title = formatCarTitle(car);
   const carImage = getCarImage(car);
+  const plugs = getPartInfo(car, 'plugs');
+  const timing = getPartInfo(car, 'timing');
+  const wipers = getPartInfo(car, 'wipers');
+  const kitCount = getKits(car).length;
+  const partCount = countCarParts(car);
+  const threadSpecs = parseSparkThreadSpecs(car.thread).slice(0, 4);
+
+  const open = () => onSelectCar(car, cardTab);
 
   return (
     <article
-      onClick={() => onSelectCar(car, cardTab)}
-      className="car-card group h-full flex flex-col cursor-pointer"
+      onClick={open}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label={`Открыть техкарту: ${car.brand} ${title}`}
+      className="car-card group h-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amberGold-500/70"
     >
-      {/* Frosted glass head over the car photo */}
-      <div className={`car-photo${carImage.kind === 'render' ? ' is-render' : ''}`}>
+      <div className={`car-media${carImage.kind === 'render' ? ' is-render' : ''}`}>
         <img
           src={carImage.src}
           alt=""
           loading="lazy"
           decoding="async"
           aria-hidden="true"
-          className={`car-photo-img${carImage.kind === 'render' ? ' car-photo-img--render' : ''}`}
         />
 
-        <div className="car-glass">
-          <div className="flex items-start justify-between gap-2">
-            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="rounded-md border border-amberGold-500/45 bg-[#0b0e12]/75 px-2 py-0.5 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-amberGold-300">
-                {highlightMatch(car.brand, searchQuery)}
-              </span>
-              <span className="font-mono text-[11px] text-white/80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
-                {car.years || 'Года не указ.'}
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-md border border-white/16 bg-[#0b0e12]/65 px-2 py-0.5 text-[10px] font-semibold text-white/90">
-                <span className={`h-1.5 w-1.5 rounded-full ${driveDot}`} aria-hidden="true" />
-                {drive.label}
-              </span>
-            </div>
-
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onToggleCompare(car);
-              }}
-              aria-label={isCompared ? 'Убрать из сравнения' : 'Добавить к сравнению'}
-              aria-pressed={isCompared}
-              className={`shrink-0 rounded-lg border p-1.5 transition-colors cursor-pointer ${
-                isCompared
-                  ? 'bg-amberGold-400 text-slate-950 border-amberGold-300'
-                  : 'bg-[#0b0e12]/65 text-white/80 border-white/20 hover:bg-white/20 hover:text-white'
-              }`}
-              title={isCompared ? 'Убрать из сравнения' : 'Добавить к сравнению'}
-            >
-              <Scale className="w-4 h-4" />
-            </button>
-          </div>
-
-          <h3 className="text-[15px] font-extrabold leading-snug tracking-tight text-[#f2f4f7] drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)] sm:text-base">
-            {highlightMatch(cleanTitle, searchQuery)}
-          </h3>
-
-          <div className="flex items-start gap-1.5 text-[11px] text-white/72">
-            <Wrench className="mt-0.5 h-3 w-3 shrink-0 text-amberGold-400" />
-            <span className="leading-snug break-words">{highlightMatch(car.engine, searchQuery)}</span>
-          </div>
+        <div className="car-badges">
+          <span className="car-badge car-badge--brand">{highlightMatch(car.brand, searchQuery)}</span>
+          <span className="car-badge">{car.years || 'Года выпуска'}</span>
+          <span className="car-badge">
+            <span className={`h-1.5 w-1.5 rounded-full ${driveDot}`} aria-hidden="true" />
+            {drive.label}
+          </span>
         </div>
-      </div>
-
-      {/* Opaque quick-pick block */}
-      <div className="flex flex-1 flex-col px-4 pt-3 sm:px-5">
-        <div
-          role="tablist"
-          aria-label="Разделы техкарты"
-          className="mb-2.5 flex items-center gap-0.5 border-b border-slate-200 dark:border-white/10"
-        >
-          {CARD_TABS.map((t) => {
-            const Icon = t.icon;
-            const active = cardTab === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setCardTab(t.id);
-                }}
-                className={`relative flex flex-1 items-center justify-center gap-1 rounded-t-md px-1 pb-2 pt-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
-                  active
-                    ? 'text-amberGold-700 dark:text-amberGold-300'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                <Icon className="h-3 w-3 shrink-0" />
-                <span className="truncate">{t.label}</span>
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-1 -bottom-px h-[2px] rounded-full bg-[linear-gradient(90deg,#F07832,#FF914D)]"
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mb-3 flex min-h-[146px] flex-1 flex-col justify-between rounded-2xl border border-[color:var(--border-card)] bg-[color:var(--bg-input)] p-3.5 text-xs">
-          {cardTab === 'plugs' && (
-            <div className="space-y-2.5">
-              <div className="space-y-1.5">
-                <SpecRow
-                  label="NGK"
-                  value={displayedNgk ? highlightMatch(displayedNgk, searchQuery) : '—'}
-                  strong
-                  onCopy={
-                    displayedNgk
-                      ? () => onCopyText(displayedNgk, 'NGK артикул скопирован!')
-                      : undefined
-                  }
-                  copyTitle="Скопировать NGK"
-                />
-                <SpecRow
-                  label="Denso"
-                  value={displayedDenso ? highlightMatch(displayedDenso, searchQuery) : '—'}
-                  onCopy={
-                    displayedDenso
-                      ? () => onCopyText(displayedDenso, 'Denso артикул скопирован!')
-                      : undefined
-                  }
-                  copyTitle="Скопировать Denso"
-                />
-              </div>
-
-              {threadSpecs.length > 0 && (
-                <div className="grid grid-cols-2 gap-x-3 gap-y-1 border-t border-slate-200/80 pt-2 dark:border-white/10">
-                  {threadSpecs.map((row) => (
-                    <div key={row.label} className="flex items-baseline justify-between gap-1 font-mono text-[11px]">
-                      <span className="text-slate-500 dark:text-slate-400">{row.label}:</span>
-                      <span className="text-right font-semibold text-slate-800 dark:text-slate-200">
-                        {row.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-
-          {cardTab === 'timing' && (
-            <div className="space-y-2.5">
-              <div>
-                <SpecCaption tone="accent">Привод ГРМ (размер / OEM)</SpecCaption>
-                <p className="font-mono leading-relaxed break-words text-slate-900 dark:text-white">
-                  {car.timing || '—'}
-                </p>
-              </div>
-              <div className="border-t border-slate-200/80 pt-2 dark:border-white/10">
-                <SpecCaption>Приводной ремень (размер / OEM)</SpecCaption>
-                <p className="font-mono leading-relaxed break-words text-slate-800 dark:text-slate-200">
-                  {car.belts || '—'}
-                </p>
-              </div>
-            </div>
-          )}
-
-          {cardTab === 'winter' && (
-            <div className="space-y-2.5">
-              <div>
-                <SpecCaption tone="accent">Зима ХМАО (-40 °C)</SpecCaption>
-                <p className="font-mono leading-relaxed break-words text-slate-900 dark:text-frost-200">
-                  {car.intervalWinter || car.intervalNormal || '—'}
-                </p>
-              </div>
-              {car.intervalNormal && (
-                <div className="border-t border-slate-200/80 pt-2 dark:border-white/10">
-                  <SpecCaption>Штатный регламент</SpecCaption>
-                  <p className="font-mono leading-relaxed break-words text-slate-700 dark:text-slate-300">
-                    {car.intervalNormal}
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
-
-          {cardTab === 'wipers' && (
-            <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 pb-1.5 dark:border-white/10">
-                <SpecCaption>Расположение руля</SpecCaption>
-                <div className="inline-flex rounded-lg bg-slate-200/80 p-0.5 font-mono text-[10px] font-semibold dark:bg-white/10">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSteeringSide('lhd');
-                    }}
-                    className={`rounded-md px-2 py-0.5 transition-colors cursor-pointer ${
-                      steeringSide === 'lhd'
-                        ? 'bg-white text-slate-900 shadow-sm dark:bg-amberGold-500 dark:text-slate-950'
-                        : 'text-slate-600 dark:text-slate-300'
-                    }`}
-                  >
-                    Левый
-                  </button>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSteeringSide('rhd');
-                    }}
-                    className={`rounded-md px-2 py-0.5 transition-colors cursor-pointer ${
-                      steeringSide === 'rhd'
-                        ? 'bg-white text-slate-900 shadow-sm dark:bg-amberGold-500 dark:text-slate-950'
-                        : 'text-slate-600 dark:text-slate-300'
-                    }`}
-                  >
-                    Правый
-                  </button>
-                </div>
-              </div>
-
-              <div className="space-y-1">
-                <SpecRow
-                  label={`Водительская (${steeringSide === 'lhd' ? 'слева' : 'справа'})`}
-                  value={wiperSpecs.driver}
-                  strong
-                />
-                <SpecRow
-                  label={`Пассажирская (${steeringSide === 'lhd' ? 'справа' : 'слева'})`}
-                  value={wiperSpecs.passenger}
-                />
-                {wiperSpecs.rear && <SpecRow label="Задняя" value={wiperSpecs.rear} />}
-                <div className="border-t border-slate-200/70 pt-1 dark:border-white/5">
-                  <SpecRow label="Крепление" value={wiperSpecs.mount} />
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Footer */}
-      <div className="flex items-center justify-between gap-2 border-t border-[color:var(--border-card)] px-4 py-3 sm:px-5">
-        <span className="font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
-          № {car.id}
-        </span>
 
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
-            onSelectCar(car, cardTab);
+            onToggleCompare(car);
           }}
-          className="btn-shine flex items-center gap-1.5 rounded-xl border border-amberGold-400/70 bg-gradient-to-b from-amberGold-400 to-amberGold-500 px-3.5 py-1.5 text-xs font-bold text-[#14181d] shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_6px_16px_-6px_rgba(240,120,50,0.6)] transition-all hover:from-amberGold-300 hover:to-amberGold-400 active:scale-[0.97] cursor-pointer"
+          aria-label={isCompared ? 'Убрать из сравнения' : 'Добавить к сравнению'}
+          aria-pressed={isCompared}
+          className={`car-compare ${isCompared ? 'is-on' : ''}`}
+          title={isCompared ? 'Убрать из сравнения' : 'Добавить к сравнению'}
         >
-          <span>Техкарта</span>
-          <ChevronRight className="w-3.5 h-3.5" />
+          <Scale className="h-4 w-4" />
         </button>
+      </div>
+
+      <div className="car-titleplate">
+        <h3>{highlightMatch(title, searchQuery)}</h3>
+        <div className="car-engine">
+          <Wrench className="h-3 w-3 shrink-0" />
+          <span className="break-words">{highlightMatch(car.engine, searchQuery)}</span>
+        </div>
+      </div>
+
+      <div className="car-facts">
+        <div className="car-fact">
+          <div className="car-fact-label">Свеча NGK</div>
+          <div className="car-fact-value">{short(car.ngk, 22)}</div>
+        </div>
+        <div className="car-fact">
+          <div className="car-fact-label">Denso</div>
+          <div className="car-fact-value">{short(car.denso, 22)}</div>
+        </div>
+        <div className="car-fact">
+          <div className="car-fact-label">ГРМ</div>
+          <div className="car-fact-value">{drive.label}</div>
+        </div>
+        <div className="car-fact">
+          <div className="car-fact-label">Дворники</div>
+          <div className="car-fact-value">{short(car.wipers, 22)}</div>
+        </div>
+      </div>
+
+      <LiquidTabs
+        items={CARD_TABS}
+        value={cardTab}
+        onChange={setCardTab}
+        ariaLabel="Быстрый просмотр"
+        size="sm"
+        className="car-tabs"
+      />
+
+      <div className="car-panel">
+        {cardTab === 'plugs' && (
+          <>
+            <PanelRow
+              label="NGK"
+              value={short(car.ngk, 30)}
+              onCopy={() => onCopyText(short(car.ngk, 80), 'Артикул NGK скопирован')}
+              copyTitle="Скопировать NGK"
+            />
+            <PanelRow
+              label="Denso"
+              value={short(car.denso, 30)}
+              onCopy={() => onCopyText(short(car.denso, 80), 'Артикул Denso скопирован')}
+              copyTitle="Скопировать Denso"
+            />
+            {threadSpecs.map((row) => (
+              <PanelRow key={row.label} label={row.label} value={row.value} />
+            ))}
+            <div className="car-panel-note">{plugs.interval || 'Интервал — в техкарте'}</div>
+          </>
+        )}
+
+        {cardTab === 'timing' && (
+          <>
+            <PanelRow label="Тип" value={drive.label} />
+            <PanelRow
+              label="Привод"
+              value={short(car.timing, 34)}
+              onCopy={() => onCopyText(car.timing.split('|')[0].trim(), 'Артикул ГРМ скопирован')}
+              copyTitle="Скопировать ГРМ"
+            />
+            <PanelRow label="Ремни" value={short(car.belts, 34)} />
+            <div className="car-panel-note">{timing.note}</div>
+          </>
+        )}
+
+        {cardTab === 'wipers' && (
+          <>
+            <PanelRow label="Передние" value={wipers.primary} />
+            {car.wipers && /задн/i.test(car.wipers) && (
+              <PanelRow label="Задняя" value={short(car.wipers.split('|').find((s) => /задн/i.test(s)) || '—', 30)} />
+            )}
+            <PanelRow label="Крепление" value={short(wipers.note.replace(/^Крепление:\s*/i, ''), 26)} />
+            <div className="car-panel-note">Размеры уточняйте по году выпуска</div>
+          </>
+        )}
+      </div>
+
+      {/* Зимний интервал — только когда включён режим −40 °C */}
+      {winterMode && car.intervalWinter && (
+        <div className="car-winter">
+          <Snowflake className="mt-0.5 h-3.5 w-3.5 shrink-0 text-frost-400" />
+          <div>
+            <strong>−40 °C · замена</strong>
+            <div>{car.intervalWinter}</div>
+          </div>
+        </div>
+      )}
+
+      <div className="car-footer">
+        <span>№ {car.id} · {partCount} поз. · {kitCount} компл.</span>
+        <span className="car-open">
+          Техкарта
+          <ChevronRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+        </span>
       </div>
     </article>
   );

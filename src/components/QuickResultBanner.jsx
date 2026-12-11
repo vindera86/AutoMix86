@@ -1,7 +1,12 @@
 import React from 'react';
-import { Flame, Settings, Wind, Snowflake, ChevronRight, MessageSquare } from 'lucide-react';
+import { Flame, Settings, Wind, Snowflake, MessageSquare, ChevronRight } from 'lucide-react';
 import { formatCarTitle } from '../utils/smartSearch';
 
+/**
+ * Один точный результат: вместо сетки из одной карточки — сводка.
+ * Каждая плитка открывает свой раздел техкарты, отдельной кнопки
+ * «полная техкарта» нет: это был дубль того же действия.
+ */
 export default function QuickResultBanner({ car, winterMode, onOpenModal, onCopyClient }) {
   if (!car) return null;
 
@@ -13,104 +18,102 @@ export default function QuickResultBanner({ car, winterMode, onOpenModal, onCopy
 
   const handleCopy = () => {
     const msg = [
-      `🚗 *${fullTitle}* (${car.years})`,
+      `${fullTitle} (${car.years})`,
       `Двигатель: ${car.engine}`,
-      `• Свечи NGK: ${firstNgk} | Denso: ${firstDenso}`,
-      `• ГРМ: ${timingShort}`,
-      `• Дворники: ${wipersShort}`,
-      winterMode && car.intervalWinter ? `• Зима ХМАО (-40°C): ${car.intervalWinter}` : null,
-      `— NV86 AuToMix`
-    ].filter(Boolean).join('\n');
-    onCopyClient(msg, 'Сводка для клиента скопирована!');
+      `Свечи NGK: ${firstNgk} | Denso: ${firstDenso}`,
+      `ГРМ: ${timingShort}`,
+      `Дворники: ${wipersShort}`,
+      winterMode && car.intervalWinter ? `Зима −40 °C: ${car.intervalWinter}` : null,
+      '— NV86 AutoMix',
+    ]
+      .filter(Boolean)
+      .join('\n');
+    onCopyClient(msg, 'Сводка для клиента скопирована');
   };
 
+  const tiles = [
+    {
+      id: 'plugs',
+      icon: Flame,
+      title: 'Свечи',
+      value: `NGK ${firstNgk}`,
+      extra: `Denso ${firstDenso}`,
+      accent: 'amber',
+    },
+    {
+      id: 'timing',
+      icon: Settings,
+      title: 'ГРМ и ремни',
+      value: timingShort,
+      accent: 'amber',
+    },
+    {
+      id: 'wipers',
+      icon: Wind,
+      title: 'Дворники',
+      value: wipersShort,
+      accent: 'steel',
+    },
+    {
+      id: 'plugs',
+      icon: Snowflake,
+      title: winterMode ? 'Зима −40 °C' : 'Штатная замена',
+      value: winterMode ? car.intervalWinter || car.intervalNormal : car.intervalNormal || car.intervalWinter,
+      accent: 'frost',
+    },
+  ];
+
   return (
-    <section className="glass-panel rounded-2xl p-4 sm:p-5 mb-6 border border-amberGold-500/40 shadow-xl">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-3.5 border-b border-slate-200 dark:border-white/10">
-        <div>
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amberGold-700 dark:text-amberGold-400">
-            Точное совпадение · Выберите раздел
+    <section className="glass-panel mb-6 rounded-2xl border border-amberGold-500/35 p-4 sm:p-5">
+      <div className="mb-3.5 flex flex-wrap items-start justify-between gap-3 border-b border-[color:var(--border-color)] pb-3">
+        <div className="min-w-0">
+          <span className="eyebrow">
+            <span className="h-1.5 w-1.5 rounded-full bg-amberGold-500" aria-hidden="true" />
+            Точное совпадение
           </span>
-          <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+          <h3 className="mt-1.5 text-lg font-extrabold leading-tight text-[color:var(--text-primary)] sm:text-xl">
             {fullTitle}
-            <span className="text-sm font-mono font-normal text-slate-500 dark:text-slate-400 ml-2">
-              ({car.years})
-            </span>
+            <span className="ml-2 font-mono text-xs font-normal text-[color:var(--text-muted)]">({car.years})</span>
           </h3>
-          <p className="text-xs font-mono text-slate-600 dark:text-slate-300 mt-0.5">{car.engine}</p>
+          <p className="mt-0.5 font-mono text-[11.5px] text-[color:var(--text-muted)]">{car.engine}</p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-sky-50 hover:bg-sky-100 dark:bg-frost-500/15 dark:hover:bg-frost-500/25 text-sky-800 dark:text-frost-200 border border-sky-200 dark:border-frost-400/30 transition-colors cursor-pointer"
-          >
-            <MessageSquare className="w-3.5 h-3.5" />
-            <span>Для клиента</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onOpenModal(car, 'plugs')}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amberGold-500 hover:bg-amberGold-400 text-slate-950 shadow-glow-amber transition-all cursor-pointer"
-          >
-            <span>Полная техкарта</span>
-            <ChevronRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="flex items-center gap-1.5 rounded-xl border border-frost-400/35 bg-frost-500/12 px-3 py-2 text-xs font-semibold text-frost-300 transition-colors hover:bg-frost-500/20 cursor-pointer"
+        >
+          <MessageSquare className="h-3.5 w-3.5" />
+          Для клиента
+        </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-        <button
-          type="button"
-          onClick={() => onOpenModal(car, 'plugs')}
-          className="text-left p-3 rounded-xl bg-slate-50 hover:bg-amberGold-500/10 dark:bg-black/30 dark:hover:bg-amberGold-500/15 border border-slate-200 dark:border-white/10 hover:border-amberGold-400/50 transition-colors cursor-pointer"
-        >
-          <div className="flex items-center gap-1.5 text-amberGold-700 dark:text-amberGold-400 font-bold mb-1">
-            <Flame className="w-3.5 h-3.5" />
-            <span>Свечи (NGK / Denso)</span>
-          </div>
-          <div className="font-mono font-bold text-slate-900 dark:text-white truncate">NGK: {firstNgk}</div>
-          <div className="font-mono text-slate-600 dark:text-slate-300 mt-0.5 truncate">Denso: {firstDenso}</div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onOpenModal(car, 'timing')}
-          className="text-left p-3 rounded-xl bg-slate-50 hover:bg-sky-500/10 dark:bg-black/30 dark:hover:bg-sky-500/15 border border-slate-200 dark:border-white/10 hover:border-sky-400/50 transition-colors cursor-pointer"
-        >
-          <div className="flex items-center gap-1.5 text-sky-700 dark:text-frost-300 font-bold mb-1">
-            <Settings className="w-3.5 h-3.5" />
-            <span>Привод ГРМ и ремни</span>
-          </div>
-          <div className="font-mono text-slate-900 dark:text-white leading-snug line-clamp-2">{timingShort}</div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onOpenModal(car, 'wipers')}
-          className="text-left p-3 rounded-xl bg-slate-50 hover:bg-emerald-500/10 dark:bg-black/30 dark:hover:bg-emerald-500/15 border border-slate-200 dark:border-white/10 hover:border-emerald-400/50 transition-colors cursor-pointer"
-        >
-          <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-bold mb-1">
-            <Wind className="w-3.5 h-3.5" />
-            <span>Щётки дворников</span>
-          </div>
-          <div className="font-mono text-slate-900 dark:text-white leading-snug line-clamp-2">{wipersShort}</div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onOpenModal(car, 'winter')}
-          className="text-left p-3 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-frost-500/10 dark:hover:bg-frost-500/20 border border-sky-200 dark:border-frost-400/30 transition-colors cursor-pointer"
-        >
-          <div className="flex items-center gap-1.5 text-sky-800 dark:text-frost-300 font-bold mb-1">
-            <Snowflake className="w-3.5 h-3.5" />
-            <span>{winterMode ? 'Зима ХМАО (-40 °C)' : 'Штатная замена'}</span>
-          </div>
-          <div className="font-mono text-slate-900 dark:text-frost-200 leading-snug line-clamp-2">
-            {winterMode ? (car.intervalWinter || car.intervalNormal) : (car.intervalNormal || car.intervalWinter)}
-          </div>
-        </button>
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        {tiles.map((tile) => {
+          const Icon = tile.icon;
+          return (
+            <button
+              key={tile.title}
+              type="button"
+              onClick={() => onOpenModal(car, tile.id)}
+              className="group flex flex-col gap-1 rounded-xl border border-[color:var(--border-card)] bg-[color:var(--bg-input)] p-3 text-left transition-colors hover:border-amberGold-500/50 hover:bg-[color:var(--bg-card-hover)] cursor-pointer"
+            >
+              <span className="flex items-center gap-1.5 text-[11px] font-bold text-[color:var(--text-secondary)]">
+                <Icon
+                  className={`h-3.5 w-3.5 ${tile.accent === 'frost' ? 'text-frost-400' : 'text-amberGold-500'}`}
+                />
+                {tile.title}
+                <ChevronRight className="ml-auto h-3.5 w-3.5 text-[color:var(--text-muted)] transition-transform group-hover:translate-x-0.5" />
+              </span>
+              <span className="line-clamp-2 font-mono text-[11.5px] font-semibold leading-snug text-[color:var(--text-primary)]">
+                {tile.value}
+              </span>
+              {tile.extra && (
+                <span className="truncate font-mono text-[10.5px] text-[color:var(--text-muted)]">{tile.extra}</span>
+              )}
+            </button>
+          );
+        })}
       </div>
     </section>
   );

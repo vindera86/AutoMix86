@@ -1,9 +1,9 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { 
-  RotateCcw, 
-  ChevronDown, 
-  Car, 
-  Cpu, 
+import {
+  RotateCcw,
+  ChevronDown,
+  Car,
+  Cpu,
   Calendar,
   Wrench,
   SlidersHorizontal,
@@ -11,24 +11,34 @@ import {
   Sparkles,
   FileSearch,
   Check,
-  X
+  X,
 } from 'lucide-react';
+import LiquidTabs from './LiquidTabs';
 
 function FilterChip({ label, onClear }) {
   return (
-    <span className="inline-flex items-center gap-1 shrink-0 max-w-[220px] pl-2.5 pr-1 py-1 rounded-lg text-xs font-semibold bg-amberGold-500/15 text-amberGold-700 dark:text-amberGold-300 border border-amberGold-500/30">
+    <span className="inline-flex max-w-[230px] shrink-0 items-center gap-1 rounded-lg border border-amberGold-500/30 bg-amberGold-500/12 py-1 pl-2.5 pr-1 text-xs font-semibold text-amberGold-700 dark:text-amberGold-300">
       <span className="truncate" title={label}>{label}</span>
       <button
         type="button"
         onClick={onClear}
         aria-label={`Убрать фильтр: ${label}`}
-        className="p-0.5 rounded-md hover:bg-amberGold-500/25 transition-colors cursor-pointer"
+        className="rounded-md p-0.5 transition-colors hover:bg-amberGold-500/25 cursor-pointer"
       >
-        <X className="w-3 h-3" />
+        <X className="h-3 w-3" />
       </button>
     </span>
   );
 }
+
+const QUICK = [
+  { id: 'all', label: 'Все' },
+  { id: 'chain', label: 'Цепь ГРМ', icon: Link2 },
+  { id: 'iridium', label: 'Иридий', icon: Sparkles },
+  { id: 'vin', label: 'По VIN', icon: FileSearch },
+];
+
+const STEP_ICONS = { brand: Car, family: Cpu, engine: Wrench };
 
 export default function FilterBar({
   brands,
@@ -47,44 +57,34 @@ export default function FilterBar({
   resetFilters,
   filteredCount,
   totalCars,
-  hasActiveFilters
+  hasActiveFilters,
 }) {
-  const [openDropdown, setOpenDropdown] = useState(null); // 'brand' | 'family' | 'engine' | null
-  // Phones start with the four selects collapsed: they pushed the first card
-  // ~730px down. Brand chips, search and quick filters stay visible anyway.
+  const [open, setOpen] = useState(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const brandDropdownRef = useRef(null);
-  const familyDropdownRef = useRef(null);
-  const engineDropdownRef = useRef(null);
+  const rootRef = useRef(null);
 
   useEffect(() => {
-    if (!openDropdown) return;
-    const handleClickOutside = (e) => {
-      const refs = [brandDropdownRef, familyDropdownRef, engineDropdownRef];
-      const insideAny = refs.some((r) => r.current && r.current.contains(e.target));
-      if (!insideAny) {
-        setOpenDropdown(null);
-      }
+    if (!open) return;
+    const onDown = (e) => {
+      if (rootRef.current && !rootRef.current.contains(e.target)) setOpen(null);
     };
-    const handleEscape = (e) => {
-      if (e.key === 'Escape') setOpenDropdown(null);
+    const onEsc = (e) => {
+      if (e.key === 'Escape') setOpen(null);
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    window.addEventListener('keydown', handleEscape);
+    document.addEventListener('mousedown', onDown);
+    window.addEventListener('keydown', onEsc);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      window.removeEventListener('keydown', handleEscape);
+      document.removeEventListener('mousedown', onDown);
+      window.removeEventListener('keydown', onEsc);
     };
-  }, [openDropdown]);
+  }, [open]);
 
   const groupedBrands = useMemo(() => {
     const sorted = [...brands].sort((a, b) => a.localeCompare(b, 'ru', { sensitivity: 'base' }));
     const groups = [];
-    let currentLetter = '';
     for (const brand of sorted) {
       const letter = brand.charAt(0).toUpperCase();
-      if (letter !== currentLetter) {
-        currentLetter = letter;
+      if (!groups.length || groups[groups.length - 1].letter !== letter) {
         groups.push({ letter, items: [brand] });
       } else {
         groups[groups.length - 1].items.push(brand);
@@ -93,37 +93,71 @@ export default function FilterBar({
     return groups;
   }, [brands]);
 
-  const quickFilters = [
-    { id: 'all', label: 'Все', icon: Car },
-    { id: 'chain', label: 'Цепь ГРМ', icon: Link2 },
-    { id: 'iridium', label: 'Иридий / Платина', icon: Sparkles },
-    { id: 'vin', label: 'По VIN', icon: FileSearch },
+  const activeCount = [selectedBrand, selectedFamily, selectedEngine, selectedYear].filter(Boolean).length;
+
+  const setYear = (value) => {
+    // Дефис сохраняем: иначе набор «2015-2018» склеивался в «20152018».
+    // Незавершённый диапазон («2015-») фильтр просто не применяет.
+    const cleaned = value
+      .replace(/[–—−]/g, '-')
+      .replace(/[^\d-]/g, '')
+      .replace(/-{2,}/g, '-')
+      .slice(0, 9);
+    setSelectedYear(cleaned);
+  };
+
+  const select = (type, value) => {
+    if (type === 'brand') {
+      setSelectedBrand(value);
+      setSelectedFamily('');
+      setSelectedEngine('');
+    } else if (type === 'family') {
+      setSelectedFamily(value);
+      setSelectedEngine('');
+    } else {
+      setSelectedEngine(value);
+    }
+    setOpen(null);
+  };
+
+  const steps = [
+    {
+      id: 'brand',
+      label: '1. Марка',
+      value: selectedBrand,
+      placeholder: `Все марки (${brands.length})`,
+      disabled: false,
+      options: null,
+    },
+    {
+      id: 'family',
+      label: '2. Модель',
+      value: selectedFamily,
+      placeholder: selectedBrand ? `Все модели ${selectedBrand}` : 'Все модели',
+      disabled: families.length === 0,
+      options: families,
+    },
+    {
+      id: 'engine',
+      label: '3. Двигатель',
+      value: selectedEngine,
+      placeholder: 'Все двигатели',
+      disabled: engines.length === 0,
+      options: engines,
+    },
   ];
 
-  const activeFilterCount = [selectedBrand, selectedFamily, selectedEngine, selectedYear].filter(Boolean).length;
-
-  // The panel has a backdrop-filter, so it is its own stacking context and an
-  // open dropdown would paint under the cards below it. Lifting the whole
-  // panel while a list is open keeps the list on top.
   return (
-    <div
-      className={`w-full glass-panel rounded-2xl p-3.5 sm:p-4 mb-5 border border-white/10 shadow-xl ${
-        openDropdown ? 'relative z-30' : ''
-      }`}
-    >
+    <div ref={rootRef} className={`glass-panel relative mb-5 rounded-2xl p-3 sm:p-4 ${open ? 'z-30' : ''}`}>
       <div className="flex flex-col gap-3">
-        
-        {/* Filter Title & Action Row */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[color:var(--border-color)] pb-2.5">
           <div className="flex items-center gap-2">
-            <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-amberGold-500/20 text-amberGold-400">
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-            </div>
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white tracking-wide">
-              Подбор по авто
-            </h2>
-            <span className="whitespace-nowrap text-xs font-mono text-slate-700 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/60 px-2 py-0.5 rounded-md border border-slate-300 dark:border-white/5">
-              Найдено: <strong className="text-amberGold-700 dark:text-amberGold-400 font-semibold">{filteredCount}</strong>
+            <span className="grid h-6 w-6 place-items-center rounded-lg bg-amberGold-500/16 text-amberGold-500">
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+            </span>
+            <h2 className="text-sm font-bold tracking-wide text-[color:var(--text-primary)]">Подбор по авто</h2>
+            <span className="rounded-md border border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-2 py-0.5 font-mono text-[11px] text-steel-400">
+              Найдено <strong className="font-semibold text-amberGold-500">{filteredCount}</strong>
             </span>
           </div>
 
@@ -133,405 +167,194 @@ export default function FilterBar({
               onClick={() => setFiltersOpen((prev) => !prev)}
               aria-expanded={filtersOpen}
               aria-controls="catalog-filters"
-              className="sm:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-white/10 border border-slate-300 dark:border-white/10 hover:bg-slate-200 dark:hover:bg-white/15 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 rounded-lg border border-[color:var(--border-color)] bg-[color:var(--bg-card-hover)] px-3 py-1.5 text-xs font-semibold text-[color:var(--text-primary)] transition-colors sm:hidden cursor-pointer"
             >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>{filtersOpen ? 'Скрыть' : 'Фильтры'}</span>
-              {activeFilterCount > 0 && (
-                <span className="min-w-[16px] px-1 rounded-full bg-amberGold-500 text-slate-950 text-[10px] font-bold text-center">
-                  {activeFilterCount}
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              {filtersOpen ? 'Скрыть' : 'Фильтры'}
+              {activeCount > 0 && (
+                <span className="min-w-[16px] rounded-full bg-amberGold-500 px-1 text-center text-[10px] font-bold text-slate-950">
+                  {activeCount}
                 </span>
               )}
             </button>
             {hasActiveFilters && (
               <button
+                type="button"
                 onClick={resetFilters}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 rounded-lg border border-[color:var(--border-color)] px-3 py-1.5 text-xs font-medium text-[color:var(--text-secondary)] transition-colors hover:text-[color:var(--text-primary)] cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Сбросить всё</span>
+                <RotateCcw className="h-3.5 w-3.5" />
+                Сбросить
               </button>
             )}
           </div>
         </div>
 
-        {/* Active filters as removable chips: visible even when the selects are collapsed */}
         {hasActiveFilters && (
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            <span className="shrink-0 text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Выбрано:
-            </span>
+          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
+            <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-steel-500">Выбрано:</span>
             {selectedBrand && (
-              <FilterChip
-                label={selectedBrand}
-                onClear={() => {
-                  setSelectedBrand('');
-                  setSelectedFamily('');
-                  setSelectedEngine('');
-                }}
-              />
+              <FilterChip label={selectedBrand} onClear={() => select('brand', '')} />
             )}
-            {selectedFamily && (
-              <FilterChip
-                label={selectedFamily}
-                onClear={() => {
-                  setSelectedFamily('');
-                  setSelectedEngine('');
-                }}
-              />
-            )}
-            {selectedEngine && (
-              <FilterChip label={selectedEngine} onClear={() => setSelectedEngine('')} />
-            )}
-            {selectedYear && (
-              <FilterChip label={`${selectedYear} г.`} onClear={() => setSelectedYear('')} />
-            )}
+            {selectedFamily && <FilterChip label={selectedFamily} onClear={() => select('family', '')} />}
+            {selectedEngine && <FilterChip label={selectedEngine} onClear={() => select('engine', '')} />}
+            {selectedYear && <FilterChip label={`${selectedYear} г.`} onClear={() => setSelectedYear('')} />}
           </div>
         )}
 
-        {/* 4 Step Selectors Grid — collapsed behind a toggle on phones */}
         <div
           id="catalog-filters"
-          className={`${filtersOpen ? 'grid' : 'hidden'} sm:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5`}
+          className={`${filtersOpen ? 'grid' : 'hidden'} grid-cols-1 gap-2.5 sm:grid sm:grid-cols-2 lg:grid-cols-4`}
         >
-          
-          {/* Step 1: Brand (Alphabetical with letter headers & dividers) */}
-          <div className="flex flex-col gap-1.5" ref={brandDropdownRef}>
-            <label className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-              <Car className="w-3.5 h-3.5 text-amberGold-400" />
-              <span>1. Марка автомобиля</span>
-            </label>
-            <div className="relative">
-              <button
-                type="button"
-                aria-haspopup="listbox"
-                aria-expanded={openDropdown === 'brand'}
-                onClick={() => setOpenDropdown((prev) => (prev === 'brand' ? null : 'brand'))}
-                className="w-full glass-input text-slate-200 text-sm rounded-xl px-3.5 py-2.5 pr-9 text-left flex items-center justify-between focus:outline-none transition-colors cursor-pointer"
-              >
-                <span className="truncate">
-                  {selectedBrand || `Все марки (${brands.length})`}
-                </span>
-                <ChevronDown
-                  className={`w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none transition-transform duration-150 ${
-                    openDropdown === 'brand' ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              {openDropdown === 'brand' && (
-                <div
-                  role="listbox"
-                  aria-label="Выбор марки автомобиля"
-                  className="absolute left-0 right-0 mt-1.5 z-50 max-h-80 overflow-y-auto rounded-xl bg-white dark:bg-carbon-900 border border-slate-300 dark:border-white/15 shadow-2xl py-1.5"
-                >
+          {steps.map((step) => {
+            const Icon = STEP_ICONS[step.id];
+            const isBrand = step.id === 'brand';
+            const options = isBrand ? null : step.options || [];
+            return (
+              <div key={step.id} className="flex flex-col gap-1.5">
+                <label className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-steel-500">
+                  <Icon className="h-3.5 w-3.5 text-amberGold-500" />
+                  {step.label}
+                </label>
+                <div className="relative">
                   <button
                     type="button"
-                    role="option"
-                    aria-selected={!selectedBrand}
-                    onClick={() => {
-                      setSelectedBrand('');
-                      setSelectedFamily('');
-                      setSelectedEngine('');
-                      setOpenDropdown(null);
-                    }}
-                    className={`w-full px-3.5 py-2 text-left text-sm flex items-center justify-between transition-colors cursor-pointer ${
-                      !selectedBrand
-                        ? 'bg-amberGold-500/20 text-amberGold-700 dark:text-amberGold-400 font-semibold'
-                        : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10'
-                    }`}
+                    aria-haspopup="listbox"
+                    aria-expanded={open === step.id}
+                    disabled={step.disabled}
+                    onClick={() => setOpen((prev) => (prev === step.id ? null : step.id))}
+                    className="glass-input flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 pr-9 text-left text-sm text-[color:var(--text-primary)] transition-colors disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
                   >
-                    <span>Все марки ({brands.length})</span>
-                    {!selectedBrand && <Check className="w-4 h-4 text-amberGold-600 dark:text-amberGold-400 shrink-0" />}
+                    <span className="truncate">{step.value || step.placeholder}</span>
+                    <ChevronDown
+                      className={`pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-steel-400 transition-transform duration-150 ${
+                        open === step.id ? 'rotate-180' : ''
+                      }`}
+                    />
                   </button>
 
-                  {groupedBrands.map((group) => (
-                    <div key={group.letter} className="mt-1">
-                      <div className="flex items-center gap-2 px-3 pt-2 pb-1">
-                        <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-md text-[11px] font-bold font-mono bg-amberGold-500/15 text-amberGold-700 dark:text-amberGold-400 border border-amberGold-500/30 shrink-0">
-                          {group.letter}
-                        </span>
-                        <div className="h-px flex-1 border-t border-slate-200 dark:border-white/10" />
-                      </div>
-                      {group.items.map((b) => {
-                        const isSelected = selectedBrand === b;
-                        return (
-                          <button
-                            key={b}
-                            type="button"
-                            role="option"
-                            aria-selected={isSelected}
-                            onClick={() => {
-                              setSelectedBrand(b);
-                              setSelectedFamily('');
-                              setSelectedEngine('');
-                              setOpenDropdown(null);
-                            }}
-                            className={`w-full px-3.5 py-1.5 pl-6 text-left text-sm flex items-center justify-between transition-colors cursor-pointer ${
-                              isSelected
-                                ? 'bg-amberGold-500/20 text-amberGold-700 dark:text-amberGold-400 font-semibold'
-                                : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10'
-                            }`}
-                          >
-                            <span className="truncate">{b}</span>
-                            {isSelected && <Check className="w-4 h-4 text-amberGold-600 dark:text-amberGold-400 shrink-0" />}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Step 2: Family / Model (Custom wrapped dropdown) */}
-          <div className="flex flex-col gap-1.5" ref={familyDropdownRef}>
-            <label className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-              <Cpu className="w-3.5 h-3.5 text-amberGold-400" />
-              <span>2. Семейство / Модель</span>
-            </label>
-            <div className="relative">
-              <button
-                type="button"
-                aria-haspopup="listbox"
-                aria-expanded={openDropdown === 'family'}
-                disabled={families.length === 0}
-                onClick={() => setOpenDropdown((prev) => (prev === 'family' ? null : 'family'))}
-                className="w-full glass-input text-slate-200 text-sm rounded-xl px-3.5 py-2.5 pr-9 text-left flex items-center justify-between focus:outline-none transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                <span className="truncate">
-                  {selectedFamily || (selectedBrand ? `Все модели ${selectedBrand}` : 'Все модели')}
-                </span>
-                <ChevronDown
-                  className={`w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none transition-transform duration-150 ${
-                    openDropdown === 'family' ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              {openDropdown === 'family' && families.length > 0 && (
-                <div
-                  role="listbox"
-                  aria-label="Выбор семейства или модели"
-                  className="absolute left-0 right-0 mt-1.5 z-50 max-h-80 overflow-y-auto rounded-xl bg-white dark:bg-carbon-900 border border-slate-300 dark:border-white/15 shadow-2xl py-1.5"
-                >
-                  <button
-                    type="button"
-                    role="option"
-                    aria-selected={!selectedFamily}
-                    onClick={() => {
-                      setSelectedFamily('');
-                      setSelectedEngine('');
-                      setOpenDropdown(null);
-                    }}
-                    className={`w-full px-3.5 py-2 text-left text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                      !selectedFamily
-                        ? 'bg-amberGold-500/20 text-amberGold-700 dark:text-amberGold-400 font-semibold'
-                        : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10'
-                    }`}
-                  >
-                    <span>{selectedBrand ? `Все модели ${selectedBrand}` : 'Все модели'}</span>
-                    {!selectedFamily && <Check className="w-4 h-4 text-amberGold-600 dark:text-amberGold-400 shrink-0" />}
-                  </button>
-
-                  {families.map((f) => {
-                    const isSelected = selectedFamily === f;
-                    return (
+                  {open === step.id && (
+                    <div
+                      role="listbox"
+                      aria-label={step.label}
+                      className="absolute inset-x-0 z-50 mt-1.5 max-h-80 overflow-y-auto rounded-xl border border-[color:var(--border-color)] bg-[color:var(--bg-panel)] py-1.5 shadow-2xl"
+                    >
                       <button
-                        key={f}
                         type="button"
                         role="option"
-                        aria-selected={isSelected}
-                        onClick={() => {
-                          setSelectedFamily(f);
-                          setSelectedEngine('');
-                          setOpenDropdown(null);
-                        }}
-                        className={`w-full px-3.5 py-2 text-left text-sm flex items-start justify-between gap-2 transition-colors cursor-pointer border-t border-slate-100 dark:border-white/5 ${
-                          isSelected
-                            ? 'bg-amberGold-500/20 text-amberGold-700 dark:text-amberGold-400 font-semibold'
-                            : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10'
+                        aria-selected={!step.value}
+                        onClick={() => select(step.id, '')}
+                        className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-sm transition-colors cursor-pointer ${
+                          !step.value
+                            ? 'bg-amberGold-500/15 font-semibold text-amberGold-600 dark:text-amberGold-300'
+                            : 'text-[color:var(--text-primary)] hover:bg-[color:var(--bg-card-hover)]'
                         }`}
                       >
-                        <span className="whitespace-normal leading-snug">{f}</span>
-                        {isSelected && <Check className="w-4 h-4 text-amberGold-600 dark:text-amberGold-400 shrink-0 mt-0.5" />}
+                        <span>{step.placeholder}</span>
+                        {!step.value && <Check className="h-4 w-4 shrink-0 text-amberGold-500" />}
                       </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          </div>
 
-          {/* Step 3: Engine (Custom wrapped dropdown with clean code + details formatting) */}
-          <div className="flex flex-col gap-1.5" ref={engineDropdownRef}>
-            <label className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-              <Wrench className="w-3.5 h-3.5 text-amberGold-400" />
-              <span>3. Двигатель / Модификация</span>
-            </label>
-            <div className="relative">
-              <button
-                type="button"
-                aria-haspopup="listbox"
-                aria-expanded={openDropdown === 'engine'}
-                disabled={engines.length === 0}
-                onClick={() => setOpenDropdown((prev) => (prev === 'engine' ? null : 'engine'))}
-                className="w-full glass-input text-slate-200 text-sm rounded-xl px-3.5 py-2.5 pr-9 text-left flex items-center justify-between focus:outline-none transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                <span className="truncate">
-                  {selectedEngine || 'Все двигатели'}
-                </span>
-                <ChevronDown
-                  className={`w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none transition-transform duration-150 ${
-                    openDropdown === 'engine' ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              {openDropdown === 'engine' && engines.length > 0 && (
-                <div
-                  role="listbox"
-                  aria-label="Выбор двигателя или модификации"
-                  className="absolute left-0 right-0 md:min-w-[340px] mt-1.5 z-50 max-h-80 overflow-y-auto rounded-xl bg-white dark:bg-carbon-900 border border-slate-300 dark:border-white/15 shadow-2xl py-1.5"
-                >
-                  <button
-                    type="button"
-                    role="option"
-                    aria-selected={!selectedEngine}
-                    onClick={() => {
-                      setSelectedEngine('');
-                      setOpenDropdown(null);
-                    }}
-                    className={`w-full px-3.5 py-2 text-left text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                      !selectedEngine
-                        ? 'bg-amberGold-500/20 text-amberGold-700 dark:text-amberGold-400 font-semibold'
-                        : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10'
-                    }`}
-                  >
-                    <span>Все двигатели ({engines.length})</span>
-                    {!selectedEngine && <Check className="w-4 h-4 text-amberGold-600 dark:text-amberGold-400 shrink-0" />}
-                  </button>
-
-                  {engines.map((e) => {
-                    const isSelected = selectedEngine === e;
-                    const parenIdx = e.indexOf('(');
-                    const mainName = parenIdx > 0 ? e.slice(0, parenIdx).trim() : e;
-                    const subDetails = parenIdx > 0 ? e.slice(parenIdx).trim() : '';
-                    return (
-                      <button
-                        key={e}
-                        type="button"
-                        role="option"
-                        aria-selected={isSelected}
-                        onClick={() => {
-                          setSelectedEngine(e);
-                          setOpenDropdown(null);
-                        }}
-                        className={`w-full px-3.5 py-2 text-left flex items-start justify-between gap-2 transition-colors cursor-pointer border-t border-slate-100 dark:border-white/5 ${
-                          isSelected
-                            ? 'bg-amberGold-500/20 text-amberGold-700 dark:text-amberGold-400'
-                            : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10'
-                        }`}
-                      >
-                        <div className="min-w-0">
-                          <div className="text-xs sm:text-sm font-semibold whitespace-normal leading-snug">
-                            {mainName}
-                          </div>
-                          {subDetails && (
-                            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 whitespace-normal leading-snug mt-0.5">
-                              {subDetails}
+                      {isBrand
+                        ? groupedBrands.map((group) => (
+                            <div key={group.letter}>
+                              <div className="flex items-center gap-2 px-3 pb-1 pt-2">
+                                <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-md border border-amberGold-500/25 bg-amberGold-500/12 px-1 font-mono text-[10px] font-bold text-amberGold-500">
+                                  {group.letter}
+                                </span>
+                                <span className="h-px flex-1 bg-[color:var(--border-color)]" />
+                              </div>
+                              {group.items.map((brand) => (
+                                <button
+                                  key={brand}
+                                  type="button"
+                                  role="option"
+                                  aria-selected={selectedBrand === brand}
+                                  onClick={() => select('brand', brand)}
+                                  className={`flex w-full items-center justify-between px-3.5 py-1.5 pl-6 text-left text-sm transition-colors cursor-pointer ${
+                                    selectedBrand === brand
+                                      ? 'bg-amberGold-500/15 font-semibold text-amberGold-600 dark:text-amberGold-300'
+                                      : 'text-[color:var(--text-primary)] hover:bg-[color:var(--bg-card-hover)]'
+                                  }`}
+                                >
+                                  <span className="truncate">{brand}</span>
+                                  {selectedBrand === brand && <Check className="h-4 w-4 shrink-0 text-amberGold-500" />}
+                                </button>
+                              ))}
                             </div>
-                          )}
-                        </div>
-                        {isSelected && <Check className="w-4 h-4 text-amberGold-600 dark:text-amberGold-400 shrink-0 mt-0.5" />}
-                      </button>
-                    );
-                  })}
+                          ))
+                        : options.map((option) => (
+                            <button
+                              key={option}
+                              type="button"
+                              role="option"
+                              aria-selected={step.value === option}
+                              onClick={() => select(step.id, option)}
+                              className={`w-full border-t border-[color:var(--border-card)] px-3.5 py-2 text-left text-sm leading-snug transition-colors cursor-pointer ${
+                                step.value === option
+                                  ? 'bg-amberGold-500/15 font-semibold text-amberGold-600 dark:text-amberGold-300'
+                                  : 'text-[color:var(--text-primary)] hover:bg-[color:var(--bg-card-hover)]'
+                              }`}
+                            >
+                              {option}
+                            </button>
+                          ))}
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          </div>
+              </div>
+            );
+          })}
 
-          {/* Step 4: Approximate Year */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-amberGold-400" />
-              <span>4. Год выпуска</span>
+            <label className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-steel-500">
+              <Calendar className="h-3.5 w-3.5 text-amberGold-500" />
+              4. Год выпуска
             </label>
             <div className="relative">
               <input
                 type="text"
                 inputMode="numeric"
-                maxLength={4}
                 value={selectedYear}
-                onChange={(e) => {
-                  const digits = e.target.value.replace(/\D/g, '').slice(0, 4);
-                  setSelectedYear(digits);
-                }}
-                placeholder="Например: 2010"
-                aria-label="Фильтр по году выпуска"
-                className="w-full glass-input text-slate-200 placeholder-slate-400 text-sm rounded-xl px-3.5 py-2.5 pr-9 focus:outline-none transition-colors font-mono"
+                onChange={(e) => setYear(e.target.value)}
+                placeholder="2010 или 2010-2015"
+                aria-label="Фильтр по году выпуска или диапазону лет"
+                className="glass-input w-full rounded-xl px-3.5 py-2.5 pr-9 font-mono text-sm text-[color:var(--text-primary)] placeholder:text-steel-500 focus:outline-none"
               />
               {selectedYear ? (
                 <button
                   type="button"
                   onClick={() => setSelectedYear('')}
-                  className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-white/10 absolute right-2 top-1/2 -translate-y-1/2 transition-colors cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-steel-400 transition-colors hover:text-[color:var(--text-primary)] cursor-pointer"
                   title="Сбросить год"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="h-3.5 w-3.5" />
                 </button>
               ) : (
-                <Calendar className="w-4 h-4 text-slate-400/60 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Calendar className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-steel-500/60" />
               )}
             </div>
-          </div>
-
-        </div>
-
-        {/* Practical Quick Technical Filters */}
-        <div className="pt-2 border-t border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          
-          <div className="grid grid-cols-2 sm:inline-flex sm:flex-wrap items-center gap-1 sm:gap-1.5 w-full sm:w-auto p-1 rounded-2xl bg-slate-200/65 dark:bg-[#0b162a]/70 backdrop-blur-md border border-slate-300/80 dark:border-[#60a5fa]/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.45)] dark:shadow-[inset_0_1px_2px_rgba(147,197,253,0.12)]">
-            <span className="hidden md:inline text-xs font-mono text-slate-600 dark:text-slate-400 font-semibold px-2">
-              Фильтр:
+            <span className="text-[10px] leading-tight text-steel-500">
+              Диапазон: 2010-2015. Учитываются все годы выпуска карточки.
             </span>
-
-            {quickFilters.map((qf) => {
-              const Icon = qf.icon;
-              const isActive = activeQuickFilter === qf.id;
-              return (
-                <button
-                  key={qf.id}
-                  type="button"
-                  onClick={() => setActiveQuickFilter(isActive && qf.id !== 'all' ? 'all' : qf.id)}
-                  className={`relative z-10 flex items-center justify-center sm:justify-start gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap ${
-                    isActive 
-                      ? 'text-slate-900 dark:text-[#e0f2fe]' 
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-                  }`}
-                >
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 -z-10 rounded-xl bg-white dark:bg-white/10 border border-slate-300 dark:border-white/20 shadow-sm"
-                    />
-                  )}
-                  <Icon className="w-3.5 h-3.5 shrink-0" />
-                  <span>{qf.label}</span>
-                </button>
-              );
-            })}
           </div>
-
-          <div className="hidden sm:flex text-[11px] text-slate-500 dark:text-slate-400 font-mono items-center gap-2 shrink-0">
-            <span className="inline-block w-2 h-2 rounded-full bg-emerald-500/80" aria-hidden="true" />
-            <span>Каталог: {totalCars} конфигураций · работает офлайн</span>
-          </div>
-
         </div>
 
+        <div className="flex flex-col justify-between gap-2.5 border-t border-[color:var(--border-color)] pt-2.5 sm:flex-row sm:items-center">
+          <div className="w-full sm:w-auto">
+            <LiquidTabs
+              items={QUICK}
+              value={activeQuickFilter}
+              onChange={(id) => setActiveQuickFilter(id)}
+              ariaLabel="Быстрый фильтр"
+              size="sm"
+            />
+          </div>
+
+          <div className="hidden shrink-0 items-center gap-2 font-mono text-[11px] text-steel-500 sm:flex">
+            <span className="inline-block h-2 w-2 rounded-full bg-emerald-500/80" aria-hidden="true" />
+            <span>{totalCars} конфигураций · работает офлайн</span>
+          </div>
+        </div>
       </div>
     </div>
   );

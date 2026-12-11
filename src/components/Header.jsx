@@ -4,26 +4,34 @@ import {
   Table2,
   Scale,
   Snowflake,
-  GraduationCap,
   Menu,
   X,
   Home,
   Car,
   Wrench,
   ScanLine,
+  GraduationCap,
   ChevronRight,
+  Package,
 } from 'lucide-react';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 import ThemeToggle from './ThemeToggle';
+import LiquidTabs from './LiquidTabs';
 
+/* Один пункт — одна функция. «Таблица» живёт в переключателе вида,
+   «Сравнение» — в кнопке справа, поэтому в меню их нет. */
 const NAV_ITEMS = [
   { id: 'home', label: 'Главная', icon: Home },
-  { id: 'catalog', label: 'Каталог автомобилей', icon: Car },
-  { id: 'picker', label: 'Подбор запчастей', icon: Wrench },
-  { id: 'vin', label: 'VIN-декодер', icon: ScanLine },
-  { id: 'table', label: 'Таблица', icon: Table2 },
+  { id: 'catalog', label: 'Каталог', icon: Car },
+  { id: 'parts', label: 'Запчасти', icon: Package },
+  { id: 'picker', label: 'Подбор', icon: Wrench },
+  { id: 'vin', label: 'VIN', icon: ScanLine },
   { id: 'guide', label: 'Обучение', icon: GraduationCap },
-  { id: 'compare', label: 'Сравнение', icon: Scale },
+];
+
+const VIEW_ITEMS = [
+  { id: 'grid', label: 'Карточки', icon: LayoutGrid, title: 'Вид: карточки' },
+  { id: 'table', label: 'Таблица', icon: Table2, title: 'Вид: таблица' },
 ];
 
 function scrollToId(id) {
@@ -57,19 +65,24 @@ export default function Header({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileMenuOpen]);
 
-  // Light scroll spy: the nav marks the section the reader is in.
   useEffect(() => {
     let frame = 0;
     const onScroll = () => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        const filters = document.getElementById('filters');
+        const picker = document.getElementById('filters');
+        const parts = document.getElementById('parts');
         const catalog = document.getElementById('catalog');
-        const y = window.scrollY;
-        if (y < 260) setActive('home');
-        else if (filters && filters.getBoundingClientRect().top < 140) setActive('picker');
-        else if (catalog) setActive('catalog');
+        const guide = document.getElementById('guide');
+        // Берём самый глубокий раздел, который уже прошёл верхнюю границу.
+        // Иначе «Запчасти» перебивались «Подбором» на границе секций.
+        let current = 'home';
+        if (parts && parts.getBoundingClientRect().top <= 200) current = 'parts';
+        if (catalog && catalog.getBoundingClientRect().top <= 160) current = 'catalog';
+        if (picker && picker.getBoundingClientRect().top <= 140) current = 'picker';
+        if (guide && guide.getBoundingClientRect().top <= 200) current = 'guide';
+        setActive(current);
       });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -85,25 +98,16 @@ export default function Header({
     (id, closeMenu = false) => {
       if (closeMenu) setMobileMenuOpen(false);
       setActive(id);
-      if (id === 'home') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (id === 'catalog') {
-        scrollToId('catalog');
-      } else if (id === 'picker') {
-        scrollToId('filters');
-      } else if (id === 'vin') {
+      if (id === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+      else if (id === 'catalog') scrollToId('catalog');
+      else if (id === 'parts') scrollToId('parts');
+      else if (id === 'picker') scrollToId('filters');
+      else if (id === 'vin') {
         scrollToId('hero-search');
         setTimeout(() => document.getElementById('hero-search')?.focus(), 420);
-      } else if (id === 'table') {
-        setViewMode('table');
-        scrollToId('catalog');
-      } else if (id === 'guide') {
-        onOpenGuide();
-      } else if (id === 'compare') {
-        setIsCompareOpen(true);
-      }
+      } else if (id === 'guide') onOpenGuide();
     },
-    [onOpenGuide, setIsCompareOpen, setViewMode]
+    [onOpenGuide]
   );
 
   return (
@@ -111,7 +115,7 @@ export default function Header({
       <header className="sticky top-0 z-40 w-full border-b border-[color:var(--border-color)] bg-[color:var(--bg-page)]/88 backdrop-blur-xl">
         <span className="header-line" aria-hidden="true" />
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-3 sm:px-6 lg:px-8">
-          {/* Brand */}
+          {/* Знак */}
           <button
             type="button"
             onClick={() => runAction('home')}
@@ -134,72 +138,43 @@ export default function Header({
             </span>
           </button>
 
-          {/* Desktop nav */}
-          <nav
-            className="mx-auto hidden items-center gap-0.5 xl:flex"
-            aria-label="Основная навигация"
-          >
-            {NAV_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => runAction(item.id)}
-                className={`nav-link ${active === item.id ? 'is-active' : ''}`}
-                aria-current={active === item.id ? 'page' : undefined}
-              >
-                {item.label}
-              </button>
-            ))}
+          {/* Меню с жидким стеклом */}
+          <nav className="mx-auto hidden xl:block" aria-label="Основная навигация">
+            <LiquidTabs items={NAV_ITEMS} value={active} onChange={(id) => runAction(id)} ariaLabel="Разделы сайта" />
           </nav>
 
-          {/* Right side controls */}
-                      <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
+          <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
             <button
               type="button"
               onClick={() => setWinterMode((prev) => !prev)}
-              className={`hidden items-center gap-1.5 rounded-xl border px-2.5 py-1.5 font-mono text-[11px] font-bold tracking-wide transition-colors cursor-pointer sm:flex ${
+              aria-pressed={winterMode}
+              className={`hidden items-center gap-1.5 rounded-xl border px-2.5 py-1.5 font-mono text-[11px] font-bold tracking-wide transition-all cursor-pointer sm:flex ${
                 winterMode
-                  ? 'border-frost-400/40 bg-frost-500/12 text-frost-300'
+                  ? 'border-frost-400/50 bg-frost-500/14 text-frost-300 shadow-[0_0_18px_-8px_rgba(89,184,213,0.9)]'
                   : 'border-[color:var(--border-color)] text-steel-400 hover:text-[color:var(--text-primary)]'
               }`}
               title={
                 winterMode
-                  ? 'Режим ХМАО (-40 °C): показаны зимние интервалы замены'
+                  ? 'Режим ХМАО (-40 °C): на карточках виден зимний интервал замены'
                   : 'Штатный режим: показаны заводские интервалы замены'
               }
             >
-              <Snowflake className="h-3.5 w-3.5" />
-              {winterMode ? '-40°C' : 'Штат'}
+              <Snowflake className={`h-3.5 w-3.5 ${winterMode ? 'animate-pulse' : ''}`} />
+              {winterMode ? '−40 °C' : 'Штат'}
             </button>
 
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
 
-            <div className="hidden items-center rounded-xl border border-[color:var(--border-color)] p-0.5 2xl:flex">
-              <button
-                type="button"
-                onClick={() => setViewMode('grid')}
-                className={`flex items-center gap-1 rounded-[9px] px-2 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
-                  viewMode === 'grid'
-                    ? 'bg-[color:var(--bg-card-hover)] text-[color:var(--text-primary)]'
-                    : 'text-steel-400 hover:text-[color:var(--text-primary)]'
-                }`}
-                title="Вид: карточки"
-              >
-                <LayoutGrid className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('table')}
-                className={`flex items-center gap-1 rounded-[9px] px-2 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
-                  viewMode === 'table'
-                    ? 'bg-[color:var(--bg-card-hover)] text-[color:var(--text-primary)]'
-                    : 'text-steel-400 hover:text-[color:var(--text-primary)]'
-                }`}
-                title="Вид: таблица"
-              >
-                <Table2 className="h-3.5 w-3.5" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setViewMode(viewMode === 'grid' ? 'table' : 'grid')}
+              className="hidden h-9 w-9 place-items-center rounded-xl border border-[color:var(--border-color)] text-[color:var(--text-secondary)] transition-colors hover:text-[color:var(--text-primary)] lg:grid cursor-pointer"
+              title={viewMode === 'grid' ? 'Показать таблицей' : 'Показать карточками'}
+              aria-label={viewMode === 'grid' ? 'Показать таблицей' : 'Показать карточками'}
+              aria-pressed={viewMode === 'table'}
+            >
+              {viewMode === 'grid' ? <Table2 className="h-4 w-4" /> : <LayoutGrid className="h-4 w-4" />}
+            </button>
 
             <button
               type="button"
@@ -232,13 +207,9 @@ export default function Header({
         </div>
       </header>
 
-      {/* Mobile drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 xl:hidden">
-          <div
-            onClick={() => setMobileMenuOpen(false)}
-            className="ui-fade absolute inset-0 bg-black/70 backdrop-blur-sm"
-          />
+          <div onClick={() => setMobileMenuOpen(false)} className="ui-fade absolute inset-0 bg-black/70 backdrop-blur-sm" />
 
           <aside className="ui-drawer absolute inset-y-0 right-0 flex w-[86vw] max-w-sm flex-col border-l border-[color:var(--border-color)] bg-[color:var(--bg-panel)]">
             <div className="flex items-center justify-between border-b border-[color:var(--border-color)] px-4 py-4">
@@ -272,15 +243,14 @@ export default function Header({
                     key={item.id}
                     type="button"
                     onClick={() => runAction(item.id, true)}
-                    className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-[color:var(--text-secondary)] transition-colors hover:bg-[color:var(--bg-card-hover)] hover:text-[color:var(--text-primary)] cursor-pointer"
+                    className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold transition-colors cursor-pointer ${
+                      active === item.id
+                        ? 'bg-[color:var(--bg-card-hover)] text-[color:var(--text-primary)]'
+                        : 'text-[color:var(--text-secondary)] hover:bg-[color:var(--bg-card-hover)] hover:text-[color:var(--text-primary)]'
+                    }`}
                   >
                     <Icon className="h-4 w-4 text-amberGold-500" />
                     <span className="flex-1">{item.label}</span>
-                    {item.id === 'compare' && compareList.length > 0 && (
-                      <span className="rounded-full bg-amberGold-500 px-1.5 font-mono text-[10px] font-bold text-[#14181d]">
-                        {compareList.length}
-                      </span>
-                    )}
                     <ChevronRight className="h-4 w-4 text-steel-500" />
                   </button>
                 );
@@ -292,26 +262,50 @@ export default function Header({
                 type="button"
                 onClick={() => setWinterMode((prev) => !prev)}
                 className={`flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left cursor-pointer ${
-                  winterMode
-                    ? 'border-frost-400/40 bg-frost-500/12'
-                    : 'border-[color:var(--border-color)]'
+                  winterMode ? 'border-frost-400/40 bg-frost-500/12' : 'border-[color:var(--border-color)]'
                 }`}
               >
                 <span className="flex items-center gap-2 text-xs font-semibold text-[color:var(--text-primary)]">
                   <Snowflake className="h-4 w-4 text-frost-400" />
-                  Режим ХМАО (-40 °C)
+                  Режим ХМАО (−40 °C)
                 </span>
-                <span className="font-mono text-[10px] font-bold text-steel-400">
-                  {winterMode ? 'ВКЛ' : 'ВЫКЛ'}
-                </span>
+                <span className="font-mono text-[10px] font-bold text-steel-400">{winterMode ? 'ВКЛ' : 'ВЫКЛ'}</span>
               </button>
 
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-[color:var(--border-color)] px-3 py-2.5">
+                <span className="text-xs font-semibold text-[color:var(--text-primary)]">Вид</span>
+                <LiquidTabs
+                  items={VIEW_ITEMS}
+                  value={viewMode}
+                  onChange={(id) => {
+                    setViewMode(id);
+                    setMobileMenuOpen(false);
+                  }}
+                  ariaLabel="Вид каталога"
+                  size="sm"
+                  className="liquid--ghost"
+                />
+              </div>
+
               <div className="flex items-center justify-between rounded-xl border border-[color:var(--border-color)] px-3 py-2.5">
-                <span className="text-xs font-semibold text-[color:var(--text-primary)]">
-                  Тема
-                </span>
+                <span className="text-xs font-semibold text-[color:var(--text-primary)]">Тема</span>
                 <ThemeToggle theme={theme} onToggle={toggleTheme} />
               </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setIsCompareOpen(true);
+                }}
+                className="flex w-full items-center justify-between rounded-xl border border-[color:var(--border-color)] px-3 py-2.5 text-xs font-semibold text-[color:var(--text-primary)] cursor-pointer"
+              >
+                <span className="flex items-center gap-2">
+                  <Scale className="h-4 w-4 text-amberGold-500" />
+                  Сравнение
+                </span>
+                <span className="font-mono text-[10px] text-steel-400">{compareList.length} / 3</span>
+              </button>
             </div>
           </aside>
         </div>

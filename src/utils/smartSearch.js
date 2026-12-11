@@ -1,4 +1,4 @@
-import { carMatchesYear } from './vinDecoder';
+import { carMatchesYear, parseYearRange } from './vinDecoder';
 
 /**
  * Разговорные и народные названия моделей/марок для максимально простого поиска.
@@ -80,6 +80,37 @@ const COLLOQUIAL_ALIASES = {
   'ланос': ['lanos'],
   'шанс': ['chance'],
   'сенс': ['sens'],
+  // Марки: как их пишут в разговоре и с ошибками
+  'фольксваген': ['volkswagen'],
+  'фольцваген': ['volkswagen'],
+  'вольксваген': ['volkswagen'],
+  'фольсваген': ['volkswagen'],
+  'тойота': ['toyota'],
+  'хендай': ['hyundai'],
+  'хёндай': ['hyundai'],
+  'хундай': ['hyundai'],
+  'киа': ['kia'],
+  'шкода': ['skoda'],
+  'рено': ['renault'],
+  'ниссан': ['nissan'],
+  'мицубиси': ['mitsubishi'],
+  'митсубиси': ['mitsubishi'],
+  'мазда': ['mazda'],
+  'форд': ['ford'],
+  'опель': ['opel'],
+  'шевроле': ['chevrolet'],
+  'бмв': ['bmw'],
+  'мерседес': ['mercedes'],
+  'мерс': ['mercedes'],
+  'ауди': ['audi'],
+  'хавейл': ['haval'],
+  'хавал': ['haval'],
+  'джили': ['geely'],
+  'джилли': ['geely'],
+  'чери': ['chery'],
+  'лада': ['lada'],
+  'ваз': ['lada'],
+
   // Популярные иномарки
   'солярис': ['solaris'],
   'соляра': ['solaris'],
@@ -154,6 +185,90 @@ export function formatCarTitle(car, { includeBrand = false } = {}) {
   return title;
 }
 
+/* ===== Нечёткий поиск: опечатки и чужая раскладка ===== */
+
+const RU_KEYS = 'йцукенгшщзхъфывапролджэячсмитьбю.';
+const EN_KEYS = 'qwertyuiop[]asdfghjkl;\'zxcvbnm,./';
+
+function flipLayout(token, from, to) {
+  let out = '';
+  for (const ch of token) {
+    const low = ch.toLowerCase();
+    const i = from.indexOf(low);
+    if (i === -1) {
+      out += ch;
+      continue;
+    }
+    const mapped = to[i] || ch;
+    out += ch === low ? mapped : mapped.toUpperCase();
+  }
+  return out;
+}
+
+/** Вариант набранного слова в другой раскладке: «dtncf» → «веста». */
+export function layoutVariant(token) {
+  if (!token) return '';
+  const isLatin = /^[a-z0-9\s-]+$/i.test(token);
+  return isLatin ? flipLayout(token, EN_KEYS, RU_KEYS) : flipLayout(token, RU_KEYS, EN_KEYS);
+}
+
+function editDistance(a, b, limit = 2) {
+  if (a === b) return 0;
+  if (Math.abs(a.length - b.length) > limit) return limit + 1;
+  const prev = new Array(b.length + 1);
+  const cur = new Array(b.length + 1);
+  for (let j = 0; j <= b.length; j += 1) prev[j] = j;
+  for (let i = 1; i <= a.length; i += 1) {
+    cur[0] = i;
+    let rowMin = cur[0];
+    for (let j = 1; j <= b.length; j += 1) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      if (cur[j] < rowMin) rowMin = cur[j];
+    }
+    if (rowMin > limit) return limit + 1;
+    for (let j = 0; j <= b.length; j += 1) prev[j] = cur[j];
+  }
+  return prev[b.length];
+}
+
+function normalizeText(value = '') {
+  return String(value).toLowerCase().replace(/ё/g, 'е');
+}
+
+/**
+ * Ищет слово в текстах с допуском на 1–2 опечатки или набранное
+ * в русской раскладке вместо английской.
+ */
+function fuzzyTokenScore(token, texts) {
+  const limit = token.length >= 8 ? 2 : token.length >= 5 ? 1 : 0;
+  if (!limit) return 0;
+
+  const variants = [token];
+  const flipped = layoutVariant(token);
+  if (flipped && flipped !== token) variants.push(flipped);
+
+  let best = 0;
+  for (const raw of texts) {
+    const words = normalizeText(raw).split(/[^a-zа-я0-9.]+|\s+/).filter(Boolean);
+    for (const v of variants) {
+      for (const word of words) {
+        if (word === v) return 3;
+        // Короткие слова («в», «с», «л») давали ложные совпадения.
+        if (word.length >= 4 && /^[а-я]{4,}$|^[a-z]{4,}$/.test(word)) {
+          if (word.startsWith(v) || v.startsWith(word)) {
+            best = Math.max(best, 2);
+            continue;
+          }
+        }
+        const dist = editDistance(word, v, limit);
+        if (dist <= limit) best = Math.max(best, dist === 0 ? 3 : dist === 1 ? 2 : 1);
+      }
+    }
+  }
+  return best;
+}
+
 /**
  * Проверяет, подходит ли автомобиль под пользовательский запрос (поддерживает:
  * несколько слов в любом порядке, разговорные названия и год выпуска вроде "буханка 2010").
@@ -177,12 +292,21 @@ export function scoreCarMatch(car, rawQuery) {
   let totalScore = 0;
 
   for (const token of tokens) {
-    // 1) Проверка года выпуска (4 цифры в диапазоне 1950–2035)
+    // 1) Год выпуска: «2010», «2010-2015», «2010–2015»
+    const yearRange = token.match(/^(\d{4})\s*[-–—]\s*(\d{4})$/);
+    if (yearRange) {
+      const from = Number(yearRange[1]);
+      const to = Number(yearRange[2]);
+      const cardRange = parseYearRange(car.years);
+      if (!cardRange) return 0;
+      if (cardRange.end < from || cardRange.start > to) return 0;
+      totalScore += 3;
+      continue;
+    }
+
+    // 2) Одиночный год
     if (/^(19[5-9]\d|20[0-3]\d)$/.test(token)) {
-      const yearNum = parseInt(token, 10);
-      if (!carMatchesYear(car.years, yearNum) && !(car.years || '').includes(token)) {
-        return 0;
-      }
+      if (!carMatchesYear(car.years, Number(token))) return 0;
       totalScore += 3;
       continue;
     }
@@ -216,11 +340,56 @@ export function scoreCarMatch(car, rawQuery) {
       }
     }
 
+    // Опечатка в разговорном названии: «вества» → «веста» → vesta
+    if (!tokenMatched && token.length >= 4) {
+      const tokenNorm = normalizeText(token);
+      const tokenFlipped = normalizeText(layoutVariant(token));
+      for (const [key, vals] of Object.entries(COLLOQUIAL_ALIASES)) {
+        if (key.length < 4 || Math.abs(key.length - token.length) > 1) continue;
+        const keyNorm = normalizeText(key);
+        const dist = Math.min(
+          editDistance(tokenNorm, keyNorm, 1),
+          tokenFlipped ? editDistance(tokenFlipped, keyNorm, 1) : 2
+        );
+        if (dist > 1) continue;
+        if (vals.some((v) => identityText.includes(v))) {
+          tokenMatched = true;
+          tokenBest = 3;
+          break;
+        }
+      }
+    }
+
+    // 3) Опечатки и чужая раскладка: только для слов от 4 букв
+    if (!tokenMatched && token.length >= 4) {
+      const fuzzy = fuzzyTokenScore(token, [brandL, familyL, modelL, engineL, `${car.timing || ''} ${car.belts || ''}`, partsL]);
+      if (fuzzy > 0) {
+        tokenMatched = true;
+        tokenBest = fuzzy;
+      }
+    }
+
     if (!tokenMatched) return 0;
     totalScore += tokenBest;
   }
 
   return totalScore;
+}
+
+/**
+ * Подсказки как в поисковике: топ-совпадения по весу, с учётом опечаток
+ * и раскладки. Возвращает готовые объекты авто.
+ */
+export function getSearchSuggestions(cars, rawQuery, limit = 8) {
+  const q = (rawQuery || '').trim();
+  if (!Array.isArray(cars) || q.length < 2) return [];
+  const scored = [];
+  for (const car of cars) {
+    const score = scoreCarMatch(car, q);
+    if (score > 0) scored.push({ car, score });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit).map((x) => x.car);
 }
 
 /**

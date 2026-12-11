@@ -1,13 +1,39 @@
 import React from 'react';
-import { 
-  Copy, 
-  ChevronRight, 
-  Scale,
-  ArrowUpDown,
-  ArrowUp,
-  ArrowDown
-} from 'lucide-react';
+import { Copy, Scale, ArrowUpDown, ArrowUp, ArrowDown, ChevronRight } from 'lucide-react';
 import { highlightMatch, pickMatchingPart } from '../utils/highlightMatch';
+import { getTimingBadge } from '../utils/smartSearch';
+
+function SortIcon({ active, dir }) {
+  if (!active) return <ArrowUpDown className="h-3 w-3 shrink-0 opacity-40" />;
+  return dir === 'asc' ? (
+    <ArrowUp className="h-3 w-3 shrink-0 text-amberGold-500" />
+  ) : (
+    <ArrowDown className="h-3 w-3 shrink-0 text-amberGold-500" />
+  );
+}
+
+function CopyCell({ text, onCopy, label }) {
+  if (!text) return <span className="text-[color:var(--text-muted)]">—</span>;
+  return (
+    <span className="flex items-start gap-1.5">
+      <span className="min-w-0 break-words font-mono text-[11.5px] leading-snug text-[color:var(--text-primary)]">
+        {text}
+      </span>
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onCopy(text, `${label} скопирован`);
+        }}
+        className="copy-mini mt-px shrink-0"
+        title={`Скопировать ${label}`}
+        aria-label={`Скопировать ${label}`}
+      >
+        <Copy className="h-3 w-3" />
+      </button>
+    </span>
+  );
+}
 
 export default function TableView({
   cars,
@@ -18,100 +44,77 @@ export default function TableView({
   winterMode,
   searchQuery = '',
   sortConfig = { key: null, dir: 'asc' },
-  onSort
+  onSort,
 }) {
-  const renderSortIcon = (key) => {
-    if (sortConfig?.key !== key) {
-      return <ArrowUpDown className="w-3 h-3 opacity-45 group-hover/th:opacity-100 transition-opacity shrink-0" />;
-    }
-    return sortConfig.dir === 'asc'
-      ? <ArrowUp className="w-3 h-3 text-amberGold-500 shrink-0" />
-      : <ArrowDown className="w-3 h-3 text-amberGold-500 shrink-0" />;
-  };
+  const Th = ({ children, sortKey, className = '' }) => (
+    <th
+      scope="col"
+      className={`sticky top-0 z-20 border-b border-[color:var(--border-color)] bg-[color:var(--bg-panel)] px-3 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[color:var(--text-muted)] ${className}`}
+    >
+      {sortKey ? (
+        <button
+          type="button"
+          onClick={() => onSort?.(sortKey)}
+          className="flex items-center gap-1.5 text-left uppercase tracking-[0.1em] transition-colors hover:text-amberGold-500 cursor-pointer"
+          title="Сортировать"
+        >
+          {children}
+          <SortIcon active={sortConfig?.key === sortKey} dir={sortConfig.dir} />
+        </button>
+      ) : (
+        children
+      )}
+    </th>
+  );
 
   return (
-    <div 
-      tabIndex={0} 
-      role="region" 
-      aria-labelledby="cars-table-caption"
-      className="glass-panel rounded-2xl border border-slate-300 dark:border-white/10 shadow-2xl overflow-auto max-h-[78vh] focus:outline-none focus-visible:ring-2 focus-visible:ring-amberGold-500/60 transition-colors duration-500"
+    <div
+      role="region"
+      aria-label="Каталог автомобилей таблицей"
+      className="max-h-[78vh] overflow-auto rounded-2xl border border-[color:var(--border-color)] bg-[color:var(--bg-card)] shadow-[0_20px_50px_-40px_rgba(0,0,0,0.9)]"
     >
-      {/* Fixed widths + a real minimum keep spec columns legible instead of
-          squeezing seven columns into ~120px each; narrow screens scroll. */}
-      <table className="w-full min-w-[1180px] text-left border-collapse text-[13px]">
-        <caption id="cars-table-caption" className="sr-only">
-          Технический каталог автомобилей NV86 AuToMix
-        </caption>
+      <table className="w-full min-w-[1180px] border-collapse text-left text-[13px]">
+        <caption className="sr-only">Технический каталог NV86 AutoMix</caption>
         <thead>
-          <tr className="border-b border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-carbon-900 text-slate-700 dark:text-slate-300 font-mono uppercase tracking-wider text-[11px]">
-            <th scope="col" className="sticky top-0 z-20 bg-slate-100 dark:bg-carbon-900 py-3 px-3.5 w-[230px] border-b border-slate-200 dark:border-white/10">
-              <button
-                type="button"
-                onClick={() => onSort?.('model')}
-                className="group/th flex items-center gap-1.5 text-left uppercase tracking-wider hover:text-amberGold-600 dark:hover:text-amberGold-400 transition-colors cursor-pointer"
-                title="Сортировать по марке и модели"
-              >
-                <span>№ / Марка и Модель</span>
-                {renderSortIcon('model')}
-              </button>
-            </th>
-            <th scope="col" className="sticky top-0 z-20 bg-slate-100 dark:bg-carbon-900 py-3 px-3.5 w-[200px] border-b border-slate-200 dark:border-white/10">
-              <button
-                type="button"
-                onClick={() => onSort?.('years')}
-                className="group/th flex items-center gap-1.5 text-left uppercase tracking-wider hover:text-amberGold-600 dark:hover:text-amberGold-400 transition-colors cursor-pointer"
-                title="Сортировать по году выпуска"
-              >
-                <span>Двигатель / Годы</span>
-                {renderSortIcon('years')}
-              </button>
-            </th>
-            <th scope="col" className="sticky top-0 z-20 bg-slate-100 dark:bg-carbon-900 py-3 px-3.5 w-[170px] border-b border-slate-200 dark:border-white/10">Оригинал OEM</th>
-            <th scope="col" className="sticky top-0 z-20 bg-slate-100 dark:bg-carbon-900 py-3 px-3.5 w-[140px] border-b border-slate-200 dark:border-white/10">Аналог NGK</th>
-            <th scope="col" className="sticky top-0 z-20 bg-slate-100 dark:bg-carbon-900 py-3 px-3.5 w-[150px] border-b border-slate-200 dark:border-white/10">Резьба / Ключ / Зазор</th>
-            <th scope="col" className="sticky top-0 z-20 bg-slate-100 dark:bg-carbon-900 py-3 px-3.5 w-[150px] border-b border-slate-200 dark:border-white/10">
-              {winterMode ? 'Зима -40 °C (ХМАО)' : 'Штатная замена'}
-            </th>
-            <th scope="col" className="sticky top-0 z-20 bg-slate-100 dark:bg-carbon-900 py-3 px-3.5 w-[220px] border-b border-slate-200 dark:border-white/10">
-              <button
-                type="button"
-                onClick={() => onSort?.('timing')}
-                className="group/th flex items-center gap-1.5 text-left uppercase tracking-wider hover:text-amberGold-600 dark:hover:text-amberGold-400 transition-colors cursor-pointer"
-                title="Сортировать по типу привода ГРМ"
-              >
-                <span>Ремень / цепь ГРМ</span>
-                {renderSortIcon('timing')}
-              </button>
-            </th>
-            <th scope="col" className="sticky top-0 z-20 bg-slate-100 dark:bg-carbon-900 py-3 px-3 text-right w-[130px] border-b border-slate-200 dark:border-white/10">Действия</th>
+          <tr>
+            <Th sortKey="model" className="w-[236px]">№ / Марка и модель</Th>
+            <Th sortKey="years" className="w-[196px]">Двигатель / Годы</Th>
+            <Th className="w-[168px]">Оригинал OEM</Th>
+            <Th className="w-[140px]">Аналог NGK</Th>
+            <Th className="w-[150px]">Резьба / ключ / зазор</Th>
+            <Th className="w-[150px]">{winterMode ? 'Зима −40 °C' : 'Штатная замена'}</Th>
+            <Th sortKey="timing" className="w-[220px]">Ремень / цепь ГРМ</Th>
+            <Th className="w-[92px] text-right">Сравнить</Th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-200 dark:divide-white/5 text-slate-900 dark:text-slate-100">
+        <tbody>
           {cars.map((car) => {
             const isCompared = compareList.some((c) => c.id === car.id);
-            const isChain = car.timing.toLowerCase().includes('цепь');
+            const drive = getTimingBadge(car.timing);
+            const cleanOem = (car.oem || '').replace(/\[ВАЖНО:[^\]]*\]?/g, '').trim();
+            const oemCell = pickMatchingPart(cleanOem, searchQuery);
+            const ngkCell = pickMatchingPart(car.ngk, searchQuery);
 
             return (
-              <tr 
+              <tr
                 key={car.id}
                 onClick={() => onSelectCar(car)}
-                className="table-row-cv hover:bg-amberGold-500/[0.08] dark:hover:bg-amberGold-500/[0.05] transition-colors cursor-pointer group"
+                className="group cursor-pointer border-b border-[color:var(--border-card)] transition-colors last:border-0 hover:bg-[color:var(--bg-card-hover)]"
               >
-                {/* Car */}
-                <td className="py-3 px-3.5 align-top">
+                <td className="px-3 py-3 align-top">
                   <div className="flex items-start gap-2">
-                    <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 font-bold shrink-0 mt-0.5">
+                    <span className="mt-0.5 shrink-0 font-mono text-[10.5px] font-bold text-[color:var(--text-muted)]">
                       #{car.id}
                     </span>
                     <div className="min-w-0">
-                      <span className="font-mono text-amberGold-600 dark:text-amberGold-400 font-bold text-[11px] uppercase block tracking-wider">
+                      <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-amberGold-500">
                         {highlightMatch(car.brand, searchQuery)}
                       </span>
-                      <span className="font-bold text-slate-900 dark:text-white text-[13px] group-hover:text-amberGold-600 dark:group-hover:text-amberGold-300 transition-colors block leading-snug">
+                      <span className="block text-[13px] font-bold leading-snug text-[color:var(--text-primary)]">
                         {highlightMatch(car.model, searchQuery)}
                       </span>
                       {car.family && car.family !== car.model && (
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono block mt-0.5">
+                        <span className="mt-0.5 block font-mono text-[10.5px] text-[color:var(--text-muted)]">
                           {highlightMatch(car.family, searchQuery)}
                         </span>
                       )}
@@ -119,159 +122,87 @@ export default function TableView({
                   </div>
                 </td>
 
-                {/* Engine */}
-                <td className="py-3 px-3.5 align-top">
-                  <div className="font-semibold text-slate-900 dark:text-slate-100 text-xs leading-snug break-words">
+                <td className="px-3 py-3 align-top">
+                  <div className="text-[12px] font-semibold leading-snug text-[color:var(--text-primary)]">
                     {highlightMatch(car.engine, searchQuery)}
                   </div>
-                  <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                  <div className="mt-1 font-mono text-[10.5px] text-[color:var(--text-muted)]">
                     {car.years || 'Года не указ.'}
                   </div>
                 </td>
 
-                {/* OEM */}
-                <td className="py-3 px-3.5 align-top font-mono">
-                  {(() => {
-                    const hasVin = car.oem?.includes('VIN');
-                    const cleanOem = car.oem ? car.oem.replace(/\[ВАЖНО:[^\]]*\]?/g, '').trim() : '';
-                    const displayedOem = pickMatchingPart(cleanOem, searchQuery);
-                    return (
-                      <div className="flex items-start gap-1.5 min-w-0">
-                        <div className="min-w-0 flex-1">
-                          {hasVin && (
-                            <span className="inline-block px-1.5 py-0.5 mb-1 mr-1 rounded text-[10px] font-bold uppercase bg-amberGold-500/20 text-amberGold-700 dark:text-amberGold-300 border border-amberGold-500/30">
-                              VIN
-                            </span>
-                          )}
-                          <span
-                            className="font-bold text-slate-900 dark:text-slate-100 text-xs break-words line-clamp-2"
-                            title={displayedOem || cleanOem || undefined}
-                          >
-                            {displayedOem ? highlightMatch(displayedOem, searchQuery) : (hasVin ? 'Сверка по VIN' : '—')}
-                          </span>
-                        </div>
-                        {displayedOem && (
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onCopyText(displayedOem, 'OEM скопирован');
-                            }}
-                            className="p-1 text-slate-400 hover:text-amberGold-600 dark:hover:text-amberGold-400 transition-colors rounded bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 shrink-0 cursor-pointer"
-                            title="Скопировать OEM"
-                            aria-label="Скопировать OEM"
-                          >
-                            <Copy className="w-3 h-3" />
-                          </button>
-                        )}
-                      </div>
-                    );
-                  })()}
+                <td className="px-3 py-3 align-top">
+                  {/VIN/i.test(car.oem || '') && (
+                    <span className="mb-1 inline-block rounded border border-amberGold-500/30 bg-amberGold-500/14 px-1.5 py-0.5 font-mono text-[9.5px] font-bold uppercase text-amberGold-400">
+                      VIN
+                    </span>
+                  )}
+                  <CopyCell text={oemCell || (cleanOem ? '' : 'Сверка по VIN')} onCopy={onCopyText} label="OEM" />
                 </td>
 
-                {/* NGK */}
-                <td className="py-3 px-3.5 align-top font-mono">
-                  {(() => {
-                    const displayedNgk = pickMatchingPart(car.ngk, searchQuery);
-                    return (
-                      <div className="flex items-start gap-1.5 min-w-0">
-                        <span
-                          className="text-slate-800 dark:text-slate-200 text-xs font-medium break-words min-w-0 line-clamp-2"
-                          title={car.ngk || undefined}
-                        >
-                          {displayedNgk ? highlightMatch(displayedNgk, searchQuery) : '—'}
-                        </span>
-                        {displayedNgk && (
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onCopyText(displayedNgk, 'NGK скопирован');
-                            }}
-                            className="p-1 text-slate-400 hover:text-amberGold-600 dark:hover:text-amberGold-400 transition-colors rounded bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 shrink-0 cursor-pointer"
-                            title="Скопировать NGK"
-                            aria-label="Скопировать NGK"
-                          >
-                            <Copy className="w-3 h-3" />
-                          </button>
-                        )}
-                      </div>
-                    );
-                  })()}
+                <td className="px-3 py-3 align-top">
+                  <CopyCell text={ngkCell} onCopy={onCopyText} label="NGK" />
                 </td>
 
-                {/* Thread */}
-                <td className="py-3 px-3.5 align-top text-xs text-slate-700 dark:text-slate-300 font-mono">
-                  <div className="leading-snug break-words line-clamp-3" title={car.thread || undefined}>
+                <td className="px-3 py-3 align-top">
+                  <div className="line-clamp-3 font-mono text-[11px] leading-snug text-[color:var(--text-secondary)]" title={car.thread}>
                     {car.thread || '—'}
                   </div>
                 </td>
 
-                {/* Replacement Interval */}
-                <td className="py-3 px-3.5 align-top">
+                <td className="px-3 py-3 align-top">
                   {winterMode ? (
-                    <div>
-                      <span className="text-sky-700 dark:text-frost-300 font-bold font-mono text-xs block leading-tight">
-                        {car.intervalWinter || car.intervalNormal}
+                    <>
+                      <span className="block font-mono text-[11.5px] font-bold leading-tight text-frost-300">
+                        {car.intervalWinter || car.intervalNormal || '—'}
                       </span>
-                      <span className="text-[10px] text-sky-800/80 dark:text-frost-400/80 font-mono block mt-0.5">
-                        (-40°C ХМАО)
+                      <span className="mt-0.5 block font-mono text-[9.5px] uppercase tracking-wider text-[color:var(--text-muted)]">
+                        ХМАО · −40 °C
                       </span>
-                    </div>
+                    </>
                   ) : (
-                    <span className="font-mono text-xs text-slate-600 dark:text-slate-300 block">
+                    <span className="block font-mono text-[11.5px] leading-snug text-[color:var(--text-secondary)]">
                       {car.intervalNormal || '—'}
                     </span>
                   )}
                 </td>
 
-                {/* Timing */}
-                <td className="py-3 px-3.5 align-top font-mono text-xs">
-                  <div className="flex items-center gap-1.5 mb-1.5">
-                    <span className={`inline-block px-2 py-0.5 rounded text-[11px] font-bold whitespace-nowrap ${
-                      isChain 
-                        ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-400 border border-emerald-500/30' 
-                        : 'bg-amber-500/15 text-amber-800 dark:text-amber-400 border border-amber-500/30'
-                    }`}>
-                      {isChain ? 'Цепь ГРМ' : 'Ремень ГРМ'}
-                    </span>
-                  </div>
-                  <div
-                    className="text-slate-800 dark:text-slate-200 leading-snug break-words line-clamp-3"
-                    title={car.timing || undefined}
+                <td className="px-3 py-3 align-top">
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                      drive.type === 'chain'
+                        ? 'border-emerald-500/30 bg-emerald-500/12 text-emerald-400'
+                        : drive.type === 'none' || drive.type === 'gear'
+                          ? 'border-[color:var(--border-color)] bg-[color:var(--bg-input)] text-[color:var(--text-secondary)]'
+                          : 'border-amberGold-500/30 bg-amberGold-500/12 text-amberGold-400'
+                    }`}
                   >
+                    {drive.label}
+                  </span>
+                  <div className="mt-1 line-clamp-2 break-words font-mono text-[11px] leading-snug text-[color:var(--text-secondary)]" title={car.timing}>
                     {car.timing ? highlightMatch(car.timing, searchQuery) : '—'}
                   </div>
                 </td>
 
-                {/* Actions */}
-                <td className="py-3 px-3 align-top text-right whitespace-nowrap">
-                  <div className="flex items-center justify-end gap-1.5">
+                <td className="px-3 py-3 align-top">
+                  <div className="flex items-center justify-end gap-1">
                     <button
+                      type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         onToggleCompare(car);
                       }}
-                      className={`p-2 rounded-xl border transition-all cursor-pointer ${
+                      className={`grid h-8 w-8 place-items-center rounded-lg border transition-colors cursor-pointer ${
                         isCompared
-                          ? 'bg-amberGold-500 text-slate-950 border-amberGold-400 shadow-md'
-                          : 'bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white border-slate-300 dark:border-white/10 hover:bg-slate-200 dark:hover:bg-white/20'
+                          ? 'border-amberGold-400 bg-amberGold-500 text-[#14181d]'
+                          : 'border-[color:var(--border-color)] text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)]'
                       }`}
                       title={isCompared ? 'Убрать из сравнения' : 'Добавить к сравнению'}
                       aria-label={isCompared ? 'Убрать из сравнения' : 'Добавить к сравнению'}
                     >
-                      <Scale className="w-3.5 h-3.5" />
+                      <Scale className="h-3.5 w-3.5" />
                     </button>
-                    
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onSelectCar(car);
-                      }}
-                      className="flex items-center gap-0.5 px-2.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-b from-amberGold-400 to-amberGold-500 text-slate-950 hover:from-amberGold-300 hover:to-amberGold-400 border border-amberGold-400 shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),0_4px_10px_-3px_rgba(245,158,11,0.35)] active:scale-[0.97] transition-all cursor-pointer"
-                      title="Открыть подробную техкарту"
-                    >
-                      <span>Инфо</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </button>
+                    <ChevronRight className="h-4 w-4 text-[color:var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-amberGold-500" />
                   </div>
                 </td>
               </tr>

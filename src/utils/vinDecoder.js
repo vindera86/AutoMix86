@@ -471,15 +471,33 @@ export async function decodeVinWithNhtsa(input, signal) {
   }
 }
 
+/**
+ * Разбирает строку выпуска в диапазон лет.
+ * Понимает «2015–н.в.», «2015 - 2022», «с 2019», «2020».
+ */
+export function parseYearRange(carYears) {
+  if (!carYears) return null;
+  const text = String(carYears).replace(/[–—−]/g, '-').replace(/\s+/g, ' ').trim();
+  const years = [];
+  const re = /\d{4}/g;
+  let m;
+  while ((m = re.exec(text)) !== null) years.push(Number(m[0]));
+  if (years.length === 0) return null;
+  const openEnded = /н\.?\s*в\.?|наст\.?\s*вр|по н\.в/i.test(text) || /^с\s*\d{4}$/i.test(text);
+  const start = Math.min(...years);
+  const end = openEnded ? 2030 : Math.max(...years);
+  return { start, end, openEnded };
+}
+
+/**
+ * Точная проверка года выпуска по диапазону карточки.
+ * Берётся весь диапазон строки, поэтому «2015–2022» и «2022–н.в.»
+ * проверяются одинаково и без путаницы с годом двигателя.
+ */
 export function carMatchesYear(carYears, targetYear) {
-  if (!targetYear || !carYears) return true;
-  const matches = carYears.match(/\d{4}/g);
-  if (!matches || matches.length === 0) return true;
-  const start = parseInt(matches[0], 10);
-  const end = carYears.includes('н.в.')
-    ? 2030
-    : matches.length > 1
-      ? parseInt(matches[1], 10)
-      : start;
-  return targetYear >= start && targetYear <= end;
+  const year = Number(targetYear);
+  if (!year || !carYears) return true;
+  const range = parseYearRange(carYears);
+  if (!range) return true;
+  return year >= range.start && year <= range.end;
 }

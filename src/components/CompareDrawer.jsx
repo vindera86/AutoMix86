@@ -1,243 +1,199 @@
 import React from 'react';
-import { 
-  X, 
-  Scale, 
-  Trash2, 
-  Flame, 
-  Settings, 
-  Wind, 
-  Snowflake,
-  CheckCircle2,
-  AlertCircle,
-  Copy
-} from 'lucide-react';
+import { X, Scale, Trash2, Flame, Settings, Wind, Snowflake, CheckCircle2, AlertCircle, Copy } from 'lucide-react';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 
-export default function CompareDrawer({ 
-  isOpen, 
-  onClose, 
-  compareList, 
-  onRemoveFromCompare, 
+const ROWS = [
+  { label: 'Годы выпуска', key: 'years' },
+  { label: 'Оригинал OEM', key: 'oem', icon: Flame },
+  { label: 'Аналог NGK', key: 'ngk' },
+  { label: 'Аналог Denso', key: 'denso' },
+  { label: 'Bosch / Brisk', key: 'bosch' },
+  { label: 'Резьба / ключ / зазор', key: 'thread' },
+  { label: 'Штатная замена', key: 'intervalNormal' },
+  { label: 'Зима −40 °C', key: 'intervalWinter', icon: Snowflake },
+  { label: 'ГРМ', key: 'timing', icon: Settings },
+  { label: 'Приводные ремни', key: 'belts' },
+  { label: 'Дворники', key: 'wipers', icon: Wind },
+];
+
+export default function CompareDrawer({
+  isOpen,
+  onClose,
+  compareList,
+  onRemoveFromCompare,
   onClearCompare,
   onSelectCar,
-  onCopyText
+  onCopyText,
 }) {
   useBodyScrollLock(isOpen);
-
   if (!isOpen) return null;
 
-  // Helper to determine if values in a row differ across compared cars
-  const checkDiff = (key) => {
+  const differs = (key) => {
     if (compareList.length < 2) return false;
-    const firstVal = (compareList[0][key] || '').trim().toLowerCase();
-    return compareList.some(c => (c[key] || '').trim().toLowerCase() !== firstVal);
+    const first = (compareList[0][key] || '').trim().toLowerCase();
+    return compareList.some((c) => (c[key] || '').trim().toLowerCase() !== first);
   };
 
-  const rows = [
-    { label: 'Годы выпуска', key: 'years' },
-    { label: 'Оригинал OEM', key: 'oem', icon: Flame, isOem: true },
-    { label: 'Аналог NGK', key: 'ngk' },
-    { label: 'Аналог Denso', key: 'denso' },
-    { label: 'Аналог Bosch / Brisk', key: 'bosch' },
-    { label: 'Резьба / Ключ / Зазор', key: 'thread' },
-    { label: 'Штатная замена', key: 'intervalNormal' },
-    { label: 'Зима -40 °C (ХМАО)', key: 'intervalWinter', icon: Snowflake, isWinter: true },
-    { label: 'ГРМ (ремень / цепь)', key: 'timing', icon: Settings, isTiming: true },
-    { label: 'Приводные ремни', key: 'belts' },
-    { label: 'Дворники и крепления', key: 'wipers', icon: Wind }
-  ];
-
-  // 12-column spans could not fit three cars (3 + 3×4 = 15): the third card
-  // wrapped to a new grid row. A template built from the actual count keeps
-  // the label column aligned with every value column for 1–3 cars.
   const gridStyle = {
-    gridTemplateColumns: `minmax(140px, 1.1fr) repeat(${Math.max(compareList.length, 1)}, minmax(0, 1fr))`
+    gridTemplateColumns: `minmax(140px, 1.05fr) repeat(${Math.max(compareList.length, 1)}, minmax(0, 1fr))`,
   };
 
-  const handleCopyComparison = () => {
+  const copyAll = () => {
     if (!onCopyText || compareList.length === 0) return;
     const header = ['Параметр', ...compareList.map((c) => `${c.brand} ${c.model} (${c.years})`)].join(' | ');
-    const body = rows.map((row) =>
-      [row.label, ...compareList.map((c) => (c[row.key] || '—'))].join(' | ')
-    );
-    onCopyText([header, ...body, '— NV86 AuToMix'].join('\n'), 'Сравнение скопировано!');
+    const body = ROWS.map((row) => [row.label, ...compareList.map((c) => c[row.key] || '—')].join(' | '));
+    onCopyText([header, ...body, '— NV86 AutoMix'].join('\n'), 'Сравнение скопировано');
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80">
-      <div 
-        onClick={(e) => e.stopPropagation()}
-        className="glass-panel w-full max-w-6xl max-h-[90vh] rounded-2xl flex flex-col border border-slate-300 dark:border-white/20 shadow-2xl overflow-hidden"
-      >
-        {/* Drawer Header */}
-        <div className="flex items-center justify-between p-5 border-b border-slate-200 dark:border-white/10">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amberGold-500/20 text-amberGold-500 dark:text-amberGold-400 border border-amberGold-400/30">
-              <Scale className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-                  Сравнение модификаций ({compareList.length})
-                </h2>
-                <span className="hidden sm:inline-flex text-[11px] font-mono px-2 py-0.5 rounded-full bg-amberGold-500/15 text-amberGold-700 dark:text-amberGold-300 border border-amberGold-400/30 font-bold">
-                  Подсветка различий активна
-                </span>
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Параметры с отличиями выделяются контрастной золотистой рамкой и тегом «Различается»
-              </p>
-            </div>
-          </div>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/78 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true">
+      <div className="ui-fade absolute inset-0" onClick={onClose} aria-hidden="true" />
 
-          <div className="flex items-center gap-2">
-            {compareList.length > 0 && (
+      <div className="sheet-panel relative z-10 w-full max-w-6xl">
+        <div className="sheet-head">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-amberGold-500/30 bg-amberGold-500/13 text-amberGold-500">
+                <Scale className="h-5 w-5" />
+              </span>
+              <div>
+                <h2 className="sheet-title !mt-0">Сравнение · {compareList.length} из 3</h2>
+                <p className="mt-1 text-xs text-[color:var(--text-muted)]">
+                  Различия выделены. Нажмите на авто, чтобы открыть техкарту.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2">
+              {compareList.length > 0 && (
+                <button
+                  type="button"
+                  onClick={onClearCompare}
+                  className="flex items-center gap-1.5 rounded-lg border border-rose-500/25 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-400 transition-colors hover:bg-rose-500/18 cursor-pointer"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Очистить</span>
+                </button>
+              )}
               <button
-                onClick={onClearCompare}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 border border-rose-200 dark:border-rose-500/20 transition-colors cursor-pointer"
+                type="button"
+                onClick={onClose}
+                aria-label="Закрыть сравнение"
+                className="grid h-9 w-9 place-items-center rounded-xl border border-[color:var(--border-color)] text-[color:var(--text-secondary)] transition-colors hover:text-[color:var(--text-primary)] cursor-pointer"
               >
-                <Trash2 className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Очистить список</span>
+                <X className="h-4 w-4" />
               </button>
-            )}
-            <button
-              onClick={onClose}
-              className="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 transition-colors cursor-pointer"
-              title="Закрыть"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            </div>
           </div>
         </div>
 
-        {/* Comparison Body */}
-        <div className="p-5 overflow-x-auto overflow-y-auto flex-1">
+        <div className="sheet-body">
           {compareList.length === 0 ? (
-            <div className="py-16 text-center text-slate-500 dark:text-slate-400 flex flex-col items-center justify-center gap-3">
-              <Scale className="w-12 h-12 text-slate-400 dark:text-slate-600" />
-              <p className="text-base font-semibold text-slate-800 dark:text-slate-200">Список сравнения пуст</p>
-              <p className="text-xs max-w-sm">
-                Нажимайте на значок весов на карточках любых автомобилей в каталоге, чтобы сопоставить их артикулы и параметры бок о бок.
+            <div className="flex flex-col items-center justify-center gap-3 py-16 text-center">
+              <Scale className="h-10 w-10 text-[color:var(--text-muted)]" />
+              <p className="text-base font-bold text-[color:var(--text-primary)]">Список сравнения пуст</p>
+              <p className="max-w-sm text-xs leading-relaxed text-[color:var(--text-muted)]">
+                Нажимайте на значок весов на карточках: здесь появятся артикулы и параметры
+                выбранных машин рядом.
               </p>
             </div>
           ) : (
-            <div className="min-w-[700px] space-y-4">
-              
-              {/* Header: Compared Cars */}
-              <div className="grid gap-3 items-stretch pb-2 border-b border-slate-200 dark:border-white/10" style={gridStyle}>
-                <div className="font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center">
-                  Параметр / Спецификация
+            <div className="min-w-[720px] space-y-3">
+              <div className="grid items-stretch gap-2.5 pb-2" style={gridStyle}>
+                <div className="flex items-end pb-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[color:var(--text-muted)]">
+                  Параметр
                 </div>
                 {compareList.map((c) => (
-                  <div key={c.id} className="glass-card rounded-xl p-3.5 border border-slate-200 dark:border-white/15 relative">
+                  <div
+                    key={c.id}
+                    className="relative rounded-xl border border-[color:var(--border-color)] bg-[color:var(--bg-input)] p-3 pr-8 cursor-pointer transition-colors hover:border-amberGold-500/50"
+                    onClick={() => onSelectCar?.(c)}
+                  >
                     <button
-                      onClick={() => onRemoveFromCompare(c.id)}
-                      className="absolute top-2.5 right-2.5 p-1 text-slate-400 hover:text-rose-500 transition-colors cursor-pointer"
-                      title="Удалить из сравнения"
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onRemoveFromCompare(c.id);
+                      }}
+                      className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-md text-[color:var(--text-muted)] transition-colors hover:text-rose-400 cursor-pointer"
+                      title="Убрать"
+                      aria-label="Убрать из сравнения"
                     >
-                      <X className="w-4 h-4" />
+                      <X className="h-3.5 w-3.5" />
                     </button>
-                    <span className="text-[11px] font-mono font-bold text-amberGold-600 dark:text-amberGold-400 uppercase">
-                      {c.brand}
-                    </span>
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-white leading-tight mt-0.5 mb-1 pr-6">
-                      {c.model}
-                    </h4>
-                    <span className="text-xs font-mono text-slate-600 dark:text-slate-300 block truncate">
-                      {c.engine}
-                    </span>
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-amberGold-500">{c.brand}</span>
+                    <h4 className="mt-0.5 text-[13px] font-bold leading-tight text-[color:var(--text-primary)]">{c.model}</h4>
+                    <span className="mt-1 block truncate font-mono text-[10.5px] text-[color:var(--text-muted)]">{c.engine}</span>
                   </div>
                 ))}
               </div>
 
-              {/* Rows with Diff Highlight */}
-              <div className="space-y-2.5 text-xs sm:text-sm">
-                {rows.map((row) => {
-                  const hasDiff = checkDiff(row.key);
-                  const Icon = row.icon;
-
-                  return (
-                    <div 
-                      key={row.key}
-                      style={gridStyle}
-                      className={`grid gap-3 p-3 rounded-xl items-center transition-colors border ${
-                        hasDiff 
-                          ? 'bg-amber-50 dark:bg-amberGold-500/10 border-amber-300 dark:border-amberGold-500/30' 
-                          : 'bg-slate-50 dark:bg-black/20 border-slate-200 dark:border-white/5'
-                      }`}
-                    >
-                      {/* Row Label & Diff Status Tag */}
-                      <div className="flex flex-col gap-1 pr-2">
-                        <div className="flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-200">
-                          {Icon && <Icon className="w-3.5 h-3.5 text-amberGold-500 dark:text-amberGold-400 shrink-0" />}
-                          <span className={hasDiff ? 'text-amber-800 dark:text-amberGold-300 font-bold' : ''}>
-                            {row.label}
-                          </span>
-                        </div>
-                        {compareList.length > 1 && (
-                          <div>
-                            {hasDiff ? (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider text-amber-700 dark:text-amberGold-400 bg-amber-100 dark:bg-amberGold-500/20 px-1.5 py-0.5 rounded border border-amber-300 dark:border-amberGold-400/30">
-                                <AlertCircle className="w-2.5 h-2.5" />
-                                Различается
-                              </span>
-                            ) : (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-300 dark:border-emerald-500/20 font-medium">
-                                <CheckCircle2 className="w-2.5 h-2.5" />
-                                Совпадает
-                              </span>
-                            )}
-                          </div>
-                        )}
+              {ROWS.map((row) => {
+                const diff = differs(row.key);
+                const Icon = row.icon;
+                return (
+                  <div
+                    key={row.key}
+                    style={gridStyle}
+                    className={`grid items-stretch gap-2.5 rounded-xl border p-2.5 ${
+                      diff
+                        ? 'border-amberGold-500/30 bg-amberGold-500/[0.07]'
+                        : 'border-[color:var(--border-card)] bg-[color:var(--bg-input)]/60'
+                    }`}
+                  >
+                    <div className="flex flex-col justify-center gap-1 pr-2">
+                      <div className="flex items-center gap-1.5 text-[12px] font-bold text-[color:var(--text-primary)]">
+                        {Icon && <Icon className="h-3.5 w-3.5 shrink-0 text-amberGold-500" />}
+                        {row.label}
                       </div>
-
-                      {/* Values per car */}
-                      {compareList.map((c) => {
-                        const val = c[row.key] || '—';
-                        return (
-                          <div 
-                            key={c.id} 
-                            className={`font-mono leading-relaxed break-words p-2 rounded-lg text-xs sm:text-sm ${
-                              hasDiff 
-                                ? 'bg-white dark:bg-carbon-900/80 border border-amber-300 dark:border-amberGold-400/20 text-slate-900 dark:text-white font-semibold' 
-                                : 'text-slate-700 dark:text-slate-300'
-                            }`}
-                          >
-                            {val}
-                          </div>
-                        );
-                      })}
+                      {compareList.length > 1 && (
+                        <span
+                          className={`inline-flex w-fit items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-wider ${
+                            diff
+                              ? 'border-amberGold-500/30 bg-amberGold-500/12 text-amberGold-400'
+                              : 'border-emerald-500/25 bg-emerald-500/10 text-emerald-400'
+                          }`}
+                        >
+                          {diff ? <AlertCircle className="h-2.5 w-2.5" /> : <CheckCircle2 className="h-2.5 w-2.5" />}
+                          {diff ? 'Различается' : 'Совпадает'}
+                        </span>
+                      )}
                     </div>
-                  );
-                })}
-              </div>
 
+                    {compareList.map((c) => (
+                      <div
+                        key={c.id}
+                        className="break-words rounded-lg px-2 py-1.5 font-mono text-[11.5px] leading-relaxed text-[color:var(--text-secondary)]"
+                      >
+                        {c[row.key] || '—'}
+                      </div>
+                    ))}
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>
 
-        {/* Footer */}
-        <div className="p-4 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 bg-slate-100 dark:bg-black/20 text-xs text-slate-600 dark:text-slate-400">
-          <span className="hidden sm:inline">Сравнение технических данных NV86 AuToMix</span>
-          <div className="flex items-center gap-2 ml-auto">
+        <div className="flex flex-none items-center justify-between gap-3 border-t border-[color:var(--border-card)] px-4 py-3">
+          <span className="hidden font-mono text-[10px] uppercase tracking-wider text-[color:var(--text-muted)] sm:inline">
+            NV86 AutoMix · сравнение
+          </span>
+          <div className="ml-auto flex items-center gap-2">
             <button
-              onClick={handleCopyComparison}
+              type="button"
+              onClick={copyAll}
               disabled={compareList.length === 0}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 dark:bg-white/10 dark:hover:bg-white/15 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-white/15 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-              title="Скопировать таблицу сравнения текстом"
+              className="flex items-center gap-1.5 rounded-xl border border-[color:var(--border-color)] px-3.5 py-2 text-xs font-semibold text-[color:var(--text-primary)] transition-colors hover:border-amberGold-500/50 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
             >
-              <Copy className="w-3.5 h-3.5" />
-              <span>Скопировать</span>
+              <Copy className="h-3.5 w-3.5" />
+              Скопировать
             </button>
-            <button
-              onClick={onClose}
-              className="px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-amberGold-500 hover:bg-amberGold-400 text-slate-950 transition-colors cursor-pointer"
-            >
-              Закрыть окно
+            <button type="button" onClick={onClose} className="btn-primary !py-2 !text-xs">
+              Закрыть
             </button>
           </div>
         </div>
-
       </div>
     </div>
   );

@@ -23,7 +23,7 @@ export default function VinDecodeBanner({ vinInfo, loading, brandMissing, modelM
   }
 
   return (
-    <div className="glass-panel rounded-2xl p-4 mb-5 border border-frost-400/40 shadow-lg">
+    <div className="glass-panel mb-5 rounded-2xl border border-frost-400/35 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-start gap-3">
           <div className="p-2 rounded-xl bg-frost-500/15 text-frost-300 border border-frost-400/30 shrink-0">
@@ -34,7 +34,7 @@ export default function VinDecodeBanner({ vinInfo, loading, brandMissing, modelM
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-sky-700 dark:text-frost-300">
                 {vinInfo.isFrame ? 'Номер кузова (Frame)' : 'VIN-поиск'}
               </span>
-              <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-white/10 text-slate-800 dark:text-white border border-slate-200 dark:border-white/10">
+              <span className="rounded border border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-2 py-0.5 font-mono text-xs font-bold text-[color:var(--text-primary)]">
                 {vinInfo.vin}
               </span>
               {loading && (
@@ -45,7 +45,7 @@ export default function VinDecodeBanner({ vinInfo, loading, brandMissing, modelM
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-xs text-slate-700 dark:text-slate-200">
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[color:var(--text-secondary)]">
               <span className="inline-flex items-center gap-1 font-semibold">
                 <Car className="w-3.5 h-3.5 text-amberGold-500" />
                 {vinInfo.brands.length > 0 ? vinInfo.brands.join(' / ') : 'Марка не определена'}
@@ -97,7 +97,7 @@ export default function VinDecodeBanner({ vinInfo, loading, brandMissing, modelM
 
         <button
           onClick={onClear}
-          className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition-colors cursor-pointer"
+          className="flex items-center gap-1 rounded-xl border border-[color:var(--border-color)] bg-[color:var(--bg-card-hover)] px-3 py-1.5 text-xs font-semibold text-[color:var(--text-secondary)] transition-colors hover:text-[color:var(--text-primary)] cursor-pointer"
         >
           <X className="w-3.5 h-3.5" />
           <span>{vinInfo.isFrame ? 'Сбросить кузов' : 'Сбросить VIN'}</span>

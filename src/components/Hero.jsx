@@ -7,12 +7,11 @@ import {
   CornerDownLeft,
   SearchX,
   ArrowRight,
-  Flame,
-  Settings,
-  Snowflake,
+  ScanLine,
+  CornerDownLeft as EnterIcon,
 } from 'lucide-react';
 import { highlightMatch } from '../utils/highlightMatch';
-import { scoreCarMatch, formatCarTitle } from '../utils/smartSearch';
+import { formatCarTitle, getSearchSuggestions, layoutVariant } from '../utils/smartSearch';
 
 function scrollToId(id) {
   const el = document.getElementById(id);
@@ -22,9 +21,6 @@ function scrollToId(id) {
 export default function Hero({
   searchQuery,
   setSearchQuery,
-  selectedBrand,
-  setSelectedBrand,
-  brands = [],
   carsData = [],
   onSelectCar,
   totalCars = 0,
@@ -38,9 +34,7 @@ export default function Hero({
 
   useEffect(() => {
     const handleClickOutside = (e) => {
-      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target)) {
-        setIsDropdownOpen(false);
-      }
+      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target)) setIsDropdownOpen(false);
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
@@ -50,54 +44,50 @@ export default function Hero({
     setActiveIndex(-1);
   }, [searchQuery]);
 
-  // Fast word & model suggestions when user types >= 2 chars
+  // Подсказки как в поисковике: топ совпадений, опечатки и чужая раскладка.
   const { wordChips, carMatches } = useMemo(() => {
-    // A decoded VIN (or frame number) has no text match to score: show the
-    // cards that the decoder selected instead of "ничего не найдено".
-    if (vinMatches) {
-      return { wordChips: [], carMatches: vinMatches.slice(0, 7) };
-    }
+    if (vinMatches) return { wordChips: [], carMatches: vinMatches.slice(0, 8) };
     const raw = searchQuery.trim();
     if (raw.length < 2) return { wordChips: [], carMatches: [] };
     const q = raw.toLowerCase();
+    const flipped = layoutVariant(q);
 
-    // 1) Matching brand / family keywords
-    const wordSet = new Set();
-    for (const b of brands) {
-      if (b.toLowerCase().includes(q)) wordSet.add(b);
-      if (wordSet.size >= 4) break;
+    const chips = new Set();
+    const brands = new Set(carsData.map((c) => c.brand).filter(Boolean));
+    for (const brand of brands) {
+      const low = brand.toLowerCase();
+      if (low.includes(q) || (flipped && low.includes(flipped))) chips.add(brand);
+      if (chips.size >= 3) break;
     }
-    if (wordSet.size < 5) {
-      for (const car of carsData) {
-        if (car.family && car.family.toLowerCase().includes(q)) {
-          wordSet.add(car.family);
-          if (wordSet.size >= 5) break;
-        }
-      }
-    }
-
-    // 2) Scored matching car entries (top 7) using smart colloquial + year search
-    const scored = [];
     for (const car of carsData) {
-      const score = scoreCarMatch(car, q);
-      if (score > 0) {
-        scored.push({ car, score });
+      const family = car.family || car.model;
+      if (!family) continue;
+      const low = family.toLowerCase();
+      if (low.includes(q) || (flipped && low.includes(flipped))) {
+        chips.add(family);
+        if (chips.size >= 4) break;
       }
     }
 
-    scored.sort((a, b) => b.score - a.score);
-    return {
-      wordChips: Array.from(wordSet),
-      carMatches: scored.slice(0, 7).map((item) => item.car),
-    };
-  }, [searchQuery, brands, carsData, vinMatches]);
+    return { wordChips: Array.from(chips), carMatches: getSearchSuggestions(carsData, raw, 8) };
+  }, [searchQuery, carsData, vinMatches]);
 
   const rawQuery = searchQuery.trim();
   const hasQuery = rawQuery.length >= 2;
   const showSuggestions = isDropdownOpen && hasQuery;
   const hasSuggestions = wordChips.length > 0 || carMatches.length > 0;
 
+  const closeAndOpenCar = (car) => {
+    setIsDropdownOpen(false);
+    onSelectCar?.(car);
+  };
+
   const handleKeyDown = (e) => {
+    if (e.key === 'Enter' && !(showSuggestions && activeIndex >= 0)) {
+      setIsDropdownOpen(false);
+      scrollToId('catalog');
+      return;
+    }
     if (!showSuggestions || !hasSuggestions) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -107,44 +97,28 @@ export default function Hero({
       setActiveIndex((prev) => (prev - 1 >= 0 ? prev - 1 : carMatches.length - 1));
     } else if (e.key === 'Enter' && activeIndex >= 0 && carMatches[activeIndex]) {
       e.preventDefault();
-      setIsDropdownOpen(false);
-      onSelectCar?.(carMatches[activeIndex]);
+      closeAndOpenCar(carMatches[activeIndex]);
     } else if (e.key === 'Escape') {
       setIsDropdownOpen(false);
     }
   };
 
-  const popularBrands = [
-    'Все марки',
-    'LADA',
-    'Haval',
-    'Belgee / Geely',
-    'Chery / Tenet',
-    'Hyundai',
-    'KIA',
-    'Toyota',
-    'Renault',
-    'Volkswagen',
-    'УАЗ',
-  ];
+  const focusSearch = () => {
+    scrollToId('hero-search');
+    setTimeout(() => document.getElementById('hero-search')?.focus(), 320);
+  };
 
   const stats = [
     { value: totalCars || '—', label: 'конфигураций' },
-    { value: brands.length || '—', label: 'марок' },
-    { value: '3', label: 'категории запчастей' },
+    { value: '8', label: 'направлений' },
+    { value: 'VIN', label: 'подбор по номеру' },
     { value: '−40 °C', label: 'климат ХМАО' },
   ];
 
   return (
-    <section id="home" className="relative isolate overflow-hidden">
-      {/* Cinematic stage */}
+    <section id="home" className="relative isolate z-20">
       <div className="hero-stage" aria-hidden="true">
-        <img
-          src="assets/hero/car-hero.webp"
-          alt=""
-          decoding="async"
-          fetchpriority="high"
-        />
+        <img src="assets/hero/car-hero.webp" alt="" decoding="async" fetchpriority="high" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6 lg:px-8 lg:pb-12 lg:pt-16">
@@ -166,29 +140,18 @@ export default function Hero({
             className="ui-fade-up mt-4 max-w-xl text-sm leading-relaxed text-[color:var(--text-secondary)] sm:text-base"
             style={{ animationDelay: '110ms' }}
           >
-            Автомобильные запчасти, технические характеристики и проверенные аналоги
-            в одной системе.
+            Свечи, ремни, ролики, ГРМ, катушки, бронепровода и дворники — отдельно
+            и готовыми комплектами. Артикулы и интервалы замены для ХМАО.
           </p>
 
-          <div
-            className="ui-fade-up mt-7 flex flex-wrap items-center gap-3"
-            style={{ animationDelay: '160ms' }}
-          >
-            <button
-              type="button"
-              onClick={() => scrollToId('filters')}
-              className="btn-primary btn-shine"
-            >
-              Подобрать запчасти
+          <div className="ui-fade-up mt-7 flex flex-wrap items-center gap-3" style={{ animationDelay: '160ms' }}>
+            <button type="button" onClick={() => scrollToId('filters')} className="btn-primary btn-shine">
+              Подобрать по авто
               <ArrowRight className="h-4 w-4" />
             </button>
-            <button
-              type="button"
-              onClick={() => scrollToId('catalog')}
-              className="btn-secondary"
-            >
-              Открыть каталог
-              <ChevronRight className="h-4 w-4" />
+            <button type="button" onClick={focusSearch} className="btn-secondary">
+              <ScanLine className="h-4 w-4 text-frost-400" />
+              Проверить VIN
             </button>
           </div>
 
@@ -207,7 +170,7 @@ export default function Hero({
           </dl>
         </div>
 
-        {/* Search */}
+        {/* Поиск */}
         <div
           ref={searchBoxRef}
           className="ui-fade-up relative z-30 mt-9 max-w-3xl"
@@ -226,7 +189,7 @@ export default function Hero({
                 setIsDropdownOpen(true);
               }}
               onKeyDown={handleKeyDown}
-              placeholder="Марка, модель, артикул или VIN"
+              placeholder="Веста, буханка, BCPR6E-11, XW8ZZZ61ZJG000001…"
               aria-label="Поиск по маркам, моделям, двигателям, артикулам и VIN"
               aria-expanded={showSuggestions}
               aria-autocomplete="list"
@@ -256,16 +219,13 @@ export default function Hero({
             </div>
           </div>
 
-          {/* Suggestions */}
           {showSuggestions && (
-            <div className="ui-dropdown absolute inset-x-0 mt-2 z-50 overflow-hidden rounded-2xl border border-[color:var(--border-color)] bg-[color:var(--bg-panel)] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
+            <div className="ui-dropdown absolute inset-x-0 z-50 mt-2 overflow-hidden rounded-2xl border border-[color:var(--border-color)] bg-[color:var(--bg-panel)] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
               {hasSuggestions ? (
                 <>
                   {wordChips.length > 0 && (
                     <div className="flex flex-wrap items-center gap-1.5 border-b border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-3.5 py-2.5">
-                      <span className="mr-1 font-mono text-[11px] text-steel-500">
-                        Совпадения:
-                      </span>
+                      <span className="mr-1 font-mono text-[11px] text-steel-500">Уточнить:</span>
                       {wordChips.map((chip) => (
                         <button
                           key={chip}
@@ -283,10 +243,7 @@ export default function Hero({
                   )}
 
                   {carMatches.length > 0 && (
-                    <ul
-                      role="listbox"
-                      className="max-h-80 divide-y divide-[color:var(--border-card)] overflow-y-auto"
-                    >
+                    <ul role="listbox" className="max-h-80 divide-y divide-[color:var(--border-card)] overflow-y-auto">
                       {carMatches.map((car, idx) => {
                         const isActive = idx === activeIndex;
                         return (
@@ -296,10 +253,7 @@ export default function Hero({
                               role="option"
                               aria-selected={isActive}
                               onMouseEnter={() => setActiveIndex(idx)}
-                              onClick={() => {
-                                setIsDropdownOpen(false);
-                                onSelectCar?.(car);
-                              }}
+                              onClick={() => closeAndOpenCar(car)}
                               className={`flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
                                 isActive ? 'bg-[color:var(--bg-card-hover)]' : 'hover:bg-[color:var(--bg-card-hover)]/60'
                               }`}
@@ -315,15 +269,11 @@ export default function Hero({
                                 </div>
                                 <div className="flex items-center gap-2 truncate font-mono text-[11px] text-steel-400">
                                   <Wrench className="h-3 w-3 shrink-0 text-amberGold-500" />
-                                  <span className="truncate">
-                                    {highlightMatch(car.engine, searchQuery)}
-                                  </span>
+                                  <span className="truncate">{highlightMatch(car.engine, searchQuery)}</span>
                                 </div>
                               </div>
                               <div className="flex shrink-0 items-center gap-1.5 text-steel-500">
-                                <span className="hidden font-mono text-[11px] sm:inline">
-                                  {car.years}
-                                </span>
+                                <span className="hidden font-mono text-[11px] sm:inline">{car.years}</span>
                                 {isActive ? (
                                   <CornerDownLeft className="h-4 w-4 text-amberGold-500" />
                                 ) : (
@@ -338,10 +288,10 @@ export default function Hero({
                   )}
 
                   <div className="flex items-center justify-between border-t border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-3.5 py-1.5 font-mono text-[11px] text-steel-500">
-                    <span>
-                      Найдено: {filteredCount} из {totalCars}
+                    <span>Найдено: {filteredCount} из {totalCars}</span>
+                    <span className="hidden items-center gap-1 sm:flex">
+                      <EnterIcon className="h-3 w-3" /> — открыть · Esc
                     </span>
-                    <span className="hidden sm:inline">↑↓ выбор · Enter — техкарта · Esc</span>
                   </div>
                 </>
               ) : (
@@ -359,8 +309,8 @@ export default function Hero({
                     </p>
                     <p className="mt-0.5 text-xs text-steel-400">
                       {vinInfo
-                        ? 'Проверьте, что в VIN 17 символов и нет букв I, O, Q. Для японских авто можно ввести номер кузова, например ACV40-0123456.'
-                        : 'Проверьте написание марки или артикула. Работают разговорные названия: «буханка», «семёрка», «веста».'}
+                        ? 'Проверьте 17 символов VIN и буквы I, O, Q. Для японских авто введите номер кузова, например ACV40-0123456.'
+                        : 'Проверьте написание. Поиск понимает опечатки, чужую раскладку и разговорные названия: «буханка», «семёрка», «веста».'}
                     </p>
                     <button
                       type="button"
@@ -377,44 +327,6 @@ export default function Hero({
               )}
             </div>
           )}
-        </div>
-
-        {/* Popular brands */}
-        <div
-          className="chip-rail ui-fade-up no-scrollbar mt-5 flex max-w-3xl flex-nowrap items-center gap-1.5 overflow-x-auto rounded-2xl border border-[color:var(--border-color)] bg-[color:var(--bg-panel)] p-1.5 backdrop-blur-md sm:flex-wrap sm:overflow-visible"
-          style={{ animationDelay: '320ms' }}
-        >
-          {popularBrands.map((b) => {
-            const isActive = selectedBrand === b || (b === 'Все марки' && !selectedBrand);
-            return (
-              <button
-                key={b}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => setSelectedBrand(b === 'Все марки' ? '' : b)}
-                className={`shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                  isActive
-                    ? 'bg-amberGold-500 text-[#14181d]'
-                    : 'text-steel-300 hover:bg-[color:var(--bg-card-hover)] hover:text-[color:var(--text-primary)]'
-                }`}
-              >
-                {b}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Category hint */}
-        <div className="mt-5 hidden items-center gap-6 text-[11px] text-steel-500 sm:flex">
-          <span className="flex items-center gap-1.5">
-            <Flame className="h-3.5 w-3.5 text-amberGold-600" /> Свечи зажигания
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Settings className="h-3.5 w-3.5 text-amberGold-600" /> Ремни ГРМ и навесные
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Snowflake className="h-3.5 w-3.5 text-frost-400" /> Дворники и зимние интервалы
-          </span>
         </div>
       </div>
     </section>
