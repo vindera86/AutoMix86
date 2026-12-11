@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   LayoutGrid,
   Table2,
@@ -17,6 +17,7 @@ import {
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 import ThemeToggle from './ThemeToggle';
 import LiquidTabs from './LiquidTabs';
+import { scrollToSection } from '../utils/scrollToSection';
 
 /* Один пункт — одна функция. «Таблица» живёт в переключателе вида,
    «Сравнение» — в кнопке справа, поэтому в меню их нет. */
@@ -34,12 +35,6 @@ const VIEW_ITEMS = [
   { id: 'table', label: 'Таблица', icon: Table2, title: 'Вид: таблица' },
 ];
 
-function scrollToId(id) {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  else window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
 export default function Header({
   viewMode,
   setViewMode,
@@ -47,12 +42,14 @@ export default function Header({
   setIsCompareOpen,
   onOpenGuide,
   theme,
-  setTheme,
+  onToggleTheme,
   winterMode,
   setWinterMode,
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [active, setActive] = useState('home');
+  // Пока идёт программная прокрутка, скроллспай не перебивает выбранный пункт.
+  const scrollLockUntil = useRef(0);
 
   useBodyScrollLock(mobileMenuOpen);
 
@@ -71,6 +68,7 @@ export default function Header({
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
+        if (Date.now() < scrollLockUntil.current) return;
         const picker = document.getElementById('filters');
         const parts = document.getElementById('parts');
         const catalog = document.getElementById('catalog');
@@ -85,29 +83,44 @@ export default function Header({
         setActive(current);
       });
     };
+    // Ручная прокрутка сразу снимает блокировку.
+    const release = () => {
+      scrollLockUntil.current = 0;
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('wheel', release, { passive: true });
+    window.addEventListener('touchstart', release, { passive: true });
     onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('wheel', release);
+      window.removeEventListener('touchstart', release);
+    };
   }, []);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    onToggleTheme?.();
   };
+
+  const goTo = useCallback((id) => {
+    scrollLockUntil.current = Date.now() + 1000;
+    scrollToSection(id);
+  }, []);
 
   const runAction = useCallback(
     (id, closeMenu = false) => {
       if (closeMenu) setMobileMenuOpen(false);
       setActive(id);
-      if (id === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
-      else if (id === 'catalog') scrollToId('catalog');
-      else if (id === 'parts') scrollToId('parts');
-      else if (id === 'picker') scrollToId('filters');
+      if (id === 'home') goTo('home');
+      else if (id === 'catalog') goTo('catalog');
+      else if (id === 'parts') goTo('parts');
+      else if (id === 'picker') goTo('filters');
       else if (id === 'vin') {
-        scrollToId('hero-search');
+        goTo('hero-search');
         setTimeout(() => document.getElementById('hero-search')?.focus(), 420);
       } else if (id === 'guide') onOpenGuide();
     },
-    [onOpenGuide]
+    [onOpenGuide, goTo]
   );
 
   return (

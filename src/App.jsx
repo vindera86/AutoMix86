@@ -35,6 +35,7 @@ import {
 } from './utils/vinDecoder';
 import { scoreCarMatch } from './utils/smartSearch';
 import { getPartInfo } from './utils/parts';
+import { scrollToSection } from './utils/scrollToSection';
 
 // The detail modal + blueprint diagrams are by far the heaviest part of the app
 // and are only needed once a card is opened, so they load in their own chunk.
@@ -69,6 +70,9 @@ export default function App() {
       cancelled = true;
     };
   }, []);
+
+  // Перелив темы: световая волна проходит по странице в момент смены.
+  const [themeSweep, setThemeSweep] = useState(false);
 
   const [theme, setTheme] = useState(() => {
     try {
@@ -115,8 +119,7 @@ export default function App() {
 
   const handleSelectPart = useCallback((id) => {
     setActivePart(id);
-    const el = document.getElementById('catalog');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToSection('catalog');
   }, []);
   
   const [selectedCar, setSelectedCar] = useState(null);
@@ -181,6 +184,17 @@ export default function App() {
 
   // Progressive loading limit for buttery smooth 60fps scrolling
   const [visibleCount, setVisibleCount] = useState(CARS_PER_PAGE);
+
+  const toggleTheme = useCallback(() => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reduce) {
+      setThemeSweep(true);
+      window.setTimeout(() => setThemeSweep(false), 760);
+    }
+    setTheme(next);
+  }, [theme]);
 
   // Apply theme class to <html>
   useEffect(() => {
@@ -514,6 +528,8 @@ export default function App() {
       <div className="ambient-bg" />
       <AmbientSky theme={theme} />
 
+      {themeSweep && <span aria-hidden="true" className="theme-sweep" />}
+
       {/* Toast popup */}
       <Toast message={toastMessage} visible={isToastVisible} />
 
@@ -525,7 +541,7 @@ export default function App() {
         setIsCompareOpen={setIsCompareOpen}
         onOpenGuide={() => setIsGuideOpen(true)}
         theme={theme}
-        setTheme={setTheme}
+        onToggleTheme={toggleTheme}
         winterMode={winterMode}
         setWinterMode={setWinterMode}
         totalCars={carsData.length}

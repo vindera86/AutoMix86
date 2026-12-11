@@ -831,8 +831,6 @@ html.light .liquid--ghost .liquid-pill {
     inset 0 1px 0 var(--glass-highlight),
     0 18px 36px -30px var(--glass-shadow);
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 460px;
 }
 .car-card:hover {
   transform: translateY(-3px);
@@ -1310,9 +1308,6 @@ html.light .liquid--ghost .liquid-pill {
   .car-facts {
     padding: 8px 10px 0;
   }
-  .car-card {
-    contain-intrinsic-size: auto 440px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1327,5 +1322,65 @@ html.light .liquid--ghost .liquid-pill {
   .car-media img,
   .car-card:hover .car-media img {
     transform: none !important;
+  }
+}
+
+/* ---------- Theme sweep: мягкий перелив в момент смены темы ---------- */
+.theme-sweep {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.14) 43%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(240, 120, 50, 0.16) 56%,
+    transparent 70%
+  );
+  transform: translate3d(-75%, 0, 0);
+  will-change: transform;
+  animation: theme-sweep 0.72s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+html.light .theme-sweep {
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(11, 14, 18, 0.06) 43%,
+    rgba(11, 14, 18, 0.14) 50%,
+    rgba(217, 98, 31, 0.12) 56%,
+    transparent 70%
+  );
+}
+
+@keyframes theme-sweep {
+  from {
+    transform: translate3d(-75%, 0, 0);
+  }
+  to {
+    transform: translate3d(75%, 0, 0);
+  }
+}
+
+/* Тумблер темы должен анимироваться даже в кадре смены темы:
+   общее правило .theme-switching гасит переходы у всего документа. */
+html.theme-switching .theme-switch,
+html.theme-switching .theme-switch *,
+html.theme-switching .theme-switch *::before,
+html.theme-switching .theme-switch *::after {
+  transition:
+    background 0.55s ease,
+    background-color 0.55s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.55s cubic-bezier(0.32, 1.5, 0.5, 1),
+    opacity 0.3s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-sweep {
+    display: none;
   }
 }

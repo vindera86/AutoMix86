@@ -263,10 +263,10 @@ dialog::backdrop {
 html.light .hero-accent {
   color: #d9621f !important;
 }
-/* Table rows: skip layout/paint for rows outside the viewport */
+/* Table rows keep normal layout: content-visibility менял высоту строк
+   и вызывал прыжок страницы при прокрутке к якорю. */
 .table-row-cv {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 56px;
+  content-visibility: visible;
 }
 
 /* Theme swap: suppress transitions for the two frames of the swap itself.

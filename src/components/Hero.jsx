@@ -12,11 +12,7 @@ import {
 } from 'lucide-react';
 import { highlightMatch } from '../utils/highlightMatch';
 import { formatCarTitle, getSearchSuggestions, layoutVariant } from '../utils/smartSearch';
-
-function scrollToId(id) {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
+import { scrollToSection } from '../utils/scrollToSection';
 
 export default function Hero({
   searchQuery,
@@ -85,7 +81,7 @@ export default function Hero({
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !(showSuggestions && activeIndex >= 0)) {
       setIsDropdownOpen(false);
-      scrollToId('catalog');
+      scrollToSection('catalog');
       return;
     }
     if (!showSuggestions || !hasSuggestions) return;
@@ -104,7 +100,7 @@ export default function Hero({
   };
 
   const focusSearch = () => {
-    scrollToId('hero-search');
+    scrollToSection('hero-search');
     setTimeout(() => document.getElementById('hero-search')?.focus(), 320);
   };
 
@@ -145,7 +141,7 @@ export default function Hero({
           </p>
 
           <div className="ui-fade-up mt-7 flex flex-wrap items-center gap-3" style={{ animationDelay: '160ms' }}>
-            <button type="button" onClick={() => scrollToId('filters')} className="btn-primary btn-shine">
+            <button type="button" onClick={() => scrollToSection('filters')} className="btn-primary btn-shine">
               Подобрать по авто
               <ArrowRight className="h-4 w-4" />
             </button>
