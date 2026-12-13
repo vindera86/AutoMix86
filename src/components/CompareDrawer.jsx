@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { X, Scale, Trash2, Flame, Settings, Wind, Snowflake, CheckCircle2, AlertCircle, Copy } from 'lucide-react';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 
@@ -26,6 +26,47 @@ export default function CompareDrawer({
   onCopyText,
 }) {
   useBodyScrollLock(isOpen);
+  const panelRef = useRef(null);
+
+  // Esc закрывает сравнение, Tab не выходит за пределы панели.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const focusables = () => {
+      const root = panelRef.current;
+      if (!root) return [];
+      return Array.from(
+        root.querySelectorAll(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.offsetParent !== null);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        onClose?.();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const list = focusables();
+      if (list.length === 0) return;
+      const first = list[0];
+      const last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    const timer = window.setTimeout(() => focusables()[0]?.focus(), 40);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      window.clearTimeout(timer);
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const differs = (key) => {
@@ -46,10 +87,10 @@ export default function CompareDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/78 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/78 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="compare-title">
       <div className="ui-fade absolute inset-0" onClick={onClose} aria-hidden="true" />
 
-      <div className="sheet-panel relative z-10 w-full max-w-6xl">
+      <div ref={panelRef} className="sheet-panel relative z-10 w-full max-w-6xl">
         <div className="sheet-head">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3">
@@ -57,7 +98,7 @@ export default function CompareDrawer({
                 <Scale className="h-5 w-5" />
               </span>
               <div>
-                <h2 className="sheet-title !mt-0">Сравнение · {compareList.length} из 3</h2>
+                <h2 id="compare-title" className="sheet-title !mt-0">Сравнение · {compareList.length} из 3</h2>
                 <p className="mt-1 text-xs text-[color:var(--text-muted)]">
                   Различия выделены. Нажмите на авто, чтобы открыть техкарту.
                 </p>

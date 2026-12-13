@@ -485,7 +485,9 @@ export function parseYearRange(carYears) {
   if (years.length === 0) return null;
   const openEnded = /н\.?\s*в\.?|наст\.?\s*вр|по н\.в/i.test(text) || /^с\s*\d{4}$/i.test(text);
   const start = Math.min(...years);
-  const end = openEnded ? 2030 : Math.max(...years);
+  // Открытый конец («…–н.в.») не должен упираться в жёсткий год:
+  // берём текущий + 1, чтобы фильтр не начал врать в будущем.
+  const end = openEnded ? new Date().getFullYear() + 1 : Math.max(...years);
   return { start, end, openEnded };
 }
 

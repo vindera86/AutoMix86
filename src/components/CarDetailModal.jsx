@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 import {
   X,
@@ -111,6 +112,51 @@ function splitPills(text = '') {
     .filter(Boolean);
 }
 
+/**
+ * Печатная версия техкарты. Рендерится порталом в <body> и видна только в
+ * @media print (см. theme.css): на экране скрыта, при печати заменяет сайт.
+ */
+function PrintSpec({ car, oem }) {
+  const rows = [
+    ['OEM', oem],
+    ['NGK', car.ngk],
+    ['Denso', car.denso],
+    ['Bosch / аналоги', car.bosch],
+    ['Свеча: резьба, ключ, зазор', car.thread],
+    ['Замена (штатно)', car.intervalNormal],
+    ['Замена (зима −40 °C)', car.intervalWinter],
+    ['ГРМ', car.timing],
+    ['Приводные ремни', car.belts],
+    ['Щётки стеклоочистителя', car.wipers],
+  ].filter(([, value]) => String(value || '').trim());
+
+  return (
+    <div id="print-spec" aria-hidden="true">
+      <div className="print-kicker">NV86 AutoMix · техкарта</div>
+      <h1>
+        {car.brand} {formatCarTitle(car)}
+      </h1>
+      <p className="print-meta">
+        {[car.years, car.engine].filter(Boolean).join(' · ')}
+      </p>
+      <table>
+        <tbody>
+          {rows.map(([label, value]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              <td>{value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="print-foot">
+        Данные справочные: перед покупкой сверяйте артикулы по VIN или номеру двигателя.
+        Источник: vindera86.github.io/AutoMix86
+      </p>
+    </div>
+  );
+}
+
 export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onCopyText, winterMode }) {
   const dialogRef = useRef(null);
   const bodyRef = useRef(null);
@@ -187,11 +233,13 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
   return (
     <dialog
       ref={dialogRef}
+      id="car-detail-dialog"
       aria-labelledby="car-dialog-title"
       onClick={handleBackdropClick}
       onClose={onClose}
       className="m-auto w-[96vw] max-w-4xl rounded-2xl border-0 bg-transparent p-0 text-[color:var(--text-primary)] backdrop:bg-black/78 focus:outline-none"
     >
+      {createPortal(<PrintSpec car={car} oem={oem} />, document.body)}
       <div className="sheet-panel" onClick={(e) => e.stopPropagation()}>
         <div className="sheet-head">
           <div className="flex items-start justify-between gap-3">

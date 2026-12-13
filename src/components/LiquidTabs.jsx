@@ -111,7 +111,13 @@ export default function LiquidTabs({
             role="tab"
             aria-selected={active}
             data-tab-active={active ? 'true' : 'false'}
-            onClick={() => onChange?.(item.id)}
+            onClick={(e) => {
+              // Вкладки живут и внутри кликабельных карточек: событие не должно
+              // всплывать в родителя и открывать техкарту вместо смены вкладки.
+              e.stopPropagation();
+              onChange?.(item.id);
+            }}
+            onKeyDown={(e) => e.stopPropagation()}
             className={`liquid-tab ${active ? 'is-active' : ''}`}
             title={item.title || item.label}
           >

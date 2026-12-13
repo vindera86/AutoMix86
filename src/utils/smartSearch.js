@@ -478,7 +478,8 @@ export function parseWipersSpecs(wipersStr = '') {
     passenger = `${plusMatch[2]} ${unit}`;
   } else {
     driver = cleanFront;
-    passenger = cleanFront;
+    // Пассажирская щётка неизвестна: не дублируем водительскую.
+    passenger = '';
   }
 
   const rear = rearSeg

@@ -45,9 +45,9 @@ const SparkPlugGuideModal = lazy(() => import('./components/SparkPlugGuideModal'
 const CARS_PER_PAGE = 24;
 
 export default function App() {
-  // The catalogue (420 kB) is served as a static JSON asset instead of being
-  // bundled into JS: it no longer bloats the main chunk and the browser caches
-  // + parses it as data, not as script.
+  // The catalogue (~760 kB, ~99 kB gzipped) is served as a static JSON asset
+  // instead of being bundled into JS: it no longer bloats the main chunk and the
+  // browser caches + parses it as data, not as script.
   const [carsData, setCarsData] = useState([]);
   const [dataState, setDataState] = useState('loading'); // 'loading' | 'ready' | 'error'
 

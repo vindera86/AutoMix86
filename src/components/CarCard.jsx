@@ -89,17 +89,20 @@ export default React.memo(function CarCard({
   return (
     <article
       onClick={open}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          open();
-        }
-      }}
-      role="button"
-      tabIndex={0}
-      aria-label={`Открыть техкарту: ${car.brand} ${title}`}
-      className="car-card group h-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amberGold-500/70"
+      className="car-card group h-full cursor-pointer"
     >
+      {/* Растянутая кнопка: даёт клавиатуре и скринридерам одну понятную
+          цель на карточку, при этом вложенные кнопки (сравнение, вкладки,
+          копирование) остаются отдельными элементами. */}
+      <button
+        type="button"
+        className="car-open-hit"
+        onClick={(e) => {
+          e.stopPropagation();
+          open();
+        }}
+        aria-label={`Открыть техкарту: ${car.brand} ${title}`}
+      />
       <div className={`car-media${carImage.kind === 'render' ? ' is-render' : ''}`}>
         <img
           src={carImage.src}

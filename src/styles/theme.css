@@ -854,6 +854,23 @@ html.light .liquid--ghost .liquid-pill {
     inset 0 1px 0 var(--glass-highlight),
     0 30px 50px -32px var(--glass-shadow);
 }
+/* Растянутая кнопка «открыть техкарту»: лежит под контентом, но над фоном
+   карточки. Вложенные кнопки подняты выше (z-index), поэтому работают. */
+.car-open-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.car-open-hit:focus-visible {
+  outline: 2px solid rgba(240, 120, 50, 0.8);
+  outline-offset: -2px;
+}
 .car-media {
   position: relative;
   height: 200px;
@@ -1009,6 +1026,8 @@ html.light .liquid--ghost .liquid-pill {
   text-overflow: ellipsis;
 }
 .car-tabs {
+  position: relative;
+  z-index: 2;
   margin: 10px 12px 0;
   width: calc(100% - 24px);
 }
@@ -1062,6 +1081,8 @@ html.light .liquid--ghost .liquid-pill {
   color: var(--text-muted);
 }
 .copy-mini {
+  position: relative;
+  z-index: 3;
   flex: none;
   display: grid;
   place-items: center;
@@ -1649,4 +1670,92 @@ table th {
    и не заставляет браузер пересчитывать blur при каждом кадре. */
 .site-header {
   background: var(--header-bg);
+}
+
+/* ---------- Печать техкарты ----------
+   На экране печатная версия скрыта. При печати прячем всё приложение (#root,
+   включая открытый <dialog>) и показываем чистый лист из портала CarDetailModal. */
+#print-spec {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  #root {
+    display: none !important;
+  }
+
+  #print-spec {
+    display: block !important;
+    max-width: 180mm;
+    margin: 0 auto;
+    color: #000;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  #print-spec .print-kicker {
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #666;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+  }
+
+  #print-spec h1 {
+    margin: 0 0 2px;
+    font-size: 18pt;
+    line-height: 1.2;
+  }
+
+  #print-spec .print-meta {
+    margin: 0 0 14px;
+    font-size: 10.5pt;
+    color: #333;
+  }
+
+  #print-spec table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  #print-spec tr {
+    break-inside: avoid;
+  }
+
+  #print-spec th,
+  #print-spec td {
+    border-bottom: 1px solid #d6d6d6;
+    padding: 5px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  #print-spec th {
+    width: 34%;
+    font-size: 9pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #555;
+  }
+
+  #print-spec .print-foot {
+    margin-top: 14px;
+    font-size: 8.5pt;
+    color: #555;
+  }
 }

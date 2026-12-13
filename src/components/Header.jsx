@@ -72,14 +72,11 @@ export default function Header({
         const picker = document.getElementById('filters');
         const parts = document.getElementById('parts');
         const catalog = document.getElementById('catalog');
-        const guide = document.getElementById('guide');
-        // Берём самый глубокий раздел, который уже прошёл верхнюю границу.
-        // Иначе «Запчасти» перебивались «Подбором» на границе секций.
+        // «Обучение» — модалка, а не секция страницы, поэтому в scrollspy её нет.
         let current = 'home';
         if (parts && parts.getBoundingClientRect().top <= 200) current = 'parts';
         if (catalog && catalog.getBoundingClientRect().top <= 160) current = 'catalog';
         if (picker && picker.getBoundingClientRect().top <= 140) current = 'picker';
-        if (guide && guide.getBoundingClientRect().top <= 200) current = 'guide';
         setActive(current);
       });
     };

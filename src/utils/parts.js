@@ -43,6 +43,14 @@ function cleanOem(car) {
     .trim();
 }
 
+/** «600 мм + 450 мм», «600 мм» — без хвоста, если вторая щётка неизвестна. */
+function wipersLabel(wipers) {
+  return [wipers.driver, wipers.passenger]
+    .map((value) => String(value || '').trim())
+    .filter((value) => value && value !== '—')
+    .join(' + ');
+}
+
 /**
  * Описание одной группы запчастей для конкретного авто.
  * status: exact — артикул есть в базе; vin — позиция есть, артикул по VIN;
@@ -123,10 +131,10 @@ export function getPartInfo(car, groupId) {
         id: 'wipers',
         status: 'exact',
         title: 'Щётки стеклоочистителя',
-        primary: wipers.driver && wipers.driver !== '—' ? `${wipers.driver} + ${wipers.passenger}` : '—',
+        primary: wipers.driver && wipers.driver !== '—' ? wipersLabel(wipers) : '—',
         secondary: wipers.rear ? `Задняя: ${wipers.rear}` : '',
         note: wipers.mount ? `Крепление: ${wipers.mount}` : '',
-        copy: wipers.driver && wipers.driver !== '—' ? `${wipers.driver} / ${wipers.passenger}` : '',
+        copy: wipers.driver && wipers.driver !== '—' ? [wipers.driver, wipers.passenger].filter(Boolean).join(' / ') : '',
       };
     case 'kits': {
       const kits = getKits(car);
@@ -160,7 +168,7 @@ export function getKits(car) {
     title: 'ТО-1: свечи + дворники',
     items: [
       ngk ? `Свечи NGK ${ngk}` : 'Свечи по OEM',
-      wipers.driver && wipers.driver !== '—' ? `Щётки ${wipers.driver} + ${wipers.passenger}` : 'Щётки по OEM',
+      wipers.driver && wipers.driver !== '—' ? `Щётки ${wipersLabel(wipers)}` : 'Щётки по OEM',
     ],
     note: 'Базовый набор на сезон',
     status: ngk ? 'exact' : 'vin',
