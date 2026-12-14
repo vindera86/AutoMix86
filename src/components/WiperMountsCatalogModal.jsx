@@ -44,7 +44,7 @@ export default function WiperMountsCatalogModal({ isOpen, onClose }) {
             return (
               <div 
                 key={m.id}
-                className="glass-card rounded-xl p-4 border border-slate-200 dark:border-white/10 flex flex-col justify-between hover:border-sky-400 dark:hover:border-frost-400/50 transition-all group"
+                className="glass-card rounded-xl p-4 border border-slate-200 dark:border-white/10 flex flex-col justify-between hover:border-sky-400 dark:hover:border-frost-400/50 group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300/90 p-2.5 rounded-xl border border-slate-300 dark:border-white/20 shadow-sm">

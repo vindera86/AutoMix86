@@ -190,7 +190,7 @@ export default function Hero({
               aria-expanded={showSuggestions}
               aria-autocomplete="list"
               role="combobox"
-              className="w-full bg-transparent px-1.5 py-2 text-sm text-[color:var(--text-primary)] placeholder:text-steel-500 focus:outline-none sm:text-base"
+              className="w-full bg-transparent px-1.5 py-2 text-sm text-[color:var(--text-primary)] placeholder:text-[color:var(--text-muted)] focus:outline-none sm:text-base"
             />
 
             {searchQuery && (
@@ -221,7 +221,7 @@ export default function Hero({
                 <>
                   {wordChips.length > 0 && (
                     <div className="flex flex-wrap items-center gap-1.5 border-b border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-3.5 py-2.5">
-                      <span className="mr-1 font-sans text-[12px] text-steel-500">Уточнить:</span>
+                      <span className="mr-1 font-sans text-[12px] text-[color:var(--text-muted)]">Уточнить:</span>
                       {wordChips.map((chip) => (
                         <button
                           key={chip}
@@ -268,7 +268,7 @@ export default function Hero({
                                   <span className="truncate">{highlightMatch(car.engine, searchQuery)}</span>
                                 </div>
                               </div>
-                              <div className="flex shrink-0 items-center gap-1.5 text-steel-500">
+                              <div className="flex shrink-0 items-center gap-1.5 text-[color:var(--text-muted)]">
                                 <span className="hidden font-sans text-[12px] sm:inline">{car.years}</span>
                                 {isActive ? (
                                   <CornerDownLeft className="h-4 w-4 text-amberGold-500" />
@@ -283,7 +283,7 @@ export default function Hero({
                     </ul>
                   )}
 
-                  <div className="flex items-center justify-between border-t border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-3.5 py-1.5 font-sans text-[12px] text-steel-500">
+                  <div className="flex items-center justify-between border-t border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-3.5 py-1.5 font-sans text-[12px] text-[color:var(--text-muted)]">
                     <span>Найдено: {filteredCount} из {totalCars}</span>
                     <span className="hidden items-center gap-1 sm:flex">
                       <EnterIcon className="h-3 w-3" /> — открыть · Esc

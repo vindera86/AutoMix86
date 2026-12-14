@@ -21,8 +21,9 @@ import {
 import { detectMountType } from './WiperMountIcons';
 import { TimingBeltDiagram, PolyVRibDiagram, ClassicVBeltDiagram, ChainDiagram } from './BeltDiagrams';
 import LiquidTabs from './LiquidTabs';
+import { getCarImage } from '../utils/carImages';
 import { formatCarTitle, getTimingBadge, parseSparkThreadSpecs, parseWipersSpecs } from '../utils/smartSearch';
-import { getPartInfo, getKits, cleanOem } from '../utils/parts';
+import { PART_GROUPS, getPartInfo, getKits, countCarParts, cleanOem } from '../utils/parts';
 
 /** Одна запись может покрывать несколько моторов: артикулы у них разные. */
 function getEngineDisplacements(engine) {
@@ -94,17 +95,6 @@ function Field({ label, value }) {
   );
 }
 
-/** Иридиевые артикулы: код серии (EIX, IK, IQ, ILKAR, IXEH, XU22, IW) или подпись «иридий». */
-const IRIDIUM_CODE = /\bI[KQZ]\d|EIX|ILKAR|IXEH|XU22|IW\d/;
-
-function iridiumParts(text = '') {
-  return splitPills(text).filter((part) => IRIDIUM_CODE.test(part) || /ириди|iridium/i.test(part));
-}
-
-function articleOnly(text = '') {
-  return String(text).replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
-}
-
 function splitPills(text = '') {
   return String(text)
     .split(/\s*[\/|]\s*/)
@@ -154,6 +144,61 @@ function PrintSpec({ car, oem }) {
         Источник: vindera86.github.io/AutoMix86
       </p>
     </div>
+  );
+}
+
+/** Куда ведёт плитка обзора: у некоторых групп нет отдельной вкладки. */
+const GROUP_TAB = {
+  plugs: 'plugs',
+  timing: 'timing',
+  belts: 'drive',
+  rollers: 'drive',
+  coils: 'ignition',
+  wires: 'ignition',
+  wipers: 'wipers',
+  kits: 'kits',
+};
+
+const ACTIVE_GROUP = {
+  plugs: 'plugs',
+  timing: 'timing',
+  drive: 'belts',
+  ignition: 'coils',
+  wipers: 'wipers',
+  kits: 'kits',
+};
+
+const GROUP_ICONS = {
+  plugs: Flame,
+  timing: Settings,
+  belts: Wrench,
+  rollers: Wrench,
+  coils: Zap,
+  wires: Cable,
+  wipers: Wind,
+  kits: Package,
+};
+
+function ConsumableTile({ group, info, active, onClick }) {
+  const Icon = GROUP_ICONS[group.id] || Wrench;
+  const status =
+    info.status === 'exact' ? 'Артикул в базе' : info.status === 'vin' ? 'Подбор по VIN' : 'Не применяется';
+
+  return (
+    <button
+      type="button"
+      className={`consumable-tile${active ? ' is-active' : ''}`}
+      onClick={onClick}
+      aria-pressed={active}
+      title={`${group.label}: ${info.primary || '—'}`}
+    >
+      <span className="consumable-tile-head">
+        <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        {group.label}
+      </span>
+      <span className="consumable-tile-value">{info.primary || '—'}</span>
+      <span className={`consumable-tile-status is-${info.status}`}>{status}</span>
+    </button>
   );
 }
 
@@ -208,10 +253,11 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
   const hasVinAlert = /по VIN|ВАЖНО/i.test(car.oem);
   const oem = cleanOem(car);
   const isClassicV = /клиновой|10×|10x/i.test(car.belts);
-
-  const iridiumNgk = iridiumParts(car.ngk);
-  const iridiumDenso = iridiumParts(car.denso);
-  const hasIridium = iridiumNgk.length > 0 || iridiumDenso.length > 0;
+  const carImage = getCarImage(car);
+  const partCount = countCarParts(car);
+  const partInfo = { ...info, kits: getPartInfo(car, 'kits') };
+  const activeGroup = ACTIVE_GROUP[tab] || 'plugs';
+  const jumpToGroup = (groupId) => setTab(GROUP_TAB[groupId] || 'plugs');
 
   const copy = (text, label) => onCopyText?.(text, `${label}: скопировано`);
 
@@ -237,13 +283,13 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
       aria-labelledby="car-dialog-title"
       onClick={handleBackdropClick}
       onClose={onClose}
-      className="m-auto w-[96vw] max-w-4xl rounded-2xl border-0 bg-transparent p-0 text-[color:var(--text-primary)] backdrop:bg-black/78 focus:outline-none"
+      className="m-auto w-[96vw] max-w-[1180px] rounded-2xl border-0 bg-transparent p-0 text-[color:var(--text-primary)] backdrop:bg-black/80 focus:outline-none"
     >
       {createPortal(<PrintSpec car={car} oem={oem} />, document.body)}
       <div className="sheet-panel" onClick={(e) => e.stopPropagation()}>
         <div className="sheet-head">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
+          <div className="sheet-head-row">
+            <div className="sheet-head-copy min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="rounded-md border border-amberGold-500/40 bg-amberGold-500/12 px-2 py-0.5 font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-amberGold-400">
                   {car.brand}
@@ -263,6 +309,23 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
                 <span>{car.engine}</span>
               </p>
 
+              <div className="sheet-quickfacts">
+                <span>
+                  <span className="sheet-quickfacts-k">ГРМ</span>
+                  <b>{drive.label}</b>
+                </span>
+                <span>
+                  <span className="sheet-quickfacts-k">Расходники</span>
+                  <b>
+                    {partCount} из {PART_GROUPS.length}
+                  </b>
+                </span>
+                <span>
+                  <span className="sheet-quickfacts-k">Комплектов</span>
+                  <b>{kits.length}</b>
+                </span>
+              </div>
+
               {hasMultiEngine && (
                 <p className="mt-1.5 flex max-w-xl items-start gap-1.5 text-[12px] leading-relaxed text-amberGold-300">
                   <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -273,34 +336,45 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
               )}
             </div>
 
-            <div className="flex shrink-0 items-center gap-1.5">
-              <button
-                type="button"
-                onClick={copyForClient}
-                className="btn-primary !px-3 !py-2 !text-xs"
-                title="Скопировать сводку для клиента"
-              >
-                <Copy className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Клиенту</span>
-              </button>
-              <button
-                type="button"
-                onClick={printSpec}
-                className="grid h-9 w-9 place-items-center rounded-xl border border-[color:var(--border-color)] text-[color:var(--text-secondary)] transition-colors hover:text-[color:var(--text-primary)] cursor-pointer"
-                title="Печать"
-                aria-label="Печать"
-              >
-                <Printer className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={onClose}
-                className="grid h-9 w-9 place-items-center rounded-xl border border-[color:var(--border-color)] text-[color:var(--text-secondary)] transition-colors hover:text-[color:var(--text-primary)] cursor-pointer"
-                title="Закрыть (Esc)"
-                aria-label="Закрыть"
-              >
-                <X className="h-4 w-4" />
-              </button>
+            <div className="sheet-head-aside">
+              <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={copyForClient}
+                  className="btn-primary !px-3 !py-2 !text-xs"
+                  title="Скопировать сводку для клиента"
+                >
+                  <Copy className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Клиенту</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={printSpec}
+                  className="grid h-9 w-9 place-items-center rounded-xl border border-[color:var(--border-color)] text-[color:var(--text-secondary)] transition-colors hover:text-[color:var(--text-primary)] cursor-pointer"
+                  title="Печать"
+                  aria-label="Печать"
+                >
+                  <Printer className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="grid h-9 w-9 place-items-center rounded-xl border border-[color:var(--border-color)] text-[color:var(--text-secondary)] transition-colors hover:text-[color:var(--text-primary)] cursor-pointer"
+                  title="Закрыть (Esc)"
+                  aria-label="Закрыть"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className={`sheet-car${carImage.kind === 'photo' ? ' is-photo' : ''}`}>
+                <img
+                  src={carImage.src}
+                  alt={`${car.brand} ${formatCarTitle(car)}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -310,6 +384,31 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
         </div>
 
         <div ref={bodyRef} className="sheet-body">
+          <section className="spec-block" aria-label="Расходники этой машины">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="spec-block-title">
+                <Package className="h-3.5 w-3.5 text-amberGold-500" /> Что входит в техкарту
+              </span>
+              <span className="font-sans text-[11.5px] text-[color:var(--text-muted)]">
+                {partCount} направлений · {kits.length} компл.
+              </span>
+            </div>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-[color:var(--text-secondary)]">
+              Расходники этой машины собраны в одном месте. Нажмите на блок, чтобы открыть раздел.
+            </p>
+            <div className="consumables-grid mt-3">
+              {PART_GROUPS.map((group) => (
+                <ConsumableTile
+                  key={group.id}
+                  group={group}
+                  info={partInfo[group.id]}
+                  active={activeGroup === group.id}
+                  onClick={() => jumpToGroup(group.id)}
+                />
+              ))}
+            </div>
+          </section>
+
           {tab === 'plugs' && (
             <>
               {hasVinAlert && (
@@ -322,126 +421,78 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
                 </div>
               )}
 
-              <div className="spec-block spec-block--accent">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="spec-block-title">
-                    <ShieldCheck className="h-3.5 w-3.5 text-amberGold-500" /> Заводской артикул
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => copy(oem, 'OEM')}
-                    className="flex items-center gap-1 text-[12px] text-[color:var(--text-muted)] transition-colors hover:text-amberGold-500 cursor-pointer"
-                  >
-                    <Copy className="h-3 w-3" /> Копировать
-                  </button>
-                </div>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {splitPills(oem).slice(0, 5).map((part) => (
-                    <Article key={part} value={part} label="OEM" onCopied={copy} />
-                  ))}
-                </div>
-              </div>
+              <div className="flex flex-col gap-3">
+                  <div className="spec-block spec-block--accent">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="spec-block-title">
+                        <ShieldCheck className="h-3.5 w-3.5 text-amberGold-500" /> Заводской артикул
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => copy(oem, 'OEM')}
+                        className="flex items-center gap-1 text-[12px] text-[color:var(--text-muted)] transition-colors hover:text-amberGold-500 cursor-pointer"
+                      >
+                        <Copy className="h-3 w-3" /> Копировать
+                      </button>
+                    </div>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {splitPills(oem).slice(0, 5).map((part) => (
+                        <Article key={part} value={part} label="OEM" onCopied={copy} />
+                      ))}
+                    </div>
+                  </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="spec-block">
+                      <span className="spec-block-title">NGK</span>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {splitPills(car.ngk).map((part) => (
+                          <Article key={part} value={part} label="NGK" onCopied={copy} />
+                        ))}
+                      </div>
+                    </div>
+                    <div className="spec-block">
+                      <span className="spec-block-title">Denso</span>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {splitPills(car.denso).map((part) => (
+                          <Article key={part} value={part} label="Denso" onCopied={copy} />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="spec-block">
+                    <span className="spec-block-title">Bosch / ЭЗ / Brisk</span>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {splitPills(car.bosch).map((part) => (
+                        <Article key={part} value={part} label="Аналог" onCopied={copy} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+              <div className="grid gap-3 lg:grid-cols-2">
                 <div className="spec-block">
-                  <span className="spec-block-title">NGK</span>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {splitPills(car.ngk).map((part) => (
-                      <Article key={part} value={part} label="NGK" onCopied={copy} />
+                  <span className="spec-block-title">Геометрия и зазор</span>
+                  <div className="mt-3 grid grid-cols-2 gap-3">
+                    {threadSpecs.map((row) => (
+                      <Field key={row.label} label={row.label} value={row.value} />
                     ))}
                   </div>
                 </div>
+
                 <div className="spec-block">
-                  <span className="spec-block-title">Denso</span>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {splitPills(car.denso).map((part) => (
-                      <Article key={part} value={part} label="Denso" onCopied={copy} />
-                    ))}
+                  <span className="spec-block-title">Интервалы замены</span>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    <Field label="Штатный режим" value={car.intervalNormal} />
+                    <Field label="ХМАО, −40 °C" value={car.intervalWinter} />
                   </div>
                 </div>
               </div>
 
-              <div className="spec-block">
-                <span className="spec-block-title">Bosch / ЭЗ / Brisk</span>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {splitPills(car.bosch).map((part) => (
-                    <Article key={part} value={part} label="Аналог" onCopied={copy} />
-                  ))}
-                </div>
-              </div>
-
-              <div className="spec-block">
-                <span className="spec-block-title">{hasIridium ? 'Коробки иридиевых серий' : 'Как проверить коробку'}</span>
-
-                {hasIridium && (
-                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                    {iridiumNgk.length > 0 && (
-                      <figure className="guide-figure">
-                        <img
-                          src="assets/guide/ngk-box.webp"
-                          alt="Коробки свечей NGK иридиевой серии Iridium IX"
-                          loading="lazy"
-                          decoding="async"
-                          style={{ aspectRatio: '3 / 2' }}
-                        />
-                        <figcaption>
-                          <span>Серия NGK Iridium IX. Иридий NGK здесь: {iridiumNgk.map(articleOnly).join(', ')}.</span>
-                          <span className="guide-credit">Фото: kemeko1971 / Flickr · CC BY 2.0</span>
-                        </figcaption>
-                      </figure>
-                    )}
-                    {iridiumDenso.length > 0 && (
-                      <figure className="guide-figure">
-                        <img
-                          src="assets/guide/denso-box.webp"
-                          alt="Коробка свечей Denso иридиевой серии Iridium Power"
-                          loading="lazy"
-                          decoding="async"
-                          style={{ aspectRatio: '3 / 2' }}
-                        />
-                        <figcaption>
-                          <span>Серия Denso Iridium Power. Иридий Denso здесь: {iridiumDenso.map(articleOnly).join(', ')}.</span>
-                          <span className="guide-credit">Фото: Laineema / Flickr · CC BY 2.0</span>
-                        </figcaption>
-                      </figure>
-                    )}
-                  </div>
-                )}
-
-                <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] leading-relaxed text-[color:var(--text-secondary)]">
-                  <li>Артикул печатают на коробке. Сверьте его с артикулом выше — буква в букву.</li>
-                  <li>Никель и иридий одного бренда идут в разных коробках и под разными артикулами.</li>
-                  <li>Если буквы в артикуле другие — это другая свеча или подделка.</li>
-                </ul>
-                {hasIridium ? (
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">
-                    На снимках — Iridium IX и Iridium Power. Другие иридиевые серии, например Laser Iridium
-                    или Iridium Tough, идут в других коробках.
-                  </p>
-                ) : (
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">
-                    В этой карточке иридиевых артикулов нет. Как выглядят коробки NGK и Denso — во вкладке
-                    «Виды» в разделе «Обучение».
-                  </p>
-                )}
-              </div>
-
-              <div className="spec-block">
-                <span className="spec-block-title">Геометрия и зазор</span>
-                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {threadSpecs.map((row) => (
-                    <Field key={row.label} label={row.label} value={row.value} />
-                  ))}
-                </div>
-              </div>
-
-              <div className="spec-block">
-                <span className="spec-block-title">Интервалы замены</span>
-                <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  <Field label="Штатный режим" value={car.intervalNormal} />
-                  <Field label="ХМАО, −40 °C" value={car.intervalWinter} />
-                </div>
-              </div>
+              <p className="text-[12px] leading-relaxed text-[color:var(--text-muted)]">
+                Устройство свечи, признаки износа и проверка коробок по артикулу — в разделе «Обучение».
+              </p>
             </>
           )}
 
@@ -607,32 +658,34 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
                 </p>
               </div>
 
-              {kits.map((kit, i) => (
-                <div key={kit.id} className="spec-block">
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="text-[13px] font-bold text-[color:var(--text-primary)]">{kit.title}</div>
-                      <div className="mt-0.5 font-sans text-[11px] uppercase tracking-wider text-[color:var(--text-muted)]">{kit.note}</div>
+              <div className="kits-grid">
+                {kits.map((kit, i) => (
+                  <div key={kit.id} className="spec-block flex flex-col">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="text-[13px] font-bold text-[color:var(--text-primary)]">{kit.title}</div>
+                        <div className="mt-0.5 font-sans text-[11px] uppercase tracking-wider text-[color:var(--text-muted)]">{kit.note}</div>
+                      </div>
+                      <span className="kit-num">{i + 1}</span>
                     </div>
-                    <span className="kit-num">{i + 1}</span>
+                    <ul className="mt-2 space-y-1">
+                      {kit.items.map((item) => (
+                        <li key={item} className="flex items-start gap-2 text-[13px] text-[color:var(--text-secondary)]">
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <button
+                      type="button"
+                      onClick={() => copy(`${kit.title}\n${kit.items.join('\n')}`, 'Комплект')}
+                      className="mt-auto flex items-center gap-1 pt-3 text-[12px] font-semibold text-amberGold-500 cursor-pointer"
+                    >
+                      <Copy className="h-3 w-3" /> Скопировать состав
+                    </button>
                   </div>
-                  <ul className="mt-2 space-y-1">
-                    {kit.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2 text-[13px] text-[color:var(--text-secondary)]">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <button
-                    type="button"
-                    onClick={() => copy(`${kit.title}\n${kit.items.join('\n')}`, 'Комплект')}
-                    className="mt-2 flex items-center gap-1 text-[12px] font-semibold text-amberGold-500 cursor-pointer"
-                  >
-                    <Copy className="h-3 w-3" /> Скопировать состав
-                  </button>
-                </div>
-              ))}
+                ))}
+              </div>
             </>
           )}
         </div>

@@ -1,6 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useMemo, useRef } from 'react';
 import { X, Scale, Trash2, Flame, Settings, Wind, Snowflake, CheckCircle2, AlertCircle, Copy } from 'lucide-react';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
+import useDialogFocus from '../hooks/useDialogFocus';
+import { formatCarTitle } from '../utils/smartSearch';
 
 const ROWS = [
   { label: 'Годы выпуска', key: 'years' },
@@ -16,6 +18,21 @@ const ROWS = [
   { label: 'Дворники', key: 'wipers', icon: Wind },
 ];
 
+function DiffBadge({ diff }) {
+  return (
+    <span
+      className={`inline-flex w-fit items-center gap-1 rounded border px-1.5 py-0.5 font-sans text-[11px] font-bold uppercase tracking-wider ${
+        diff
+          ? 'border-amberGold-500/30 bg-amberGold-500/12 text-amberGold-400'
+          : 'border-emerald-500/25 bg-emerald-500/10 text-emerald-400'
+      }`}
+    >
+      {diff ? <AlertCircle className="h-2.5 w-2.5" /> : <CheckCircle2 className="h-2.5 w-2.5" />}
+      {diff ? 'Различается' : 'Совпадает'}
+    </span>
+  );
+}
+
 export default function CompareDrawer({
   isOpen,
   onClose,
@@ -28,69 +45,53 @@ export default function CompareDrawer({
   useBodyScrollLock(isOpen);
   const panelRef = useRef(null);
 
-  // Esc закрывает сравнение, Tab не выходит за пределы панели.
-  useEffect(() => {
-    if (!isOpen) return undefined;
-    const focusables = () => {
-      const root = panelRef.current;
-      if (!root) return [];
-      return Array.from(
-        root.querySelectorAll(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        )
-      ).filter((el) => el.offsetParent !== null);
-    };
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        onClose?.();
-        return;
+  // Esc закрывает сравнение, Tab не выходит за пределы панели, фокус
+  // возвращается на кнопку, которая открыла сравнение.
+  useDialogFocus(isOpen, panelRef, onClose);
+
+  // Отличия считаются один раз на изменение списка, а не 22 раза за рендер
+  // (по строке на каждую из двух раскладок — телефон и десктоп).
+  // Хуки обязаны вызываться до раннего return: иначе при первом открытии
+  // панели React увидит больше хуков, чем в закрытом состоянии.
+  const differences = useMemo(() => {
+    const map = {};
+    for (const row of ROWS) {
+      if (compareList.length < 2) {
+        map[row.key] = false;
+        continue;
       }
-      if (e.key !== 'Tab') return;
-      const list = focusables();
-      if (list.length === 0) return;
-      const first = list[0];
-      const last = list[list.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    const timer = window.setTimeout(() => focusables()[0]?.focus(), 40);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      window.clearTimeout(timer);
-    };
-  }, [isOpen, onClose]);
+      const first = (compareList[0][row.key] || '').trim().toLowerCase();
+      map[row.key] = compareList.some((c) => (c[row.key] || '').trim().toLowerCase() !== first);
+    }
+    return map;
+  }, [compareList]);
+
+  const gridStyle = useMemo(
+    () => ({
+      gridTemplateColumns: `minmax(140px, 1.05fr) repeat(${Math.max(compareList.length, 1)}, minmax(0, 1fr))`,
+    }),
+    [compareList.length],
+  );
 
   if (!isOpen) return null;
 
-  const differs = (key) => {
-    if (compareList.length < 2) return false;
-    const first = (compareList[0][key] || '').trim().toLowerCase();
-    return compareList.some((c) => (c[key] || '').trim().toLowerCase() !== first);
-  };
-
-  const gridStyle = {
-    gridTemplateColumns: `minmax(140px, 1.05fr) repeat(${Math.max(compareList.length, 1)}, minmax(0, 1fr))`,
-  };
+  const differs = (key) => differences[key] === true;
 
   const copyAll = () => {
     if (!onCopyText || compareList.length === 0) return;
-    const header = ['Параметр', ...compareList.map((c) => `${c.brand} ${c.model} (${c.years})`)].join(' | ');
+    const header = ['Параметр', ...compareList.map((c) => `${c.brand} ${formatCarTitle(c)} (${c.years})`)].join(' | ');
     const body = ROWS.map((row) => [row.label, ...compareList.map((c) => c[row.key] || '—')].join(' | '));
     onCopyText([header, ...body, '— NV86 AutoMix'].join('\n'), 'Сравнение скопировано');
   };
 
+  // Без backdrop-blur: размытие всего вьюпорта поверх длинной таблицы
+  // сравнения — самый дорогой слой при открытии и переключении списка.
+  // Плотный затемняющий фон даёт тот же фокус почти бесплатно.
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/78 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="compare-title">
       <div className="ui-fade absolute inset-0" onClick={onClose} aria-hidden="true" />
 
-      <div ref={panelRef} className="sheet-panel relative z-10 w-full max-w-6xl">
+      <div ref={panelRef} tabIndex={-1} className="sheet-panel relative z-10 w-full max-w-6xl focus:outline-none">
         <div className="sheet-head">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3">
@@ -99,7 +100,7 @@ export default function CompareDrawer({
               </span>
               <div>
                 <h2 id="compare-title" className="sheet-title !mt-0">Сравнение · {compareList.length} из 3</h2>
-                <p className="mt-1 text-xs text-[color:var(--text-muted)]">
+                <p className="mt-1 hidden text-xs text-[color:var(--text-muted)] sm:block">
                   Различия выделены. Нажмите на авто, чтобы открыть техкарту.
                 </p>
               </div>
@@ -139,7 +140,86 @@ export default function CompareDrawer({
               </p>
             </div>
           ) : (
-            <div className="min-w-[720px] space-y-3">
+            <>
+              {/* Телефон: колонки физически не помещаются, поэтому параметр
+                  показывается блоком, а значения — строками «№ авто → значение».
+                  Горизонтального скролла больше нет. */}
+              <div className="space-y-3 md:hidden">
+                <div className="rounded-xl border border-[color:var(--border-card)] bg-[color:var(--bg-input)]/60 p-3">
+                  <div className="font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-[color:var(--text-muted)]">
+                    Сравниваем
+                  </div>
+                  <ol className="mt-2 space-y-2">
+                    {compareList.map((c, i) => (
+                      <li key={c.id}>
+                        <button
+                          type="button"
+                          onClick={() => onSelectCar?.(c)}
+                          className="flex w-full items-start gap-2 rounded-lg p-1 text-left transition-colors hover:bg-[color:var(--bg-card-hover)] cursor-pointer"
+                        >
+                          <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border border-amberGold-500/30 bg-amberGold-500/12 font-sans text-[11px] font-bold text-amberGold-500">
+                            {i + 1}
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block font-sans text-[10.5px] font-bold uppercase tracking-[0.1em] text-amberGold-500">
+                              {c.brand}
+                            </span>
+                            <span className="block text-[13px] font-bold leading-snug text-[color:var(--text-primary)]">
+                              {formatCarTitle(c)}
+                            </span>
+                            <span className="mt-0.5 block font-sans text-[11.5px] text-[color:var(--text-muted)]">
+                              {c.engine}
+                            </span>
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                {ROWS.map((row) => {
+                  const diff = differs(row.key);
+                  const Icon = row.icon;
+                  return (
+                    <div
+                      key={row.key}
+                      className={`rounded-xl border p-2.5 ${
+                        diff
+                          ? 'border-amberGold-500/30 bg-amberGold-500/[0.07]'
+                          : 'border-[color:var(--border-card)] bg-[color:var(--bg-input)]/60'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-1.5 text-[13px] font-bold text-[color:var(--text-primary)]">
+                          {Icon && <Icon className="h-3.5 w-3.5 shrink-0 text-amberGold-500" />}
+                          {row.label}
+                        </div>
+                        {compareList.length > 1 && <DiffBadge diff={diff} />}
+                      </div>
+
+                      <div className="mt-1.5 space-y-1">
+                        {compareList.map((c, i) => (
+                          <div
+                            key={c.id}
+                            className="flex items-start gap-1.5 rounded-lg bg-[color:var(--bg-card)]/70 px-2 py-1.5"
+                          >
+                            <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded bg-amberGold-500/12 font-sans text-[10px] font-bold text-amberGold-500">
+                              {i + 1}
+                            </span>
+                            <span className="break-words font-sans text-[12.5px] leading-relaxed text-[color:var(--text-secondary)]">
+                              {c[row.key] || '—'}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Планшет / десктоп: прежняя сетка, но 640px вместо 720px —
+                  на 768px она уже помещается в шит без горизонтального скролла. */}
+              <div className="hidden min-w-[640px] space-y-3 md:block">
               <div className="grid items-stretch gap-2.5 pb-2" style={gridStyle}>
                 <div className="flex items-end pb-1 font-sans text-[11px] uppercase tracking-[0.1em] text-[color:var(--text-muted)]">
                   Параметр
@@ -163,7 +243,7 @@ export default function CompareDrawer({
                       <X className="h-3.5 w-3.5" />
                     </button>
                     <span className="font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-amberGold-500">{c.brand}</span>
-                    <h4 className="mt-0.5 text-[13px] font-bold leading-tight text-[color:var(--text-primary)]">{c.model}</h4>
+                    <h4 className="mt-0.5 text-[13px] font-bold leading-tight text-[color:var(--text-primary)]">{formatCarTitle(c)}</h4>
                     <span className="mt-1 block truncate font-sans text-[11.5px] text-[color:var(--text-muted)]">{c.engine}</span>
                   </div>
                 ))}
@@ -187,18 +267,7 @@ export default function CompareDrawer({
                         {Icon && <Icon className="h-3.5 w-3.5 shrink-0 text-amberGold-500" />}
                         {row.label}
                       </div>
-                      {compareList.length > 1 && (
-                        <span
-                          className={`inline-flex w-fit items-center gap-1 rounded border px-1.5 py-0.5 font-sans text-[11px] font-bold uppercase tracking-wider ${
-                            diff
-                              ? 'border-amberGold-500/30 bg-amberGold-500/12 text-amberGold-400'
-                              : 'border-emerald-500/25 bg-emerald-500/10 text-emerald-400'
-                          }`}
-                        >
-                          {diff ? <AlertCircle className="h-2.5 w-2.5" /> : <CheckCircle2 className="h-2.5 w-2.5" />}
-                          {diff ? 'Различается' : 'Совпадает'}
-                        </span>
-                      )}
+                      {compareList.length > 1 && <DiffBadge diff={diff} />}
                     </div>
 
                     {compareList.map((c) => (
@@ -212,7 +281,8 @@ export default function CompareDrawer({
                   </div>
                 );
               })}
-            </div>
+              </div>
+            </>
           )}
         </div>
 

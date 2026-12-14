@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { X, Flame, Ruler, CalendarClock, Snowflake, AlertTriangle, Wrench, Check, Copy, Layers } from 'lucide-react';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
+import useDialogFocus from '../hooks/useDialogFocus';
 import LiquidTabs from './LiquidTabs';
 
 const TABS = [
@@ -93,21 +94,19 @@ function ElectrodeDiagram({ type }) {
 
 export default function SparkPlugGuideModal({ isOpen, onClose }) {
   const [tab, setTab] = useState('basics');
+  const panelRef = useRef(null);
   useBodyScrollLock(isOpen);
+  // Esc, ловушка Tab и возврат фокуса на кнопку «Обучение».
+  useDialogFocus(isOpen, panelRef, onClose);
 
   useEffect(() => {
-    if (!isOpen) return;
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose?.();
-    };
-    window.addEventListener('keydown', onKey);
+    if (!isOpen) return undefined;
     // Пока открыто обучение, фоновая подсветка не тратит кадры на blur.
     document.documentElement.classList.add('guide-open');
     return () => {
-      window.removeEventListener('keydown', onKey);
       document.documentElement.classList.remove('guide-open');
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -115,7 +114,12 @@ export default function SparkPlugGuideModal({ isOpen, onClose }) {
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="guide-title">
       <div className="ui-fade absolute inset-0 bg-[#07090c]/88" onClick={onClose} />
 
-      <div className="sheet-panel relative z-10 w-full max-w-3xl" onClick={(e) => e.stopPropagation()}>
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="sheet-panel relative z-10 w-full max-w-3xl focus:outline-none"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="sheet-head">
           <div className="flex items-start justify-between gap-3">
             <div>

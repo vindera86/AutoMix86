@@ -158,7 +158,7 @@ export default function Header({
               type="button"
               onClick={() => setWinterMode((prev) => !prev)}
               aria-pressed={winterMode}
-              className={`hidden items-center gap-1.5 rounded-xl border px-2.5 py-1.5 font-sans text-[12px] font-bold tracking-wide transition-all cursor-pointer sm:flex ${
+              className={`hidden items-center gap-1.5 rounded-xl border px-2.5 py-1.5 font-sans text-[12px] font-bold tracking-wide transition-colors cursor-pointer sm:flex ${
                 winterMode
                   ? 'border-frost-400/50 bg-frost-500/14 text-frost-300 shadow-[0_0_18px_-8px_rgba(89,184,213,0.9)]'
                   : 'border-[color:var(--border-color)] text-steel-400 hover:text-[color:var(--text-primary)]'
@@ -261,7 +261,7 @@ export default function Header({
                   >
                     <Icon className="h-4 w-4 text-amberGold-500" />
                     <span className="flex-1">{item.label}</span>
-                    <ChevronRight className="h-4 w-4 text-steel-500" />
+                    <ChevronRight className="h-4 w-4 text-[color:var(--text-muted)]" />
                   </button>
                 );
               })}

@@ -693,7 +693,7 @@ export default function App() {
               <div className="flex flex-col items-center justify-center gap-2 py-4">
                 <button
                   onClick={handleLoadMore}
-                  className="btn-shine px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-amberGold-500 hover:text-slate-950 text-white border border-white/15 hover:border-amberGold-400 shadow-lg transition-all cursor-pointer"
+                  className="btn-shine px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-amberGold-500 hover:text-slate-950 text-white border border-white/15 hover:border-amberGold-400 shadow-lg transition-colors cursor-pointer"
                 >
                   Показать еще ({filteredCars.length - visibleCount} осталось)
                 </button>

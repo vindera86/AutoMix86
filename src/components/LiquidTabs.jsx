@@ -117,7 +117,11 @@ export default function LiquidTabs({
               e.stopPropagation();
               onChange?.(item.id);
             }}
-            onKeyDown={(e) => e.stopPropagation()}
+            onKeyDown={(e) => {
+              // Стрелки/Enter обслуживают сами вкладки, а Esc должен дойти до
+              // диалога: внутри модалок он закрывает окно.
+              if (e.key !== 'Escape') e.stopPropagation();
+            }}
             className={`liquid-tab ${active ? 'is-active' : ''}`}
             title={item.title || item.label}
           >

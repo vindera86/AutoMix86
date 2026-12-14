@@ -25,7 +25,9 @@
   --border-card: #222b36;
   --text-primary: #f2f4f7;
   --text-secondary: #a3adb8;
-  --text-muted: #697582;
+  /* 4.63:1 на самом светлом «стеклянном» фоне (--bg-card-hover), 5.34:1 на
+     карточке: мелкие подписи проходят WCAG AA. */
+  --text-muted: #8593a1;
   --accent: #f07832;
   --accent-hover: #ff914d;
   --cold: #59b8d5;
@@ -344,7 +346,7 @@ html.light .nav-link:hover {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
   box-shadow: 0 14px 30px -26px var(--glass-shadow);
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+  transition: border-color 0.22s ease, transform 0.22s ease;
   content-visibility: auto;
   /* Высота близка к реальной: иначе браузер пересчитывал длину страницы
      и ползунок прыгал при быстрой прокрутке. */
@@ -845,10 +847,13 @@ html.light .liquid--ghost .liquid-pill {
   box-shadow:
     inset 0 1px 0 var(--glass-highlight),
     0 18px 36px -30px var(--glass-shadow);
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+  /* box-shadow не анимируем: его перерисовка на каждом кадре hover
+     заметно дороже, чем сдвиг/подсветка рамки. */
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease;
 }
 .car-card:hover {
   transform: translateY(-3px);
+  will-change: transform;
   border-color: rgba(240, 120, 50, 0.5);
   box-shadow:
     inset 0 1px 0 var(--glass-highlight),
@@ -885,26 +890,46 @@ html.light .liquid--ghost .liquid-pill {
   height: 100%;
   object-fit: cover;
   transform: scale(1.04);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  /* Только transform: filter здесь не меняется, поэтому его transition
+     лишь заставлял браузер держать лишний перерисовываемый слой. */
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   filter: saturate(1.02) contrast(1.03);
 }
 .car-card:hover .car-media img {
   transform: scale(1.08);
+  will-change: transform;
 }
 .car-media.is-render img {
+  position: relative;
+  z-index: 1;
   object-fit: contain;
   object-position: 50% 44%;
   padding: 12px 18px 26px;
   transform: none;
-  filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.5));
+}
+/* Тень под вырезанным авто: мягкий эллипс вместо filter: drop-shadow.
+   Drop-shadow пересчитывался по контуру картинки на каждом кадре hover. */
+.car-media.is-render::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 18%;
+  right: 18%;
+  bottom: 10%;
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.52), transparent 72%);
+  pointer-events: none;
 }
 .car-card:hover .car-media.is-render img {
   transform: translateY(-2px) scale(1.02);
+  will-change: transform;
 }
 .car-media::after {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(180deg, rgba(9, 12, 16, 0.34) 0%, transparent 32%, rgba(9, 12, 16, 0.12) 62%, rgba(9, 12, 16, 0.62) 100%);
   pointer-events: none;
 }
@@ -1144,7 +1169,7 @@ html.light .liquid--ghost .liquid-pill {
   display: flex;
   flex-direction: column;
   height: auto;
-  max-height: 92vh;
+  max-height: 94vh;
   overflow: hidden;
   border-radius: 22px;
   background: var(--bg-panel);
@@ -1154,11 +1179,63 @@ html.light .liquid--ghost .liquid-pill {
 .sheet-head {
   position: relative;
   flex: none;
-  padding: 16px 18px 14px;
+  padding: 18px 20px 15px;
   border-bottom: 1px solid var(--border-card);
   background:
     radial-gradient(120% 140% at 0% 0%, rgba(240, 120, 50, 0.14), transparent 58%),
     var(--bg-panel);
+}
+.sheet-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.sheet-head-aside {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.sheet-car {
+  width: 224px;
+  height: 92px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border-card);
+  background: radial-gradient(120% 120% at 50% 15%, #243141, #11161d 72%);
+}
+.sheet-car img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 7px 9px;
+  object-fit: contain;
+}
+.sheet-car.is-photo img {
+  padding: 0;
+  object-fit: cover;
+}
+.sheet-quickfacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.sheet-quickfacts b {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.sheet-quickfacts-k {
+  margin-right: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 .sheet-title {
   margin: 6px 0 0;
@@ -1210,6 +1287,133 @@ html.light .liquid--ghost .liquid-pill {
   text-transform: uppercase;
   color: var(--text-muted);
 }
+.consumables-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.consumable-tile {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-input);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.consumable-tile:hover {
+  border-color: rgba(240, 120, 50, 0.45);
+  background: var(--bg-card);
+}
+.consumable-tile.is-active {
+  border-color: rgba(240, 120, 50, 0.6);
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(240, 120, 50, 0.16), transparent 62%),
+    var(--bg-card);
+}
+.consumable-tile-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.consumable-tile-value {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+.consumable-tile-status {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.consumable-tile-status.is-exact {
+  color: #34d399;
+}
+.consumable-tile-status.is-vin {
+  color: var(--cold);
+}
+
+/* Комплекты ТО: карточки в сетку, чтобы блоки не растягивались на всю ширину. */
+.kits-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@media (min-width: 760px) {
+  .kits-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .sheet-body {
+    padding: 16px 18px 20px;
+  }
+}
+@media (max-width: 899px) {
+  .sheet-head-aside {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .sheet-car {
+    display: none;
+  }
+  .consumables-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .sheet-head {
+    padding: 14px 14px 12px;
+  }
+  .sheet-head-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .sheet-head-aside {
+    order: -1;
+    width: 100%;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .sheet-head-copy {
+    flex: 1 1 100%;
+  }
+  .sheet-quickfacts {
+    gap: 3px 12px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 520px) {
+  .consumable-tile {
+    padding: 9px 9px;
+  }
+  .consumable-tile-value {
+    font-size: 12px;
+    -webkit-line-clamp: 3;
+  }
+}
+@media (max-width: 360px) {
+  .consumables-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .article-pill {
   display: inline-flex;
   align-items: center;
@@ -1655,8 +1859,10 @@ table th {
 }
 
 @media (max-width: 640px) {
+  /* Замеренная высота мобильной карточки — 639–656px: placeholder совпадает
+     с реальной, поэтому подгрузка новых карточек не дёргает scroll. */
   .car-card {
-    contain-intrinsic-size: auto 660px;
+    contain-intrinsic-size: auto 650px;
   }
 }
 
