@@ -40,6 +40,8 @@ export default function Header({
   setViewMode,
   compareList,
   setIsCompareOpen,
+  garageCount = 0,
+  setIsGarageOpen,
   onOpenGuide,
   theme,
   onToggleTheme,
@@ -188,6 +190,25 @@ export default function Header({
 
             <button
               type="button"
+              onClick={() => setIsGarageOpen(true)}
+              className={`hidden items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer sm:flex ${
+                garageCount > 0
+                  ? 'border-amberGold-500/60 bg-amberGold-500 text-[#14181d]'
+                  : 'border-[color:var(--border-color)] text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)]'
+              }`}
+              title="Мой гараж"
+            >
+              <Car className="h-3.5 w-3.5" />
+              <span className="hidden md:inline">Гараж</span>
+              {garageCount > 0 && (
+                <span className="rounded-full bg-[#14181d] px-1.5 font-sans text-[11px] font-bold text-amberGold-400">
+                  {garageCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={() => setIsCompareOpen(true)}
               className={`hidden items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer sm:flex ${
                 compareList.length > 0
@@ -301,6 +322,21 @@ export default function Header({
                 <span className="text-xs font-semibold text-[color:var(--text-primary)]">Тема</span>
                 <ThemeToggle theme={theme} onToggle={toggleTheme} />
               </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setIsGarageOpen(true);
+                }}
+                className="flex w-full items-center justify-between rounded-xl border border-[color:var(--border-color)] px-3 py-2.5 text-xs font-semibold text-[color:var(--text-primary)] cursor-pointer"
+              >
+                <span className="flex items-center gap-2">
+                  <Car className="h-4 w-4 text-amberGold-500" />
+                  Мой гараж
+                </span>
+                <span className="font-sans text-[11px] text-steel-400">{garageCount}</span>
+              </button>
 
               <button
                 type="button"

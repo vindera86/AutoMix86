@@ -16,6 +16,7 @@ import Hero from './components/Hero';
 import FilterBar from './components/FilterBar';
 import CarCard from './components/CarCard';
 import CompareDrawer from './components/CompareDrawer';
+import GarageDrawer from './components/GarageDrawer';
 import TableView from './components/TableView';
 import Footer from './components/Footer';
 import Toast from './components/Toast';
@@ -36,6 +37,7 @@ import {
 import { scoreCarMatch } from './utils/smartSearch';
 import { getPartInfo } from './utils/parts';
 import { scrollToSection } from './utils/scrollToSection';
+import useGarage from './hooks/useGarage';
 
 // The detail modal + blueprint diagrams are by far the heaviest part of the app
 // and are only needed once a card is opened, so they load in their own chunk.
@@ -141,6 +143,8 @@ export default function App() {
   const [compareList, setCompareList] = useState([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
+  const [isGarageOpen, setIsGarageOpen] = useState(false);
+  const { garageIds, isInGarage, toggleGarage, removeFromGarage, clearGarage } = useGarage();
   const [sortConfig, setSortConfig] = useState({ key: null, dir: 'asc' });
   const [vinInfo, setVinInfo] = useState(null);
   const [vinLoading, setVinLoading] = useState(false);
@@ -518,6 +522,31 @@ export default function App() {
     showToast('Список сравнения очищен');
   };
 
+  const garageCars = useMemo(
+    () =>
+      garageIds
+        .map((id) => carsData.find((car) => String(car.id) === String(id)))
+        .filter(Boolean),
+    [garageIds, carsData]
+  );
+
+  const handleToggleGarage = useCallback((car) => {
+    const inGarage = isInGarage(car.id);
+    toggleGarage(car);
+    showToast(inGarage ? `Убрано из гаража: ${car.model}` : `В гараже: ${car.model}`);
+  }, [isInGarage, toggleGarage, showToast]);
+
+  const handleRemoveFromGarage = useCallback((id) => {
+    const car = carsData.find((item) => String(item.id) === String(id));
+    removeFromGarage(id);
+    if (car) showToast(`Убрано из гаража: ${car.model}`);
+  }, [carsData, removeFromGarage, showToast]);
+
+  const handleClearGarage = useCallback(() => {
+    clearGarage();
+    showToast('Гараж очищен');
+  }, [clearGarage, showToast]);
+
   const hasActiveFilters = Boolean(
     selectedBrand || selectedFamily || selectedEngine || selectedYear || searchQuery || activeQuickFilter !== 'all' || activePart
   );
@@ -545,6 +574,8 @@ export default function App() {
         onToggleTheme={toggleTheme}
         winterMode={winterMode}
         setWinterMode={setWinterMode}
+        garageCount={garageIds.length}
+        setIsGarageOpen={setIsGarageOpen}
         totalCars={carsData.length}
         filteredCount={filteredCars.length}
       />
@@ -679,6 +710,8 @@ export default function App() {
                     onSelectCar={handleSelectCar}
                     onToggleCompare={handleToggleCompare}
                     isCompared={comparedIds.has(car.id)}
+                    onToggleGarage={handleToggleGarage}
+                    isInGarage={isInGarage(car.id)}
                     winterMode={winterMode}
                     preferredTab={preferredCardTab}
                     searchQuery={isVinSearch ? '' : deferredQuery}
@@ -747,6 +780,8 @@ export default function App() {
           onClose={() => setSelectedCar(null)}
           onCopyText={copyToClipboard}
           winterMode={winterMode}
+          onToggleGarage={handleToggleGarage}
+          isInGarage={selectedCar ? isInGarage(selectedCar.id) : false}
         />
         <SparkPlugGuideModal
           isOpen={isGuideOpen}
@@ -764,6 +799,20 @@ export default function App() {
         onSelectCar={(car) => {
           setIsCompareOpen(false);
           setSelectedCar(car);
+        }}
+        onCopyText={copyToClipboard}
+      />
+
+      {/* «Мой гараж»: сохранённые авто из localStorage */}
+      <GarageDrawer
+        isOpen={isGarageOpen}
+        onClose={() => setIsGarageOpen(false)}
+        cars={garageCars}
+        onRemove={handleRemoveFromGarage}
+        onClear={handleClearGarage}
+        onSelectCar={(car) => {
+          setIsGarageOpen(false);
+          handleSelectCar(car, 'plugs');
         }}
         onCopyText={copyToClipboard}
       />

@@ -17,6 +17,7 @@ import {
   FileSearch,
   ShieldCheck,
   Printer,
+  Bookmark,
 } from 'lucide-react';
 import { detectMountType } from './WiperMountIcons';
 import { TimingBeltDiagram, PolyVRibDiagram, ClassicVBeltDiagram, ChainDiagram } from './BeltDiagrams';
@@ -202,7 +203,15 @@ function ConsumableTile({ group, info, active, onClick }) {
   );
 }
 
-export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onCopyText, winterMode }) {
+export default function CarDetailModal({
+  car,
+  initialTab = 'plugs',
+  onClose,
+  onCopyText,
+  winterMode,
+  onToggleGarage,
+  isInGarage = false,
+}) {
   const dialogRef = useRef(null);
   const bodyRef = useRef(null);
   const [tab, setTab] = useState(TAB_MAP[initialTab] || 'plugs');
@@ -338,6 +347,21 @@ export default function CarDetailModal({ car, initialTab = 'plugs', onClose, onC
 
             <div className="sheet-head-aside">
               <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => onToggleGarage?.(car)}
+                  aria-pressed={isInGarage}
+                  className={`flex h-9 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                    isInGarage
+                      ? 'border-amberGold-500/60 bg-amberGold-500 text-[#14181d]'
+                      : 'border-[color:var(--border-color)] text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)]'
+                  }`}
+                  title={isInGarage ? 'Убрать из гаража' : 'Добавить в гараж'}
+                  aria-label={isInGarage ? 'Убрать из гаража' : 'Добавить в гараж'}
+                >
+                  <Bookmark className="h-3.5 w-3.5" fill={isInGarage ? 'currentColor' : 'none'} />
+                  <span className="hidden md:inline">{isInGarage ? 'В гараже' : 'В гараж'}</span>
+                </button>
                 <button
                   type="button"
                   onClick={copyForClient}

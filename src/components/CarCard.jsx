@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Copy, ChevronRight, Snowflake, Wrench, Scale, Flame, Settings, Wind } from 'lucide-react';
+import { Copy, ChevronRight, Snowflake, Wrench, Scale, Bookmark, Flame, Settings, Wind } from 'lucide-react';
 import LiquidTabs from './LiquidTabs';
 import { highlightMatch } from '../utils/highlightMatch';
 import { getCarImage } from '../utils/carImages';
@@ -54,6 +54,8 @@ export default React.memo(function CarCard({
   onSelectCar,
   onToggleCompare,
   isCompared,
+  onToggleGarage,
+  isInGarage = false,
   winterMode,
   searchQuery = '',
   onCopyText,
@@ -133,6 +135,20 @@ export default React.memo(function CarCard({
           title={isCompared ? 'Убрать из сравнения' : 'Добавить к сравнению'}
         >
           <Scale className="h-4 w-4" />
+        </button>
+
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleGarage?.(car);
+          }}
+          aria-label={isInGarage ? 'Убрать из гаража' : 'Добавить в гараж'}
+          aria-pressed={isInGarage}
+          className={`car-garage ${isInGarage ? 'is-on' : ''}`}
+          title={isInGarage ? 'Убрать из гаража' : 'Добавить в гараж'}
+        >
+          <Bookmark className="h-4 w-4" fill={isInGarage ? 'currentColor' : 'none'} />
         </button>
       </div>
 
