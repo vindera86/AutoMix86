@@ -71,7 +71,7 @@ const LADA_FAMILIES = [
   { family: /^Lada Azimut$/i, rules: [[/.*/, 'azimut']] },
 ];
 
-const VAN_RE = /(газель|соболь|профи|фургон|транзит|transit|boxer|jumper|дукато|ducato|спринтер|sprinter|буханка|2206|3741|фермер|fermer)/i;
+const VAN_RE = /(газель|соболь|профи|фургон|транзит|transit|boxer|jumper|дукато|ducato|спринтер|sprinter|буханка|2206|3741|фермер|fermer|hiace)/i;
 const SUV_RE = /(niva|нива|patriot|патриот|4x4|suv|кросс|cross|tiggo|rav4|duster|дастер|kaptur|captur|creta|sportage|tucson|x-?trail|prado|land\s*cruiser|jolion|dargo|monjaro|vester|archana|h3|sorento|santa\s*fe|vitara|s-cross|xray)/i;
 const HATCH_RE = /(2113|2114|2115|хэтч|hatch|kalina|калина|granta|гранта|picanto|rio|солярис|solaris|i20|i30|polo|getz|матиз|matiz|ока)/i;
 
