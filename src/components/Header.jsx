@@ -122,6 +122,7 @@ export default function Header({
     [onOpenGuide, goTo]
   );
 
+  const hasSaved = garageCount > 0 || compareList.length > 0;
   return (
     <>
       <header className="site-header sticky top-0 z-40 w-full border-b border-[color:var(--border-color)]">
@@ -163,7 +164,7 @@ export default function Header({
               className={`hidden items-center gap-1.5 rounded-xl border px-2.5 py-1.5 font-sans text-[12px] font-bold tracking-wide transition-colors cursor-pointer sm:flex ${
                 winterMode
                   ? 'border-frost-400/50 bg-frost-500/14 text-frost-300 shadow-[0_0_18px_-8px_rgba(89,184,213,0.9)]'
-                  : 'border-[color:var(--border-color)] text-steel-400 hover:text-[color:var(--text-primary)]'
+                  : 'border-transparent text-steel-400 hover:bg-[color:var(--bg-card-hover)] hover:text-[color:var(--text-primary)]'
               }`}
               title={
                 winterMode
@@ -180,7 +181,7 @@ export default function Header({
             <button
               type="button"
               onClick={() => setViewMode(viewMode === 'grid' ? 'table' : 'grid')}
-              className="hidden h-9 w-9 place-items-center rounded-xl border border-[color:var(--border-color)] text-[color:var(--text-secondary)] transition-colors hover:text-[color:var(--text-primary)] lg:grid cursor-pointer"
+              className="hidden h-9 w-9 place-items-center rounded-xl border border-transparent text-[color:var(--text-secondary)] transition-colors hover:bg-[color:var(--bg-card-hover)] hover:text-[color:var(--text-primary)] lg:grid cursor-pointer"
               title={viewMode === 'grid' ? 'Показать таблицей' : 'Показать карточками'}
               aria-label={viewMode === 'grid' ? 'Показать таблицей' : 'Показать карточками'}
               aria-pressed={viewMode === 'table'}
@@ -229,9 +230,17 @@ export default function Header({
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               className="flex items-center gap-1.5 rounded-xl border border-[color:var(--border-color)] px-3 py-1.5 text-xs font-semibold text-[color:var(--text-secondary)] transition-colors hover:text-[color:var(--text-primary)] xl:hidden cursor-pointer"
-              aria-label="Открыть меню"
+              aria-label={hasSaved ? `Открыть меню (гараж: ${garageCount}, сравнение: ${compareList.length})` : 'Открыть меню'}
             >
-              <Menu className="h-4 w-4" />
+              <span className="relative">
+                <Menu className="h-4 w-4" />
+                {hasSaved && (
+                  <span
+                    className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-amberGold-500"
+                    aria-hidden="true"
+                  />
+                )}
+              </span>
               <span className="hidden sm:inline">Меню</span>
             </button>
           </div>
@@ -240,7 +249,7 @@ export default function Header({
 
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 xl:hidden">
-          <div onClick={() => setMobileMenuOpen(false)} className="ui-fade absolute inset-0 bg-black/70 backdrop-blur-sm" />
+          <div onClick={() => setMobileMenuOpen(false)} className="ui-fade absolute inset-0 bg-black/70" />
 
           <aside className="ui-drawer absolute inset-y-0 right-0 flex w-[86vw] max-w-sm flex-col border-l border-[color:var(--border-color)] bg-[color:var(--bg-panel)]">
             <div className="flex items-center justify-between border-b border-[color:var(--border-color)] px-4 py-4">

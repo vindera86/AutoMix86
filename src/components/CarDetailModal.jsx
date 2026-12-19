@@ -47,7 +47,7 @@ const TABS = [
   { id: 'plugs', label: 'Свечи', icon: Flame },
   { id: 'timing', label: 'ГРМ', icon: Settings },
   { id: 'drive', label: 'Ремни и ролики', icon: Wrench },
-  { id: 'ignition', label: 'Катушки и провода', icon: Zap },
+  { id: 'ignition', label: 'Зажигание', icon: Zap },
   { id: 'wipers', label: 'Дворники', icon: Wind },
   { id: 'kits', label: 'Комплекты', icon: Package },
 ];
@@ -59,6 +59,7 @@ const TAB_MAP = {
   rollers: 'drive',
   coils: 'ignition',
   wires: 'ignition',
+  modules: 'ignition',
   wipers: 'wipers',
   winter: 'plugs',
   kits: 'kits',
@@ -88,7 +89,7 @@ function Field({ label, value }) {
   if (!value) return null;
   return (
     <div className="flex flex-col gap-0.5">
-      <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.1em] text-[color:var(--text-muted)]">
+      <span className="font-sans text-[11.5px] font-semibold text-[color:var(--text-muted)]">
         {label}
       </span>
       <span className="break-words text-[13.5px] leading-snug text-[color:var(--text-primary)]">{value}</span>
@@ -156,6 +157,7 @@ const GROUP_TAB = {
   rollers: 'drive',
   coils: 'ignition',
   wires: 'ignition',
+  modules: 'ignition',
   wipers: 'wipers',
   kits: 'kits',
 };
@@ -176,19 +178,41 @@ const GROUP_ICONS = {
   rollers: Wrench,
   coils: Zap,
   wires: Cable,
+  modules: Zap,
   wipers: Wind,
   kits: Package,
 };
 
+const PART_STATUS_VIEW = {
+  exact: {
+    label: 'в базе',
+    className: 'border-[color:var(--border-color)] bg-[color:var(--bg-input)] text-[color:var(--text-muted)]',
+  },
+  vin: { label: 'по VIN', className: 'border-frost-400/35 bg-frost-500/10 text-frost-300' },
+  none: {
+    label: 'не применяется',
+    className: 'border-[color:var(--border-color)] bg-transparent text-[color:var(--text-muted)]',
+  },
+};
+
+function PartStatus({ status }) {
+  const view = PART_STATUS_VIEW[status] || PART_STATUS_VIEW.vin;
+  return (
+    <span className={`mt-2 inline-flex w-fit rounded-md border px-2 py-0.5 font-sans text-[11px] font-semibold ${view.className}`}>
+      {view.label}
+    </span>
+  );
+}
+
 function ConsumableTile({ group, info, active, onClick }) {
   const Icon = GROUP_ICONS[group.id] || Wrench;
   const status =
-    info.status === 'exact' ? 'Артикул в базе' : info.status === 'vin' ? 'Подбор по VIN' : 'Не применяется';
+    info.status === 'exact' ? 'В базе' : info.status === 'vin' ? 'Подбор по VIN' : 'Не применяется';
 
   return (
     <button
       type="button"
-      className={`consumable-tile${active ? ' is-active' : ''}`}
+      className={`consumable-tile${active ? ' is-active' : ''}${info.status === 'none' ? ' is-empty' : ''}`}
       onClick={onClick}
       aria-pressed={active}
       title={`${group.label}: ${info.primary || '—'}`}
@@ -251,6 +275,7 @@ export default function CarDetailModal({
     rollers: getPartInfo(car, 'rollers'),
     coils: getPartInfo(car, 'coils'),
     wires: getPartInfo(car, 'wires'),
+    modules: getPartInfo(car, 'modules'),
     wipers: getPartInfo(car, 'wipers'),
   };
   const kits = getKits(car);
@@ -559,7 +584,7 @@ export default function CarDetailModal({
           {tab === 'drive' && (
             <>
               <div className="spec-block spec-block--accent">
-                <span className="spec-block-title">Навесные ремни</span>
+                <span className="spec-block-title">Ремни · ГРМ и навесные</span>
                 <p className="mt-2 break-words font-sans text-[13px] font-semibold leading-relaxed text-[color:var(--text-primary)]">
                   {info.belts.primary}
                 </p>
@@ -576,14 +601,28 @@ export default function CarDetailModal({
                 <div className="spec-block">
                   <span className="spec-block-title">Ролики ГРМ</span>
                   <p className="mt-2 text-[13.5px] font-semibold text-[color:var(--text-primary)]">{info.rollers.primary}</p>
+                  {info.rollers.secondary && (
+                    <p className="mt-1 break-words font-sans text-[12.5px] leading-relaxed text-[color:var(--text-secondary)]">
+                      {info.rollers.secondary}
+                    </p>
+                  )}
                   <p className="mt-1 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">{info.rollers.note}</p>
+                  <PartStatus status={info.rollers.status} />
                 </div>
                 <div className="spec-block">
                   <span className="spec-block-title">Ролики навесного</span>
-                  <p className="mt-2 text-[13.5px] font-semibold text-[color:var(--text-primary)]">Натяжной ролик приводного ремня</p>
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">
-                    Подбирается по артикулу ремня. При свисте на холодную проверьте первым.
+                  <p className="mt-2 text-[13.5px] font-semibold text-[color:var(--text-primary)]">
+                    {info.rollers.accessoryPrimary || 'Натяжной ролик приводного ремня'}
                   </p>
+                  {info.rollers.accessorySecondary && (
+                    <p className="mt-1 break-words font-sans text-[12.5px] leading-relaxed text-[color:var(--text-secondary)]">
+                      {info.rollers.accessorySecondary}
+                    </p>
+                  )}
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">
+                    {info.rollers.accessoryNote}
+                  </p>
+                  <PartStatus status={info.rollers.accessoryStatus} />
                 </div>
               </div>
             </>
@@ -594,22 +633,24 @@ export default function CarDetailModal({
               <div className="guide-callout">
                 <Zap className="mt-0.5 h-4 w-4 shrink-0 text-frost-400" />
                 <div>
-                  Артикул катушек и бронепроводов зависит от комплектации. Ниже — тип узла и двигатель.
-                  Точный номер даст подбор по VIN.
+                  Системы зажигания различаются: где-то стоят индивидуальные катушки, где-то — модуль с
+                  высоковольтными проводами. Ниже — что применяется на этом двигателе.
                 </div>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-3">
                 <div className="spec-block">
                   <span className="spec-block-title">
                     <Zap className="h-3.5 w-3.5 text-amberGold-500" /> Катушки зажигания
                   </span>
                   <p className="mt-2 text-[13px] font-semibold text-[color:var(--text-primary)]">{info.coils.primary}</p>
-                  <p className="mt-1 break-words font-sans text-[12.5px] text-[color:var(--text-secondary)]">{info.coils.secondary}</p>
+                  {info.coils.secondary && (
+                    <p className="mt-1 break-words font-sans text-[12.5px] text-[color:var(--text-secondary)]">
+                      {info.coils.secondary}
+                    </p>
+                  )}
                   <p className="mt-2 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">{info.coils.note}</p>
-                  <span className="mt-2 inline-flex rounded-md border border-frost-400/35 bg-frost-500/10 px-2 py-0.5 font-sans text-[11px] font-bold text-frost-300">
-                    по VIN
-                  </span>
+                  <PartStatus status={info.coils.status} />
                 </div>
 
                 <div className="spec-block">
@@ -617,11 +658,27 @@ export default function CarDetailModal({
                     <Cable className="h-3.5 w-3.5 text-frost-400" /> Бронепровода
                   </span>
                   <p className="mt-2 text-[13px] font-semibold text-[color:var(--text-primary)]">{info.wires.primary}</p>
-                  <p className="mt-1 break-words font-sans text-[12.5px] text-[color:var(--text-secondary)]">{info.wires.secondary}</p>
+                  {info.wires.secondary && (
+                    <p className="mt-1 break-words font-sans text-[12.5px] text-[color:var(--text-secondary)]">
+                      {info.wires.secondary}
+                    </p>
+                  )}
                   <p className="mt-2 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">{info.wires.note}</p>
-                  <span className="mt-2 inline-flex rounded-md border border-frost-400/35 bg-frost-500/10 px-2 py-0.5 font-sans text-[11px] font-bold text-frost-300">
-                    по VIN
+                  <PartStatus status={info.wires.status} />
+                </div>
+
+                <div className="spec-block">
+                  <span className="spec-block-title">
+                    <Zap className="h-3.5 w-3.5 text-amberGold-500" /> Модуль зажигания
                   </span>
+                  <p className="mt-2 text-[13px] font-semibold text-[color:var(--text-primary)]">{info.modules.primary}</p>
+                  {info.modules.secondary && (
+                    <p className="mt-1 break-words font-sans text-[12.5px] text-[color:var(--text-secondary)]">
+                      {info.modules.secondary}
+                    </p>
+                  )}
+                  <p className="mt-2 text-[12.5px] leading-relaxed text-[color:var(--text-muted)]">{info.modules.note}</p>
+                  <PartStatus status={info.modules.status} />
                 </div>
               </div>
 

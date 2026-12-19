@@ -13,6 +13,7 @@ import {
 import { highlightMatch } from '../utils/highlightMatch';
 import { formatCarTitle, getSearchSuggestions, layoutVariant } from '../utils/smartSearch';
 import { scrollToSection } from '../utils/scrollToSection';
+import { PART_GROUPS } from '../utils/parts';
 
 export default function Hero({
   searchQuery,
@@ -106,7 +107,7 @@ export default function Hero({
 
   const stats = [
     { value: totalCars || '—', label: 'конфигураций' },
-    { value: '8', label: 'направлений' },
+    { value: String(PART_GROUPS.length), label: 'направлений' },
     { value: 'VIN', label: 'подбор по номеру' },
     { value: '−40 °C', label: 'климат ХМАО' },
   ];
@@ -117,7 +118,7 @@ export default function Hero({
         <img src="assets/hero/car-hero.webp" alt="" decoding="async" fetchpriority="high" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6 lg:px-8 lg:pb-12 lg:pt-16">
+      <div className="relative mx-auto max-w-7xl px-4 pb-7 pt-7 sm:px-6 sm:pb-8 sm:pt-10 lg:px-8 lg:pb-12 lg:pt-16">
         <div className="max-w-2xl">
           <span className="eyebrow ui-fade-up">
             <span className="h-1.5 w-1.5 rounded-full bg-amberGold-500" aria-hidden="true" />
@@ -125,7 +126,7 @@ export default function Hero({
           </span>
 
           <h1
-            className="ui-fade-up mt-4 text-[30px] font-black leading-[1.06] tracking-tight text-[color:var(--text-primary)] sm:text-4xl lg:text-[52px]"
+            className="ui-fade-up mt-3 text-[28px] font-black leading-[1.08] tracking-tight text-[color:var(--text-primary)] sm:mt-4 sm:text-4xl lg:text-[52px]"
             style={{ animationDelay: '60ms' }}
           >
             Точность начинается
@@ -133,16 +134,17 @@ export default function Hero({
           </h1>
 
           <p
-            className="ui-fade-up mt-4 max-w-xl text-sm leading-relaxed text-[color:var(--text-secondary)] sm:text-base"
+            className="ui-fade-up mt-3 max-w-xl text-[13.5px] leading-relaxed text-[color:var(--text-secondary)] sm:mt-4 sm:text-base"
             style={{ animationDelay: '110ms' }}
           >
             Свечи, ремни, ролики, ГРМ, катушки, бронепровода и дворники — отдельно
             и готовыми комплектами. Артикулы и интервалы замены для ХМАО.
           </p>
 
-          <div className="ui-fade-up mt-7 flex flex-wrap items-center gap-3" style={{ animationDelay: '160ms' }}>
+          <div className="ui-fade-up hero-cta mt-5 sm:mt-7" style={{ animationDelay: '160ms' }}>
             <button type="button" onClick={() => scrollToSection('filters')} className="btn-primary btn-shine">
-              Подобрать по авто
+              <span className="sm:hidden">Подобрать</span>
+              <span className="hidden sm:inline">Подобрать по авто</span>
               <ArrowRight className="h-4 w-4" />
             </button>
             <button type="button" onClick={focusSearch} className="btn-secondary">
@@ -152,15 +154,15 @@ export default function Hero({
           </div>
 
           <dl
-            className="ui-fade-up mt-9 grid max-w-xl grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4"
+            className="ui-fade-up mt-6 grid grid-cols-4 gap-x-3 sm:mt-9 sm:gap-x-6"
             style={{ animationDelay: '220ms' }}
           >
             {stats.map((s) => (
               <div key={s.label}>
-                <dt className="font-sans text-lg font-bold leading-none text-[color:var(--text-primary)] sm:text-xl">
+                <dt className="font-sans text-base font-bold leading-none text-[color:var(--text-primary)] sm:text-xl">
                   {s.value}
                 </dt>
-                <dd className="mt-1.5 text-[12px] leading-tight text-steel-400">{s.label}</dd>
+                <dd className="mt-1 text-[11px] leading-tight text-steel-400 sm:mt-1.5 sm:text-[12px]">{s.label}</dd>
               </div>
             ))}
           </dl>
@@ -169,7 +171,7 @@ export default function Hero({
         {/* Поиск */}
         <div
           ref={searchBoxRef}
-          className="ui-fade-up relative z-30 mt-9 max-w-3xl"
+          className="ui-fade-up relative z-30 mt-6 max-w-3xl sm:mt-9"
           style={{ animationDelay: '260ms' }}
         >
           <div className="glass-panel flex items-center gap-2 rounded-2xl p-2 sm:p-2.5">
@@ -185,7 +187,7 @@ export default function Hero({
                 setIsDropdownOpen(true);
               }}
               onKeyDown={handleKeyDown}
-              placeholder="Веста, буханка, BCPR6E-11, XW8ZZZ61ZJG000001…"
+              placeholder="Марка, модель, артикул или VIN"
               aria-label="Поиск по маркам, моделям, двигателям, артикулам и VIN"
               aria-expanded={showSuggestions}
               aria-autocomplete="list"

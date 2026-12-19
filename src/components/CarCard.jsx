@@ -3,6 +3,7 @@ import { Copy, ChevronRight, Snowflake, Wrench, Scale, Bookmark, Flame, Settings
 import LiquidTabs from './LiquidTabs';
 import { highlightMatch } from '../utils/highlightMatch';
 import { getCarImage } from '../utils/carImages';
+import CarBodyIcon from './CarBodyIcon';
 import { formatCarTitle, getTimingBadge, parseSparkThreadSpecs } from '../utils/smartSearch';
 import { getPartInfo, getKits, countCarParts } from '../utils/parts';
 
@@ -153,7 +154,10 @@ export default React.memo(function CarCard({
       </div>
 
       <div className="car-titleplate">
-        <h3>{highlightMatch(title, searchQuery)}</h3>
+        <div className="car-title-row">
+          <CarBodyIcon car={car} />
+          <h3>{highlightMatch(title, searchQuery)}</h3>
+        </div>
         <div className="car-engine">
           <Wrench className="h-3 w-3 shrink-0" />
           <span className="break-words">{highlightMatch(car.engine, searchQuery)}</span>
@@ -185,7 +189,7 @@ export default React.memo(function CarCard({
         onChange={setCardTab}
         ariaLabel="Быстрый просмотр"
         size="sm"
-        className="car-tabs"
+        className="car-tabs liquid--flat"
       />
 
       <div className="car-panel">

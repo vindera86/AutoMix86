@@ -24,7 +24,7 @@ const ICONS = {
 };
 
 /**
- * Восемь направлений каталога. Плитка выбирает группу: каталог
+ * Девять направлений каталога. Плитка выбирает группу: каталог
  * фильтруется, карточки открываются на нужной вкладке.
  */
 export default function PartsSection({ cars = [], activePart, onSelectPart }) {
@@ -43,7 +43,7 @@ export default function PartsSection({ cars = [], activePart, onSelectPart }) {
             Каталог запчастей
           </span>
           <h2 className="mt-2 text-xl font-black tracking-tight text-[color:var(--text-primary)] sm:text-2xl">
-            Восемь направлений — по отдельности и комплектами
+            {PART_GROUPS.length} направлений — по отдельности и комплектами
           </h2>
         </div>
         <p className="max-w-md text-xs leading-relaxed text-[color:var(--text-muted)] sm:text-sm">

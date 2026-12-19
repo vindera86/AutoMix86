@@ -1,17 +1,19 @@
+import { getLadaParts } from '../data/ladaParts';
 import { getTimingBadge, parseWipersSpecs } from './smartSearch';
 
 /**
- * Каталог запчастей NV86: восемь направлений.
+ * Каталог запчастей NV86: девять направлений.
  * Каждая группа берёт данные из своей строки базы cars.json, чтобы карточка
  * показывала артикул, а не пустую заглушку.
  */
 export const PART_GROUPS = [
   { id: 'plugs', label: 'Свечи', hint: 'Зажигание, холодный пуск', icon: 'flame', accent: 'amber' },
   { id: 'timing', label: 'ГРМ', hint: 'Ремень или цепь привода', icon: 'cog', accent: 'amber' },
-  { id: 'belts', label: 'Ремни', hint: 'Навесные: генератор, кондиционер', icon: 'belt', accent: 'steel' },
+  { id: 'belts', label: 'Ремни', hint: 'ГРМ и навесные: генератор, кондиционер', icon: 'belt', accent: 'steel' },
   { id: 'rollers', label: 'Ролики', hint: 'Натяжные и обводные', icon: 'roller', accent: 'steel' },
   { id: 'coils', label: 'Катушки', hint: 'Индивидуальные катушки зажигания', icon: 'bolt', accent: 'frost' },
   { id: 'wires', label: 'Бронепровода', hint: 'Высоковольтные провода', icon: 'wire', accent: 'frost' },
+  { id: 'modules', label: 'Модули', hint: 'Модули зажигания', icon: 'bolt', accent: 'frost' },
   { id: 'wipers', label: 'Дворники', hint: 'Щётки и крепления', icon: 'wiper', accent: 'amber' },
   { id: 'kits', label: 'Комплекты', hint: 'Готовые наборы ТО', icon: 'kit', accent: 'frost' },
 ];
@@ -60,6 +62,7 @@ export function getPartInfo(car, groupId) {
   if (!car) return { id: groupId, status: 'none', title: '', primary: '', secondary: '', note: '' };
   const timingType = getTimingBadge(car.timing);
   const wipers = parseWipersSpecs(car.wipers);
+  const lada = getLadaParts(car);
 
   switch (groupId) {
     case 'plugs': {
@@ -87,18 +90,35 @@ export function getPartInfo(car, groupId) {
         note: timingType.type === 'chain' ? 'Цепь: интервал проверки по регламенту' : 'Ремень меняют комплектом с роликами',
         copy: firstChunk(car.timing),
       };
-    case 'belts':
+    case 'belts': {
+      const chain = timingType.type === 'chain';
+      const timingBelt = chain ? 'Ремень ГРМ не применяется (цепь)' : firstChunk(car.timing) || '—';
+      const timingRest = chain ? 'Привод цепной' : restChunks(car.timing);
+      const accessory = firstChunk(car.belts) || '—';
+      const accessoryRest = restChunks(car.belts);
       return {
         id: 'belts',
         status: 'exact',
-        title: 'Приводные ремни',
-        primary: firstChunk(car.belts) || '—',
-        secondary: restChunks(car.belts) || '',
-        note: 'Проверять натяжение при каждой замене масла',
-        copy: firstChunk(car.belts),
+        title: 'Ремни · ГРМ и навесные',
+        primary: timingBelt,
+        secondary: [timingRest, accessory, accessoryRest].filter(Boolean).join(' · '),
+        note: 'Ремень ГРМ меняют вместе с роликами; навесные проверяйте при каждой замене масла.',
+        copy: [timingBelt, accessory].filter(Boolean).join(' / '),
       };
+    }
     case 'rollers': {
       const chain = timingType.type === 'chain';
+      if (lada?.rollers) {
+        return {
+          id: 'rollers',
+          title: 'Ролики ГРМ и навесного',
+          ...lada.rollers,
+          accessoryPrimary: lada.accessoryRoller?.primary || '',
+          accessorySecondary: lada.accessoryRoller?.secondary || '',
+          accessoryNote: lada.accessoryRoller?.note || '',
+          accessoryStatus: lada.accessoryRoller?.status || 'vin',
+        };
+      }
       return {
         id: 'rollers',
         status: chain ? 'none' : 'vin',
@@ -106,9 +126,16 @@ export function getPartInfo(car, groupId) {
         primary: chain ? 'Ролики не применяются' : 'Натяжной + обводной ролик',
         secondary: chain ? 'Привод цепной' : 'В комплекте с ремнём ГРМ',
         note: chain ? 'Цепь идёт с башмаком и натяжителем' : 'Артикул уточняется по комплекту ремня',
+        accessoryPrimary: 'Натяжной ролик приводного ремня',
+        accessorySecondary: '',
+        accessoryNote: 'Подбирается по артикулу ремня. При свисте на холодную проверьте первым.',
+        accessoryStatus: 'vin',
       };
     }
     case 'coils':
+      if (lada?.coils) {
+        return { id: 'coils', title: 'Катушки зажигания', ...lada.coils };
+      }
       return {
         id: 'coils',
         status: 'vin',
@@ -118,6 +145,9 @@ export function getPartInfo(car, groupId) {
         note: 'Артикул подбирается по VIN: у одной модели бывает несколько моторов',
       };
     case 'wires':
+      if (lada?.wires) {
+        return { id: 'wires', title: 'Бронепровода', ...lada.wires };
+      }
       return {
         id: 'wires',
         status: 'vin',
@@ -125,6 +155,18 @@ export function getPartInfo(car, groupId) {
         primary: 'Комплект высоковольтных проводов',
         secondary: car.engine || '',
         note: 'На части моторов вместо проводов стоят индивидуальные катушки — проверьте по VIN',
+      };
+    case 'modules':
+      if (lada?.modules) {
+        return { id: 'modules', title: 'Модули зажигания', ...lada.modules };
+      }
+      return {
+        id: 'modules',
+        status: 'vin',
+        title: 'Модули зажигания',
+        primary: 'Модуль зажигания',
+        secondary: car.engine || '',
+        note: 'Тип системы зажигания зависит от двигателя — уточните по VIN',
       };
     case 'wipers':
       return {
@@ -142,7 +184,7 @@ export function getPartInfo(car, groupId) {
         id: 'kits',
         status: 'exact',
         title: 'Комплекты ТО',
-        primary: `${kits.length} набора`,
+        primary: `${kits.length} ${kits.length === 1 ? 'набор' : kits.length < 5 ? 'набора' : 'наборов'}`,
         secondary: kits.map((k) => k.title).join(' · '),
         note: 'Собраны из позиций этой карточки',
         kits,
@@ -161,6 +203,10 @@ export function getKits(car) {
   const belts = firstChunk(car.belts);
   const wipers = parseWipersSpecs(car.wipers);
   const chain = getTimingBadge(car.timing).type === 'chain';
+  const rollers = getPartInfo(car, 'rollers');
+  const coils = getPartInfo(car, 'coils');
+  const wires = getPartInfo(car, 'wires');
+  const modules = getPartInfo(car, 'modules');
   const kits = [];
 
   kits.push({
@@ -186,11 +232,24 @@ export function getKits(car) {
       : {
           id: 'grm',
           title: 'Комплект ГРМ',
-          items: [timing || 'Ремень ГРМ', 'Натяжной ролик', 'Обводной ролик'],
-          note: 'Ролики и помпа — по VIN',
-          status: 'vin',
+          items: [timing || 'Ремень ГРМ', rollers.primary, rollers.secondary].filter(Boolean),
+          note: 'Ролики и помпа меняются вместе с ремнём.',
+          status: rollers.status === 'exact' ? 'exact' : 'vin',
         }
   );
+
+  const ignitionParts = [coils, wires, modules]
+    .filter((part) => part.status === 'exact')
+    .map((part) => `${part.title}: ${part.primary}`);
+  if (ignitionParts.length > 0) {
+    kits.push({
+      id: 'ignition',
+      title: 'Комплект зажигания',
+      items: ignitionParts,
+      note: 'Катушки, провода или модуль — по типу системы зажигания.',
+      status: 'exact',
+    });
+  }
 
   kits.push({
     id: 'winter',
