@@ -12,8 +12,10 @@
  */
 
 import carPhotos from '../data/carPhotos.json';
+import carGallery from '../data/carGallery.json';
 
 const LADA = 'assets/cars/lada/';
+const GALLERY = 'assets/cars/wiki/';
 
 const PHOTOS = {
   sedan: 'assets/cars/sedan.jpg',
@@ -90,6 +92,9 @@ export function getCarImage(car) {
 
   const existPhoto = carPhotos[String(car.id)];
   if (existPhoto) return { src: existPhoto, kind: 'render' };
+
+  const galleryPhoto = carGallery[String(car.id)];
+  if (galleryPhoto) return { src: GALLERY + galleryPhoto, kind: 'photo' };
 
   const text = `${car.family || ''} ${car.model || ''}`;
   if (VAN_RE.test(text)) return photo('van');
