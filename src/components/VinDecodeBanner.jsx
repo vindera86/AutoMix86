@@ -7,6 +7,11 @@ export default function VinDecodeBanner({ vinInfo, loading, brandMissing, modelM
   // Plain-language reason why the grid is wide or empty.
   const notes = [];
   if (vinInfo.yearNote) notes.push(vinInfo.yearNote);
+  if (vinInfo.yearAlt) {
+    notes.push(
+      `Год по символу VIN неоднозначен: подходит ${vinInfo.year} или ${vinInfo.yearAlt} — учтены оба варианта`
+    );
+  }
   if (brandMissing) {
     notes.push(`Марка ${vinInfo.brands.join(' / ')} распознана, но карточек этой марки в каталоге нет`);
   } else if (modelMissing) {
@@ -55,7 +60,8 @@ export default function VinDecodeBanner({ vinInfo, loading, brandMissing, modelM
               {vinInfo.year && (
                 <span className="inline-flex items-center gap-1 font-sans">
                   <Calendar className="w-3.5 h-3.5 text-frost-400" />
-                  {vinInfo.year} г.
+                  {vinInfo.year}
+                  {vinInfo.yearAlt ? ` / ${vinInfo.yearAlt}` : ''} г.
                 </span>
               )}
 

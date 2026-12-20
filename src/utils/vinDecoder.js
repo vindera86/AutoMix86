@@ -1,8 +1,11 @@
 /**
  * Hybrid VIN Decoder for NV86 AuToMix:
- * 1) Local ISO 3779 year + RF/China/Global WMI & VDS lookup (instant, offline)
+ * 1) Local ISO 3779 year + RF/Europe/Japan/US/China WMI & VDS lookup (instant, offline)
  * 2) Free NHTSA vPIC API fallback/enrichment for global VINs
  */
+
+import { WMI_EXTRA, NHTSA_MAKE_EXTRA } from '../data/vinWmi';
+import { detectVinExtra } from './vinRules';
 
 const VIN_REGEX = /^[A-HJ-NPR-Z0-9]{17}$/;
 // Japanese / RHD Frame (Chassis) numbers: e.g. ACV40-0123456, NZE141-1234567, SH5-012345, NT31 123456
@@ -284,23 +287,68 @@ export function isVinOrFrameFormat(input) {
   return isValidVinFormat(input) || Boolean(decodeFrameNumber(input));
 }
 
-function decodeYear(vin) {
-  const code = vin[9];
-  const pos7 = vin[6];
-  // ISO 3779: if 7th char is a letter, year is 2010–2039; if digit, 1980–2009
-  const isPost2010 = /[A-Z]/.test(pos7);
-  if (isPost2010) {
-    return YEAR_CODES_2010[code] || null;
+const YEAR_LETTERS_1980 = {
+  A: 1980, B: 1981, C: 1982, D: 1983, E: 1984,
+  F: 1985, G: 1986, H: 1987, J: 1988, K: 1989,
+  L: 1990, M: 1991, N: 1992, P: 1993, R: 1994,
+  S: 1995, T: 1996, V: 1997, W: 1998, X: 1999, Y: 2000,
+};
+
+/**
+ * Год по 10-му символу с учётом 30-летнего цикла ISO 3779.
+ * Буква года может означать и 1980–2000, и 2010–2030: у европейских и
+ * японских VIN 7-й символ обычно цифра и цикл не различить. Поэтому
+ * возвращаем основной год и запасной (yearAlt/candidates), а не отсекаем
+ * старые машины 1980–2000 годов.
+ */
+function decodeYearInfo(vin) {
+  const code = vin[9] || '';
+  const maxYear = new Date().getFullYear() + 1;
+  if (!code || '0UZIOQ'.includes(code) || !/[A-HJ-NPR-Z0-9]/.test(code)) {
+    return {
+      year: null,
+      yearAlt: null,
+      yearCandidates: [],
+      yearNote: code ? `Символ года «${code}» не кодирует модельный год — уточните год вручную` : '',
+    };
   }
-  // Many Russian/European VINs have digit at pos7 even for 2010+ (e.g. XTA, Z94),
-  // so return 2010+ for letters >= A when ambiguous, unless clearly 1990s.
-  return YEAR_CODES_2010[code] || YEAR_CODES_1980[code] || null;
+
+  let oldY = null;
+  let newY = null;
+  if (/[1-9]/.test(code)) {
+    oldY = 2000 + Number(code); // 2001–2009 (2031+ ещё не выпускается)
+  } else if (YEAR_LETTERS_1980[code] != null) {
+    oldY = YEAR_LETTERS_1980[code];
+    newY = oldY + 30;
+  }
+
+  const oldOk = oldY != null && oldY <= maxYear;
+  const newOk = newY != null && newY <= maxYear;
+  const pos7Letter = /[A-HJ-NPR-Z]/.test(vin[6] || '');
+
+  let primary = null;
+  let alt = null;
+  if (oldOk && newOk) {
+    // Буква на 7-й позиции — признак 2010+ (США/новые VIN). Цифра на 7-й
+    // позиции ничего не говорит: основной новый, старый — запасной.
+    primary = pos7Letter ? newY : newY;
+    alt = oldY;
+  } else if (newOk) {
+    primary = newY;
+  } else if (oldOk) {
+    primary = oldY;
+  }
+
+  const yearAlt = alt != null && alt !== primary ? alt : null;
+  const yearCandidates = primary == null ? [] : yearAlt != null ? [primary, yearAlt] : [primary];
+  return { year: primary, yearAlt, yearCandidates, yearNote: '' };
 }
 
 function detectVdsDetails(vin) {
   const wmi = vin.slice(0, 3);
   const vds = vin.slice(3, 9);
-  const year = decodeYear(vin);
+  const yearInfo = decodeYearInfo(vin);
+  const year = yearInfo.year;
 
   if (wmi === 'XTA') {
     if (vds.startsWith('GFL') || vds.startsWith('GFS')) return { brands: ['LADA'], modelHint: 'Vesta', excludeHint: 'CNG' };
@@ -369,32 +417,40 @@ export function decodeVinLocal(input) {
   if (!VIN_REGEX.test(vin)) return null;
 
   const wmi = vin.slice(0, 3);
-  const wmiEntry = WMI_MAP[wmi] || null;
-  const year = decodeYear(vin);
+  const wmiEntry = WMI_MAP[wmi] || WMI_EXTRA[wmi] || null;
+  const yearInfo = decodeYearInfo(vin);
   const vdsDetails = detectVdsDetails(vin);
-  const resolvedBrands = vdsDetails.brands.length > 0
-    ? vdsDetails.brands
-    : (wmiEntry ? wmiEntry.brands : []);
+  const wmiBrands = wmiEntry ? wmiEntry.brands : [];
+  const baseBrands = vdsDetails.brands.length > 0 ? vdsDetails.brands : wmiBrands;
+  const extra = detectVinExtra(vin, wmi, baseBrands) || {};
+  const resolvedBrands = baseBrands.length > 0
+    ? baseBrands
+    : (extra.brands && extra.brands.length ? extra.brands : []);
 
-  // Position 10 that is not a model-year symbol (0, U, Z, I, O, Q) means the
-  // year is not coded in this VIN. Say so instead of hiding the field.
-  const yearCode = vin[9];
-  const yearKnown = Boolean(year);
-  const yearNote =
-    yearKnown || !yearCode ? '' : `Символ года «${yearCode}» не кодирует модельный год — уточните год вручную`;
+  const modelHint = vdsDetails.modelHint || extra.modelHint || '';
+  const modelHints = vdsDetails.modelHint
+    ? [vdsDetails.modelHint]
+    : (extra.modelHints && extra.modelHints.length ? extra.modelHints : (modelHint ? [modelHint] : []));
+  const genTokens = extra.genTokens || [];
 
   return {
     vin,
     wmi,
     brands: resolvedBrands,
     plant: wmiEntry ? wmiEntry.label : '',
-    year,
-    yearCode,
-    yearNote,
-    modelHint: vdsDetails.modelHint,
+    year: yearInfo.year,
+    yearAlt: yearInfo.yearAlt,
+    yearCandidates: yearInfo.yearCandidates,
+    yearCode: vin[9],
+    yearNote: yearInfo.yearNote,
+    modelHint,
+    modelHints,
+    genTokens,
     excludeHint: vdsDetails.excludeHint || '',
     displacement: '',
-    source: wmiEntry ? 'Локальный справочник РФ/ISO' : 'ISO 3779',
+    source: wmiEntry
+      ? (WMI_MAP[wmi] ? 'Локальный справочник РФ/ISO' : 'Локальный справочник WMI')
+      : 'ISO 3779',
     online: false,
   };
 }
@@ -409,7 +465,15 @@ export async function decodeVinWithNhtsa(input, signal) {
 
   const cached = readVinCache(local.vin);
   if (cached) {
-    const restored = { ...local, ...cached, online: true };
+    const cachedHints = cached.modelHints || (cached.modelHint ? [cached.modelHint] : local.modelHints);
+    const restored = {
+      ...local,
+      ...cached,
+      modelHints: cachedHints || [],
+      genTokens: local.genTokens || cached.genTokens || [],
+      yearCandidates: cached.yearCandidates || (cached.year ? [cached.year] : local.yearCandidates),
+      online: true,
+    };
     nhtsaCache.set(local.vin, restored);
     return restored;
   }
@@ -420,7 +484,7 @@ export async function decodeVinWithNhtsa(input, signal) {
     if (!row) return local;
 
     const makeUpper = (row.Make || '').trim().toUpperCase();
-    const nhtsaBrands = NHTSA_MAKE_MAP[makeUpper] || [];
+    const nhtsaBrands = NHTSA_MAKE_MAP[makeUpper] || NHTSA_MAKE_EXTRA[makeUpper] || [];
     const nhtsaModel = (row.Model || '').trim();
     const nhtsaSeries = (row.Series || '').trim();
     const nhtsaYear = parseInt(row.ModelYear, 10) || null;
@@ -435,14 +499,28 @@ export async function decodeVinWithNhtsa(input, signal) {
       resolvedBrands = intersection.length > 0 ? intersection : nhtsaBrands;
     }
 
+    const localHints = local.modelHints && local.modelHints.length
+      ? local.modelHints
+      : (local.modelHint ? [local.modelHint] : []);
+    const modelHints = localHints.length ? localHints : (nhtsaModel ? [nhtsaModel] : []);
     const modelHint = local.modelHint || nhtsaModel;
+    const finalYear = nhtsaYear || local.year;
+    const yearCandidates = nhtsaYear
+      ? [nhtsaYear]
+      : (local.yearCandidates && local.yearCandidates.length ? local.yearCandidates : (local.year ? [local.year] : []));
+    const yearAlt = nhtsaYear ? null : local.yearAlt;
+
     const merged = {
       ...local,
       brands: resolvedBrands,
       modelHint,
+      modelHints,
+      genTokens: local.genTokens || [],
       modelSeries: local.modelHint ? '' : nhtsaSeries,
-      year: local.year || nhtsaYear,
-      yearNote: local.year ? '' : nhtsaYear ? '' : local.yearNote,
+      year: finalYear,
+      yearAlt,
+      yearCandidates,
+      yearNote: finalYear ? '' : local.yearNote,
       displacement: disp ? `${Number(disp).toFixed(1)} л` : '',
       nhtsaMake: (row.Make || '').trim(),
       online: true,
@@ -458,8 +536,12 @@ export async function decodeVinWithNhtsa(input, signal) {
     writeVinCache(local.vin, {
       brands: merged.brands,
       modelHint: merged.modelHint,
+      modelHints: merged.modelHints,
+      genTokens: merged.genTokens,
       modelSeries: merged.modelSeries,
       year: merged.year,
+      yearAlt: merged.yearAlt,
+      yearCandidates: merged.yearCandidates,
       yearNote: merged.yearNote,
       displacement: merged.displacement,
       nhtsaMake: merged.nhtsaMake,

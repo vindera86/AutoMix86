@@ -373,24 +373,38 @@ export default function App() {
       return true;
     });
 
-    // Narrow VIN matches by modelHint, excludeHint, and year when available (with safe fallback)
+    // Narrow VIN matches by generation tokens / model hints, excludeHint and year
     if (isVinSearch && vinInfo && list.length > 0) {
-      if (vinInfo.modelHint) {
-        const hint = vinInfo.modelHint.toLowerCase();
-        const modelMatches = list.filter((c) =>
-          `${c.family} ${c.model}`.toLowerCase().includes(hint)
-        );
-        if (modelMatches.length > 0) list = modelMatches;
+      const carText = (c) => `${c.family || ''} ${c.model || ''}`.toLowerCase();
+      const genTokens = (vinInfo.genTokens || []).map((t) => String(t).toLowerCase()).filter(Boolean);
+      let tokenMatched = [];
+      if (genTokens.length > 0) {
+        tokenMatched = list.filter((c) => genTokens.some((t) => carText(c).includes(t)));
       }
+      const hints = (vinInfo.modelHints && vinInfo.modelHints.length
+        ? vinInfo.modelHints
+        : (vinInfo.modelHint ? [vinInfo.modelHint] : [])
+      ).map((t) => String(t).toLowerCase()).filter(Boolean);
+      if (tokenMatched.length === 0 && hints.length > 0) {
+        tokenMatched = list.filter((c) => hints.some((t) => carText(c).includes(t)));
+      }
+      if (tokenMatched.length > 0) list = tokenMatched;
+
       if (vinInfo.excludeHint) {
         const excl = vinInfo.excludeHint.toLowerCase();
-        const nonExcluded = list.filter((c) =>
-          !`${c.family} ${c.model}`.toLowerCase().includes(excl)
-        );
+        const nonExcluded = list.filter((c) => !carText(c).includes(excl));
         if (nonExcluded.length > 0) list = nonExcluded;
       }
       if (vinInfo.year) {
-        const yearMatches = list.filter((c) => carMatchesYear(c.years, vinInfo.year));
+        const years = vinInfo.yearCandidates && vinInfo.yearCandidates.length
+          ? vinInfo.yearCandidates
+          : [vinInfo.year];
+        // Символ года в VIN повторяется раз в 30 лет (например, J — 1988 или 2018),
+        // поэтому неоднозначный год учитываем как объединение вариантов, а не
+        // отбрасываем старые карточки в пользу новых.
+        const yearMatches = list.filter((c) =>
+          years.some((y) => carMatchesYear(c.years, y))
+        );
         if (yearMatches.length > 0) list = yearMatches;
       }
       // The engine size from NHTSA is a strong hint when the catalogue card
@@ -412,11 +426,20 @@ export default function App() {
     if (!isVinSearch || !vinInfo) return { brandMissing: false, modelMissing: false };
     const brandMissing =
       vinInfo.brands.length > 0 && !carsData.some((c) => vinInfo.brands.includes(c.brand));
-    const hint = (vinInfo.modelHint || '').toLowerCase();
+    const hintList = [
+      ...(vinInfo.genTokens || []),
+      ...(vinInfo.modelHints || []),
+      vinInfo.modelHint || '',
+    ]
+      .map((t) => String(t).toLowerCase())
+      .filter(Boolean);
     const modelMissing =
-      Boolean(hint) &&
+      hintList.length > 0 &&
       filteredCars.length > 0 &&
-      !filteredCars.some((c) => `${c.family} ${c.model}`.toLowerCase().includes(hint));
+      !filteredCars.some((c) => {
+        const text = `${c.family || ''} ${c.model || ''}`.toLowerCase();
+        return hintList.some((h) => text.includes(h));
+      });
     return { brandMissing, modelMissing };
   }, [isVinSearch, vinInfo, carsData, filteredCars]);
 
