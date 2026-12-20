@@ -24,7 +24,7 @@ import ScrollToTop from './components/ScrollToTop';
 import QuickResultBanner from './components/QuickResultBanner';
 import VinDecodeBanner from './components/VinDecodeBanner';
 import Reveal from './components/Reveal';
-import PartsSection from './components/PartsSection';
+import CardReveal from './components/CardReveal';
 import {
   isValidVinFormat,
   isVinOrFrameFormat,
@@ -35,8 +35,6 @@ import {
   parseYearRange,
 } from './utils/vinDecoder';
 import { scoreCarMatch } from './utils/smartSearch';
-import { getPartInfo } from './utils/parts';
-import { scrollToSection } from './utils/scrollToSection';
 import useGarage from './hooks/useGarage';
 
 // The detail modal + blueprint diagrams are by far the heaviest part of the app
@@ -110,20 +108,6 @@ export default function App() {
   }); // 'all' | 'chain' | 'iridium' | 'vin'
   const [viewMode, setViewMode] = useState(() => (initialParams.get('view') === 'table' ? 'table' : 'grid')); // 'grid' | 'table'
 
-  // Выбранное направление запчастей (плитки над каталогом)
-  const [activePart, setActivePart] = useState(() => initialParams.get('part') || null);
-  const preferredCardTab = useMemo(() => {
-    if (!activePart) return 'plugs';
-    if (activePart === 'wipers') return 'wipers';
-    if (['timing', 'belts', 'rollers'].includes(activePart)) return 'timing';
-    return 'plugs';
-  }, [activePart]);
-
-  const handleSelectPart = useCallback((id) => {
-    setActivePart(id);
-    scrollToSection('catalog');
-  }, []);
-  
   const [selectedCar, setSelectedCar] = useState(null);
   const [selectedCarTab, setSelectedCarTab] = useState('plugs');
 
@@ -266,19 +250,18 @@ export default function App() {
     if (selectedYear) params.set('year', selectedYear);
     if (searchQuery.trim()) params.set('q', searchQuery.trim());
     if (activeQuickFilter !== 'all') params.set('filter', activeQuickFilter);
-    if (activePart) params.set('part', activePart);
     if (viewMode !== 'grid') params.set('view', viewMode);
     if (selectedCar) params.set('car', String(selectedCar.id));
     else if (pendingCarId.current) params.set('car', pendingCarId.current);
     const qs = params.toString();
     const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
     window.history.replaceState(null, '', nextUrl);
-  }, [selectedBrand, selectedFamily, selectedEngine, selectedYear, searchQuery, activeQuickFilter, viewMode, selectedCar, activePart]);
+  }, [selectedBrand, selectedFamily, selectedEngine, selectedYear, searchQuery, activeQuickFilter, viewMode, selectedCar]);
 
   // Reset pagination when search or filters change
   useEffect(() => {
     setVisibleCount(CARS_PER_PAGE);
-  }, [selectedBrand, selectedFamily, selectedEngine, selectedYear, searchQuery, activeQuickFilter, activePart]);
+  }, [selectedBrand, selectedFamily, selectedEngine, selectedYear, searchQuery, activeQuickFilter]);
 
   // Toast notification state
   const [toastMessage, setToastMessage] = useState('');
@@ -361,9 +344,6 @@ export default function App() {
       if (selectedEngine && car.engine !== selectedEngine) return false;
       if (!matchesYearRange(car.years)) return false;
 
-      // Направление запчастей: скрываем авто, где позиция не применяется (например, ролики при цепи)
-      if (activePart && activePart !== 'kits' && getPartInfo(car, activePart).status === 'none') return false;
-
       // Smart technical filters
       if (activeQuickFilter === 'chain') {
         if (!car.timing.toLowerCase().includes('цепь')) return false;
@@ -423,7 +403,7 @@ export default function App() {
     }
 
     return list;
-  }, [carsData, selectedBrand, selectedFamily, selectedEngine, matchesYearRange, deferredQuery, activeQuickFilter, isVinSearch, vinInfo, activePart]);
+  }, [carsData, selectedBrand, selectedFamily, selectedEngine, matchesYearRange, deferredQuery, activeQuickFilter, isVinSearch, vinInfo]);
 
   // Explain a poor VIN result instead of leaving an unexplained empty grid:
   // the brand may be absent from the catalogue, or the decoded model may not
@@ -489,7 +469,6 @@ export default function App() {
     setSelectedYear('');
     setSearchQuery('');
     setActiveQuickFilter('all');
-    setActivePart(null);
     showToast('Фильтры сброшены');
   };
 
@@ -548,7 +527,7 @@ export default function App() {
   }, [clearGarage, showToast]);
 
   const hasActiveFilters = Boolean(
-    selectedBrand || selectedFamily || selectedEngine || selectedYear || searchQuery || activeQuickFilter !== 'all' || activePart
+    selectedBrand || selectedFamily || selectedEngine || selectedYear || searchQuery || activeQuickFilter !== 'all'
   );
 
   return (
@@ -591,9 +570,6 @@ export default function App() {
         vinInfo={isVinSearch ? vinInfo : null}
         vinMatches={isVinSearch && vinInfo ? filteredCars : null}
       />
-
-      {/* Восемь направлений запчастей */}
-      <PartsSection cars={carsData} activePart={activePart} onSelectPart={handleSelectPart} />
 
       {/* Main Catalog Workspace */}
       <main
@@ -704,7 +680,7 @@ export default function App() {
           <div className="space-y-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {displayedCars.map((car, index) => (
-                <Reveal key={car.id} delay={Math.min(index, 6) * 55} className="h-full">
+                <CardReveal key={car.id} index={index} className="h-full">
                   <CarCard
                     car={car}
                     onSelectCar={handleSelectCar}
@@ -713,11 +689,10 @@ export default function App() {
                     onToggleGarage={handleToggleGarage}
                     isInGarage={isInGarage(car.id)}
                     winterMode={winterMode}
-                    preferredTab={preferredCardTab}
                     searchQuery={isVinSearch ? '' : deferredQuery}
                     onCopyText={copyToClipboard}
                   />
-                </Reveal>
+                </CardReveal>
               ))}
             </div>
 

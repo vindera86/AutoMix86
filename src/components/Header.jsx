@@ -12,7 +12,6 @@ import {
   ScanLine,
   GraduationCap,
   ChevronRight,
-  Package,
 } from 'lucide-react';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 import ThemeToggle from './ThemeToggle';
@@ -24,7 +23,6 @@ import { scrollToSection } from '../utils/scrollToSection';
 const NAV_ITEMS = [
   { id: 'home', label: 'Главная', icon: Home },
   { id: 'catalog', label: 'Каталог', icon: Car },
-  { id: 'parts', label: 'Запчасти', icon: Package },
   { id: 'picker', label: 'Подбор', icon: Wrench },
   { id: 'vin', label: 'VIN', icon: ScanLine },
   { id: 'guide', label: 'Обучение', icon: GraduationCap },
@@ -72,11 +70,9 @@ export default function Header({
         frame = 0;
         if (Date.now() < scrollLockUntil.current) return;
         const picker = document.getElementById('filters');
-        const parts = document.getElementById('parts');
         const catalog = document.getElementById('catalog');
         // «Обучение» — модалка, а не секция страницы, поэтому в scrollspy её нет.
         let current = 'home';
-        if (parts && parts.getBoundingClientRect().top <= 200) current = 'parts';
         if (catalog && catalog.getBoundingClientRect().top <= 160) current = 'catalog';
         if (picker && picker.getBoundingClientRect().top <= 140) current = 'picker';
         setActive(current);
@@ -112,7 +108,6 @@ export default function Header({
       setActive(id);
       if (id === 'home') goTo('home');
       else if (id === 'catalog') goTo('catalog');
-      else if (id === 'parts') goTo('parts');
       else if (id === 'picker') goTo('filters');
       else if (id === 'vin') {
         goTo('hero-search');

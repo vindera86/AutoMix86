@@ -13,7 +13,6 @@ import {
 import { highlightMatch } from '../utils/highlightMatch';
 import { formatCarTitle, getSearchSuggestions, layoutVariant } from '../utils/smartSearch';
 import { scrollToSection } from '../utils/scrollToSection';
-import { PART_GROUPS } from '../utils/parts';
 
 export default function Hero({
   searchQuery,
@@ -105,9 +104,20 @@ export default function Hero({
     setTimeout(() => document.getElementById('hero-search')?.focus(), 320);
   };
 
+  const brandCount = useMemo(
+    () => new Set(carsData.map((c) => c.brand).filter(Boolean)).size,
+    [carsData]
+  );
+  const brandLabel =
+    brandCount % 10 === 1 && brandCount % 100 !== 11
+      ? 'марка'
+      : [2, 3, 4].includes(brandCount % 10) && ![12, 13, 14].includes(brandCount % 100)
+        ? 'марки'
+        : 'марок';
+
   const stats = [
     { value: totalCars || '—', label: 'конфигураций' },
-    { value: String(PART_GROUPS.length), label: 'направлений' },
+    { value: brandCount ? String(brandCount) : '—', label: brandLabel },
     { value: 'VIN', label: 'подбор по номеру' },
     { value: '−40 °C', label: 'климат ХМАО' },
   ];
