@@ -30,10 +30,12 @@ import {
   isVinOrFrameFormat,
   decodeVinLocal,
   decodeFrameNumber,
+  decodeFrameOnline,
+  isFrameLike,
   decodeVinWithNhtsa,
-  carMatchesYear,
   parseYearRange,
 } from './utils/vinDecoder';
+import { matchVinCars } from './utils/vinMatch';
 import { scoreCarMatch } from './utils/smartSearch';
 import useGarage from './hooks/useGarage';
 
@@ -145,9 +147,46 @@ export default function App() {
     }
 
     if (!isValidVinFormat(deferredQuery)) {
-      setVinInfo(null);
-      setVinLoading(false);
-      return;
+      if (!isFrameLike(deferredQuery)) {
+        setVinInfo(null);
+        setVinLoading(false);
+        return;
+      }
+
+      // Неизвестный локальному справочнику кузовной номер (например, ZRE172):
+      // пробуем бесплатный онлайн-справочник кузовов, пока показываем заглушку.
+      const raw = deferredQuery.trim().toUpperCase();
+      const pending = {
+        vin: raw,
+        isFrame: true,
+        wmi: raw.split('-')[0],
+        brands: [],
+        plant: '',
+        year: null,
+        yearAlt: null,
+        yearCandidates: [],
+        yearNote: '',
+        modelHint: '',
+        modelHints: [],
+        genTokens: [],
+        excludeHint: '',
+        displacement: '',
+        source: 'Онлайн-справочник кузовов',
+        online: false,
+      };
+      setVinInfo(pending);
+      setVinLoading(true);
+
+      const controller = new AbortController();
+      decodeFrameOnline(deferredQuery, controller.signal)
+        .then((online) => {
+          if (!controller.signal.aborted) setVinInfo(online || pending);
+        })
+        .finally(() => {
+          if (!controller.signal.aborted) setVinLoading(false);
+        });
+
+      return () => controller.abort();
     }
 
     const local = decodeVinLocal(deferredQuery);
@@ -332,6 +371,12 @@ export default function App() {
     return Array.from(engSet).sort();
   }, [carsData, selectedBrand, selectedFamily, yearRange, matchesYearRange]);
 
+  // Строгое сопоставление VIN с карточками (общий результат для сетки и баннера).
+  const vinMatch = useMemo(
+    () => (isVinSearch && vinInfo ? matchVinCars(carsData, vinInfo) : null),
+    [isVinSearch, vinInfo, carsData]
+  );
+
   // Filtered cars logic.
   // The query is deferred: the input stays instant while the grid
   // re-renders at a lower priority, so typing never drops frames.
@@ -373,75 +418,36 @@ export default function App() {
       return true;
     });
 
-    // Narrow VIN matches by generation tokens / model hints, excludeHint and year
-    if (isVinSearch && vinInfo && list.length > 0) {
-      const carText = (c) => `${c.family || ''} ${c.model || ''}`.toLowerCase();
-      const genTokens = (vinInfo.genTokens || []).map((t) => String(t).toLowerCase()).filter(Boolean);
-      let tokenMatched = [];
-      if (genTokens.length > 0) {
-        tokenMatched = list.filter((c) => genTokens.some((t) => carText(c).includes(t)));
-      }
-      const hints = (vinInfo.modelHints && vinInfo.modelHints.length
-        ? vinInfo.modelHints
-        : (vinInfo.modelHint ? [vinInfo.modelHint] : [])
-      ).map((t) => String(t).toLowerCase()).filter(Boolean);
-      if (tokenMatched.length === 0 && hints.length > 0) {
-        tokenMatched = list.filter((c) => hints.some((t) => carText(c).includes(t)));
-      }
-      if (tokenMatched.length > 0) list = tokenMatched;
-
-      if (vinInfo.excludeHint) {
-        const excl = vinInfo.excludeHint.toLowerCase();
-        const nonExcluded = list.filter((c) => !carText(c).includes(excl));
-        if (nonExcluded.length > 0) list = nonExcluded;
-      }
-      if (vinInfo.year) {
-        const years = vinInfo.yearCandidates && vinInfo.yearCandidates.length
-          ? vinInfo.yearCandidates
-          : [vinInfo.year];
-        // Символ года в VIN повторяется раз в 30 лет (например, J — 1988 или 2018),
-        // поэтому неоднозначный год учитываем как объединение вариантов, а не
-        // отбрасываем старые карточки в пользу новых.
-        const yearMatches = list.filter((c) =>
-          years.some((y) => carMatchesYear(c.years, y))
-        );
-        if (yearMatches.length > 0) list = yearMatches;
-      }
-      // The engine size from NHTSA is a strong hint when the catalogue card
-      // covers several engines (e.g. RAV4 2.0 / 2.5).
-      if (vinInfo.displacement && list.length > 1) {
-        const litres = vinInfo.displacement.replace(',', '.').replace(/\s*л\s*$/i, '').trim();
-        const engineMatches = list.filter((c) => (c.engine || '').toLowerCase().includes(litres));
-        if (engineMatches.length > 0) list = engineMatches;
-      }
+    // Строгое сопоставление VIN: в выдаче только лучшие совпадения по
+    // поколению, модели, году и объёму двигателя — без «чужих» карточек.
+    if (isVinSearch && vinMatch) {
+      const allowed = new Set(vinMatch.list.map((c) => c.id));
+      list = list.filter((c) => allowed.has(c.id));
     }
 
     return list;
-  }, [carsData, selectedBrand, selectedFamily, selectedEngine, matchesYearRange, deferredQuery, activeQuickFilter, isVinSearch, vinInfo]);
+  }, [carsData, selectedBrand, selectedFamily, selectedEngine, matchesYearRange, deferredQuery, activeQuickFilter, isVinSearch, vinInfo, vinMatch]);
 
   // Explain a poor VIN result instead of leaving an unexplained empty grid:
   // the brand may be absent from the catalogue, or the decoded model may not
   // match any card, in which case the whole brand is shown.
   const vinDecodeHints = useMemo(() => {
-    if (!isVinSearch || !vinInfo) return { brandMissing: false, modelMissing: false };
+    if (!isVinSearch || !vinInfo) {
+      return { brandMissing: false, modelMissing: false, confidence: 'none', alternatives: [] };
+    }
     const brandMissing =
       vinInfo.brands.length > 0 && !carsData.some((c) => vinInfo.brands.includes(c.brand));
-    const hintList = [
-      ...(vinInfo.genTokens || []),
-      ...(vinInfo.modelHints || []),
-      vinInfo.modelHint || '',
-    ]
-      .map((t) => String(t).toLowerCase())
-      .filter(Boolean);
-    const modelMissing =
-      hintList.length > 0 &&
-      filteredCars.length > 0 &&
-      !filteredCars.some((c) => {
-        const text = `${c.family || ''} ${c.model || ''}`.toLowerCase();
-        return hintList.some((h) => text.includes(h));
-      });
-    return { brandMissing, modelMissing };
-  }, [isVinSearch, vinInfo, carsData, filteredCars]);
+    // confidence === 'brand' значит, что модель/поколение из VIN не совпали ни с
+    // одной карточкой: показаны все карточки марки, и это надо объяснить.
+    const confidence = vinMatch?.confidence || 'none';
+    const modelMissing = confidence === 'brand' && !brandMissing && vinInfo.brands.length > 0;
+    return {
+      brandMissing,
+      modelMissing,
+      confidence,
+      alternatives: vinMatch?.alternatives || [],
+    };
+  }, [isVinSearch, vinInfo, carsData, vinMatch]);
 
   const handleSort = useCallback((key) => {
     setSortConfig((prev) => {
@@ -631,6 +637,9 @@ export default function App() {
               loading={vinLoading}
               brandMissing={vinDecodeHints.brandMissing}
               modelMissing={vinDecodeHints.modelMissing}
+              confidence={vinDecodeHints.confidence}
+              alternatives={vinDecodeHints.alternatives}
+              matchCount={filteredCars.length}
               onClear={() => setSearchQuery('')}
             />
           </Reveal>

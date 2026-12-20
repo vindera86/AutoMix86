@@ -51,15 +51,26 @@ const FRAME_PREFIX_MAP = [
   { re: /^(V65W|V75W|V83W|V93W|V97W|V98W|KH4W|KH8W|KS1W|KB4T|KK1T|KL1T)$/, brands: ['Mitsubishi'], modelHint: 'Pajero', plant: 'Кузов Pajero / L200' },
   { re: /^(EA1A|EA2A|EA3A|EA5A|EA7A|EC5A|DJ1A|DJ3A|GK1W)$/, brands: ['Mitsubishi'], modelHint: 'Galant', plant: 'Кузов Galant / Eclipse Cross' },
   // Mazda
-  { re: /^(BK3P|BK5P|BKEP)$/, brands: ['Mazda'], modelHint: '(BK)', plant: 'Кузов Mazda3 I (BK)' },
-  { re: /^(BL5FP|BL3FW|BLEFW)$/, brands: ['Mazda'], modelHint: '(BL)', plant: 'Кузов Mazda3 II (BL)' },
-  { re: /^(BM5FP|BM5AS|BMLFS|BP5P)$/, brands: ['Mazda'], modelHint: '(BM', plant: 'Кузов Mazda3 III/IV' },
-  { re: /^(GG3P|GGES|GY3W|GHEFP|GH5FP|GH5AW|GJ2FP|GJ5FP|GJEFP)$/, brands: ['Mazda'], modelHint: 'Mazda6', plant: 'Кузов Mazda6 / Atenza' },
-  { re: /^(KEEFW|KE5FW|KE2FW|KE2AW|KFEP|KF5P|KF2P|ER3P|TB17|TC2W)$/, brands: ['Mazda'], modelHint: 'CX-5', plant: 'Кузов Mazda CX-5 / CX-7 / CX-9' },
+  { re: /^(BK3P|BK5P|BKEP)$/, brands: ['Mazda'], modelHint: 'Mazda3', genTokens: ['BK'], plant: 'Кузов Mazda3 I (BK)' },
+  { re: /^(BL5FP|BL3FW|BLEFW)$/, brands: ['Mazda'], modelHint: 'Mazda3', genTokens: ['BL'], plant: 'Кузов Mazda3 II (BL)' },
+  { re: /^(BM5FP|BM5AS|BMLFS|BP5P)$/, brands: ['Mazda'], modelHint: 'Mazda3', genTokens: ['BM'], plant: 'Кузов Mazda3 III/IV' },
+  { re: /^(GG3P|GGES|GY3W|GHEFP|GH5FP|GH5AW|GJ2FP|GJ5FP|GJEFP)$/, brands: ['Mazda'], modelHint: 'Mazda6', genTokens: [], plant: 'Кузов Mazda6 / Atenza' },
+  { re: /^(KEEFW|KE5FW|KE2FW|KE2AW|KFEP|KF5P|KF2P|ER3P|TB17|TC2W)$/, brands: ['Mazda'], modelHint: 'CX-5', genTokens: [], plant: 'Кузов Mazda CX-5 / CX-7 / CX-9' },
   // Subaru
-  { re: /^(SG5|SG9|SH5|SH9|SHJ|SJ5|SJG|SK5|SK9|SKE)$/, brands: ['Subaru'], modelHint: 'Forester', plant: 'Кузов Subaru Forester' },
-  { re: /^(BP5|BP9|BPE|BL5|BR9|BRF|BM9|BS9|BT9|BN9)$/, brands: ['Subaru'], modelHint: 'Outback', plant: 'Кузов Outback / Legacy' },
-  { re: /^(GP2|GP3|GP6|GP7|GPE|GT3|GT7|GTE|GJ2|GJ7)$/, brands: ['Subaru'], modelHint: 'XV', plant: 'Кузов Subaru XV / Impreza' },
+  { re: /^(SG5|SG9|SH5|SH9|SHJ|SJ5|SJG|SK5|SK9|SKE)$/, brands: ['Subaru'], modelHint: 'Forester', genTokens: [], plant: 'Кузов Subaru Forester' },
+  { re: /^(BP5|BP9|BPE|BL5|BR9|BRF|BM9|BS9|BT9|BN9)$/, brands: ['Subaru'], modelHint: 'Outback', genTokens: [], plant: 'Кузов Outback / Legacy' },
+  { re: /^(GP2|GP3|GP6|GP7|GPE|GT3|GT7|GTE|GJ2|GJ7)$/, brands: ['Subaru'], modelHint: 'XV', genTokens: [], plant: 'Кузов Subaru XV / Impreza' },
+  // Suzuki (JDM)
+  { re: /^(ZC71S|ZC72S|ZD72S|ZC32S|ZC33S|ZC13S|ZC83S|ZD83S|ZC11S|ZD11S)$/, brands: ['Suzuki'], modelHint: 'Swift', genTokens: [], plant: 'Кузов Suzuki Swift' },
+  { re: /^(JB23W|JB33W|JB43W|JB64W|JB74W|JA11|JA12|JA22|SJ413)$/, brands: ['Suzuki'], modelHint: 'Jimny', genTokens: [], plant: 'Кузов Suzuki Jimny' },
+  { re: /^(YA11S|YA21S|YB11S|YB21S|YB22S|YC21S|YD11S|YD21S|LY106|LY116)$/, brands: ['Suzuki'], modelHint: 'SX4', modelHints: ['SX4', 'Vitara'], genTokens: [], plant: 'Кузов Suzuki SX4 / Vitara' },
+  { re: /^(TA74W|TD54W|TD94W|TD11W|TD21W)$/, brands: ['Suzuki'], modelHint: 'Vitara', genTokens: [], plant: 'Кузов Suzuki Escudo / Vitara' },
+  { re: /^(MH21S|MH23S|MH34S|MH35S|MH44S|MH55S|MH63S|MH85S|MK32S|MK42S|MH28S)$/, brands: ['Suzuki'], modelHint: 'Wagon R', modelHints: ['Wagon R', 'Alto'], genTokens: [], plant: 'Кузов Suzuki Wagon R / Alto' },
+  { re: /^(ACR30|ACR50|GSR50|ANH10|ANH20)$/, brands: ['Toyota'], modelHint: 'Alphard', genTokens: [], plant: 'Кузов Alphard / Estima' },
+  { re: /^(NCP10|NCP13|NCP91|NCP131|NLP131|NSP130|NSP135|NHP10|NKE165|NRE210|ZWE211)$/, brands: ['Toyota'], modelHint: 'Yaris', modelHints: ['Yaris', 'Vitz'], genTokens: [], plant: 'Кузов Yaris / Vitz' },
+  { re: /^(ZYX10|ZYX11|NGX10|NGX50|AX10|MX10|MX20)$/, brands: ['Toyota'], modelHint: 'C-HR', genTokens: [], plant: 'Кузов Toyota C-HR' },
+  { re: /^(ZRR70|ZRR75|ZRR80|ZRR85|ZWR80|AZR60|AZR65)$/, brands: ['Toyota'], modelHint: 'Noah', modelHints: ['Noah', 'Voxy'], genTokens: [], plant: 'Кузов Noah / Voxy' },
+  { re: /^(NXW11|NXW20|NXW30|NXW31|ZWA10|NHP10|NKE165)$/, brands: ['Toyota'], modelHint: 'Aqua', modelHints: ['Aqua', 'Prius'], genTokens: [], plant: 'Кузов Aqua / Prius C' },
 ];
 
 // ISO 3779 10th-char year table
@@ -270,6 +281,7 @@ export function decodeFrameNumber(input) {
   const entry = FRAME_PREFIX_MAP.find((item) => item.re.test(prefix));
   if (!entry) return null;
 
+  const modelHints = entry.modelHints || (entry.modelHint ? [entry.modelHint] : []);
   return {
     vin: raw,
     isFrame: true,
@@ -277,14 +289,149 @@ export function decodeFrameNumber(input) {
     brands: entry.brands,
     plant: entry.plant,
     year: null,
+    yearAlt: null,
+    yearCandidates: [],
+    yearNote: '',
     modelHint: entry.modelHint,
+    modelHints,
+    genTokens: entry.genTokens || [],
+    excludeHint: '',
     displacement: '',
     source: 'Справочник номеров кузова (Frame)',
+    online: false,
   };
 }
 
+// Кузовной номер, которого нет в локальном справочнике (например, ZRE172).
+// Такой запрос отправляем в бесплатный онлайн-справочник кузовов.
+const FRAME_LIKE_REGEX = /^[A-Z]{2,5}\d{2,4}[A-Z]?(?:[-\s]?\d{5,7})?$/;
+
+export function isFrameLike(input) {
+  const raw = String(input || '').trim();
+  if (raw.length < 5 || raw.length > 12) return false;
+  // Только ВЕРХНИЙ регистр: «Mazda3» или «Solaris2» — обычный текстовый поиск, не кузов
+  if (/[a-zа-яё]/.test(raw)) return false;
+  if (!/\d/.test(raw)) return false;
+  if (raw.replace(/[^A-Z]/g, '').length < 2) return false;
+  return FRAME_LIKE_REGEX.test(raw);
+}
+
+const FRAME_CACHE_KEY = 'nv86-frame-cache-v1';
+const FRAME_CACHE_LIMIT = 200;
+const FRAME_TIMEOUT_MS = 7000;
+
+const FRAME_MAKE_MAP = {
+  TOYOTA: 'Toyota',
+  LEXUS: 'Lexus',
+  NISSAN: 'Nissan',
+  INFINITI: 'Infiniti',
+  MAZDA: 'Mazda',
+  SUBARU: 'Subaru',
+  MITSUBISHI: 'Mitsubishi',
+  SUZUKI: 'Suzuki',
+  HONDA: 'Honda',
+  ACURA: 'Acura',
+  DAIHATSU: 'Daihatsu',
+  ISUZU: 'Isuzu',
+};
+
+function readFrameCache(vin) {
+  try {
+    const map = JSON.parse(localStorage.getItem(FRAME_CACHE_KEY) || '{}');
+    return map[vin] || null;
+  } catch {
+    return null;
+  }
+}
+
+function writeFrameCache(vin, data) {
+  try {
+    const map = JSON.parse(localStorage.getItem(FRAME_CACHE_KEY) || '{}');
+    const keys = Object.keys(map);
+    if (keys.length >= FRAME_CACHE_LIMIT) {
+      keys.slice(0, keys.length - FRAME_CACHE_LIMIT + 1).forEach((k) => delete map[k]);
+    }
+    map[vin] = data;
+    localStorage.setItem(FRAME_CACHE_KEY, JSON.stringify(map));
+  } catch {
+    /* localStorage unavailable or full */
+  }
+}
+
+/**
+ * Бесплатный справочник кузовов (jpsheet.com, без ключа и регистрации):
+ * по коду вроде ZRE172 отдаёт модель, поколение, годы и двигатель.
+ * Ошибки и таймауты не ломают локальный результат — просто возвращаем null.
+ */
+export async function decodeFrameOnline(input, signal) {
+  const raw = String(input || '').trim().toUpperCase().replace(/\s+/g, '');
+  if (!isFrameLike(raw)) return null;
+
+  const cached = readFrameCache(raw);
+  if (cached) return { ...cached, online: true };
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FRAME_TIMEOUT_MS);
+  const forwardAbort = () => controller.abort();
+  signal?.addEventListener('abort', forwardAbort);
+  try {
+    const res = await fetch(
+      `https://jpsheet.com/api/v1/decode?vin=${encodeURIComponent(raw)}`,
+      { signal: controller.signal }
+    );
+    if (!res.ok) return null;
+    const json = await res.json();
+    const vehicle = json?.vehicle;
+    if (!json?.ok || !vehicle) return null;
+
+    const make = FRAME_MAKE_MAP[String(vehicle.make || '').toUpperCase()] || '';
+    if (!make) return null;
+    const modelText = String(vehicle.model || '').trim();
+    if (!modelText) return null;
+
+    const baseModel = modelText.split('/')[0].trim();
+    const modelHint = baseModel.split(/[\s(]/)[0];
+    const genTokens = [...modelText.matchAll(/\(([^)]+)\)/g)]
+      .flatMap((m) => m[1].split(/[/,]/))
+      .map((t) => t.trim())
+      .filter(Boolean);
+    const yearNumbers = (String(vehicle.years || '').match(/\d{4}/g) || []).map(Number);
+    const frameYears = yearNumbers.length >= 2
+      ? [yearNumbers[0], yearNumbers[yearNumbers.length - 1]]
+      : null;
+
+    const result = {
+      vin: raw,
+      isFrame: true,
+      wmi: raw.split('-')[0],
+      brands: [make],
+      plant: [make, vehicle.engine].filter(Boolean).join(' · '),
+      year: frameYears ? frameYears[1] : null,
+      yearAlt: null,
+      yearCandidates: frameYears ? frameYears : [],
+      yearNote: '',
+      frameYears,
+      modelHint,
+      modelHints: [modelHint],
+      genTokens,
+      excludeHint: '',
+      displacement: '',
+      modelSeries: modelText,
+      source: 'Онлайн-справочник кузовов (JP Sheet)',
+      online: true,
+    };
+    writeFrameCache(raw, result);
+    return result;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', forwardAbort);
+  }
+}
+
 export function isVinOrFrameFormat(input) {
-  return isValidVinFormat(input) || Boolean(decodeFrameNumber(input));
+  return isValidVinFormat(input) || Boolean(decodeFrameNumber(input)) || isFrameLike(input);
 }
 
 const YEAR_LETTERS_1980 = {

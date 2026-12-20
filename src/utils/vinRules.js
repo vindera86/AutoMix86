@@ -33,7 +33,7 @@ const VAG_PLATFORM = {
   '9N': vag('Polo', ['9N']),
   '6R': vag('Polo', ['6R']),
   '6C': vag('Polo', []),
-  '61': vag('Polo', ['61']),
+  '61': vag('Polo', ['612', '614']),
   CK: vag('Polo', ['CK4']),
   '32': vag('Passat', ['32']),
   '3A': vag('Passat', ['3A']),
@@ -106,8 +106,8 @@ const VAG_PLATFORM = {
   '6Y': vag('Fabia', ['6Y']),
   '5J': vag('Fabia', ['5J'], ['Fabia', 'Roomster']),
   NJ: vag('Fabia', ['NJ']),
-  NH: vag('Rapid', ['NH']),
-  NK: vag('Rapid', ['NK']),
+  NH: vag('Rapid', ['NH3']),
+  NK: vag('Rapid', ['NK3']),
   '5L': vag('Yeti', ['5L']),
   NU: vag('Karoq', ['NU']),
   NS: vag('Kodiaq', ['NS']),
@@ -200,11 +200,28 @@ function detectMazda(vin) {
 }
 
 /**
+ * Подсказки по заводу: для части VIN модель однозначно определяется местом
+ * сборки (например, XW7 — только Camry во Всеволожске). Это лучше, чем
+ * показывать все 74 карточки Toyota.
+ */
+const PLANT_HINTS = {
+  XW7: { modelHint: 'Camry', modelHints: ['Camry'] },
+  NMT: { modelHint: 'Corolla', modelHints: ['Corolla'] },
+  VNK: { modelHint: 'Yaris', modelHints: ['Yaris', 'Yaris Cross'] },
+  SB1: { modelHint: 'Avensis', modelHints: ['Avensis', 'Auris'] },
+  '2T2': { modelHint: 'RX', modelHints: ['RX'] },
+};
+
+/**
  * Дополнительные подсказки по VIN/марке. Возвращает null или
  * { modelHint, modelHints, genTokens }.
  */
 export function detectVinExtra(vin, wmi, brands) {
-  if (brands.includes('Toyota') || brands.includes('Lexus')) return null;
+  if (brands.includes('Toyota') || brands.includes('Lexus')) {
+    const plant = PLANT_HINTS[wmi];
+    if (plant) return { modelHint: plant.modelHint, modelHints: plant.modelHints, genTokens: [] };
+    return null;
+  }
 
   if (brands.includes('Nissan') || brands.includes('Infiniti')) {
     return detectNissan(vin);

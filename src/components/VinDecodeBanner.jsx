@@ -1,7 +1,16 @@
 import React from 'react';
 import { FileSearch, X, Calendar, Car, Cpu, Loader2, AlertCircle } from 'lucide-react';
 
-export default function VinDecodeBanner({ vinInfo, loading, brandMissing, modelMissing, onClear }) {
+export default function VinDecodeBanner({
+  vinInfo,
+  loading,
+  brandMissing,
+  modelMissing,
+  confidence = 'none',
+  alternatives = [],
+  matchCount = 0,
+  onClear,
+}) {
   if (!vinInfo) return null;
 
   // Plain-language reason why the grid is wide or empty.
@@ -12,19 +21,32 @@ export default function VinDecodeBanner({ vinInfo, loading, brandMissing, modelM
       `Год по символу VIN неоднозначен: подходит ${vinInfo.year} или ${vinInfo.yearAlt} — учтены оба варианта`
     );
   }
+  if (alternatives.length > 0) {
+    notes.push(
+      `VIN подходит также для: ${alternatives.join(', ')} — показаны карточки основной модели. Если ваша машина другой модели, выберите семейство в шаге 2`
+    );
+  }
   if (brandMissing) {
     notes.push(`Марка ${vinInfo.brands.join(' / ')} распознана, но карточек этой марки в каталоге нет`);
   } else if (modelMissing) {
-    notes.push(`Модель «${vinInfo.modelHint}» распознана, но её нет в каталоге — показаны все карточки марки`);
-  } else if (!vinInfo.modelHint && vinInfo.brands.length > 0) {
+    notes.push(
+      vinInfo.modelHint
+        ? `Модель «${vinInfo.modelHint}» распознана, но её нет в каталоге — показаны все карточки марки${matchCount ? ` (${matchCount})` : ''}`
+        : `Модель по VIN не определена — показаны все карточки марки${matchCount ? ` (${matchCount})` : ''}, уточните в шаге 2`
+    );
+  } else if (!vinInfo.modelHint && vinInfo.brands.length > 0 && !loading) {
     notes.push(
       vinInfo.online === false
-        ? 'Модель не определена: интернет-справочник недоступен, выберите семейство в шаге 2'
+        ? 'Модель не определена: онлайн-справочник недоступен, выберите семейство в шаге 2'
         : 'Модель не определена — выберите семейство в шаге 2'
     );
   }
-  if (vinInfo.brands.length === 0) {
-    notes.push('Марка не распознана — проверьте VIN (17 символов, без букв I, O, Q)');
+  if (vinInfo.brands.length === 0 && !loading) {
+    notes.push(
+      vinInfo.isFrame
+        ? 'Кузовной номер не распознан ни в локальном, ни в онлайн-справочнике — проверьте код (например, ZRE172 или ACV40-0123456)'
+        : 'Марка не распознана — проверьте VIN (17 символов, без букв I, O, Q)'
+    );
   }
 
   return (
@@ -45,7 +67,7 @@ export default function VinDecodeBanner({ vinInfo, loading, brandMissing, modelM
               {loading && (
                 <span className="inline-flex items-center gap-1 text-[12px] font-sans text-slate-500 dark:text-slate-400">
                   <Loader2 className="w-3 h-3 animate-spin" />
-                  уточнение через NHTSA...
+                  {vinInfo.isFrame ? 'поиск в онлайн-справочнике кузовов...' : 'уточнение через NHTSA...'}
                 </span>
               )}
             </div>
