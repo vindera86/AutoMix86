@@ -65,7 +65,7 @@ export default function CardReveal({
   }, []);
 
   const side = index % 2 === 0 ? 'l' : 'r';
-  const delay = (index % 3) * 85;
+  const delay = (index % 3) * 60;
 
   return (
     <div
