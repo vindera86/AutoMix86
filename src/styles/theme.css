@@ -591,6 +591,66 @@ html.light .nav-link:hover {
   }
 }
 
+/* ================= WARP TO TOP (гиперпрыжок наверх) ================= */
+
+.warp-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+}
+
+.scroll-top-btn {
+  position: fixed;
+  z-index: 55;
+}
+
+.scroll-top-btn.is-warping {
+  border-color: rgba(240, 120, 50, 0.85);
+  box-shadow:
+    0 0 0 1px rgba(240, 120, 50, 0.32),
+    0 0 28px rgba(240, 120, 50, 0.46);
+}
+
+.scroll-top-btn.is-warping::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 18px;
+  border: 1px solid rgba(240, 120, 50, 0.65);
+  pointer-events: none;
+  animation: warp-ring 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.scroll-top-btn.is-warping svg {
+  animation: warp-arrow 0.55s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes warp-ring {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes warp-arrow {
+  0%,
+  100% {
+    transform: translateY(2.5px);
+  }
+  45% {
+    transform: translateY(-3px);
+  }
+  70% {
+    transform: translateY(-6px);
+    opacity: 0.55;
+  }
+}
+
 /* ================= BACKGROUND TAB ================= */
 
 html.is-hidden .sky-star,
@@ -622,6 +682,12 @@ html.is-hidden .sky-shooting-star {
     transition: none !important;
   }
   .card-reveal::after {
+    display: none !important;
+    animation: none !important;
+  }
+  .warp-canvas,
+  .scroll-top-btn.is-warping::after,
+  .scroll-top-btn.is-warping svg {
     display: none !important;
     animation: none !important;
   }
