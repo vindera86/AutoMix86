@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 import {
-  X,
   Copy,
   Check,
   Snowflake,
@@ -18,6 +17,7 @@ import {
   ShieldCheck,
   Printer,
   Bookmark,
+  LayoutGrid,
 } from 'lucide-react';
 import { detectMountType } from './WiperMountIcons';
 import { TimingBeltDiagram, PolyVRibDiagram, ClassicVBeltDiagram, ChainDiagram } from './BeltDiagrams';
@@ -183,14 +183,42 @@ const GROUP_ICONS = {
   kits: Package,
 };
 
+/** Короткие подписи для компактной панели систем: «Бронепровода» не влезают в плитку. */
+const SHORT_GROUP_LABEL = { wires: 'Провода' };
+
+const STATUS_TEXT = { exact: 'В базе', vin: 'Подбор по VIN', none: 'Не применяется' };
+
+function ConsumableTile({ group, info, active, onClick }) {
+  const Icon = GROUP_ICONS[group.id] || Wrench;
+  const status = STATUS_TEXT[info.status] || STATUS_TEXT.vin;
+  const label = SHORT_GROUP_LABEL[group.id] || group.label;
+
+  return (
+    <button
+      type="button"
+      className={`sys-tile is-${info.status}${active ? ' is-active' : ''}`}
+      onClick={onClick}
+      aria-pressed={active}
+      title={`${group.label}: ${info.primary || '—'} · ${status}`}
+    >
+      <span className="sys-tile-top">
+        <Icon className="sys-tile-icon" aria-hidden="true" />
+        <span className="sys-tile-label">{label}</span>
+        <span className="sys-tile-led" aria-hidden="true" />
+      </span>
+      <span className="sys-tile-value">{info.primary || '—'}</span>
+    </button>
+  );
+}
+
 const PART_STATUS_VIEW = {
   exact: {
-    label: 'в базе',
-    className: 'border-[color:var(--border-color)] bg-[color:var(--bg-input)] text-[color:var(--text-muted)]',
+    label: 'В базе',
+    className: 'border-[color:var(--border-card)] bg-[color:var(--bg-input)] text-[color:var(--text-muted)]',
   },
-  vin: { label: 'по VIN', className: 'border-frost-400/35 bg-frost-500/10 text-frost-300' },
+  vin: { label: 'Подбор по VIN', className: 'border-frost-400/35 bg-frost-500/10 text-frost-300' },
   none: {
-    label: 'не применяется',
+    label: 'Не применяется',
     className: 'border-[color:var(--border-color)] bg-transparent text-[color:var(--text-muted)]',
   },
 };
@@ -198,32 +226,10 @@ const PART_STATUS_VIEW = {
 function PartStatus({ status }) {
   const view = PART_STATUS_VIEW[status] || PART_STATUS_VIEW.vin;
   return (
-    <span className={`mt-2 inline-flex w-fit rounded-md border px-2 py-0.5 font-sans text-[11px] font-semibold ${view.className}`}>
+    <span className={`mt-2.5 inline-flex w-fit items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[11px] font-semibold ${view.className}`}>
+      <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" aria-hidden="true" />
       {view.label}
     </span>
-  );
-}
-
-function ConsumableTile({ group, info, active, onClick }) {
-  const Icon = GROUP_ICONS[group.id] || Wrench;
-  const status =
-    info.status === 'exact' ? 'В базе' : info.status === 'vin' ? 'Подбор по VIN' : 'Не применяется';
-
-  return (
-    <button
-      type="button"
-      className={`consumable-tile${active ? ' is-active' : ''}${info.status === 'none' ? ' is-empty' : ''}`}
-      onClick={onClick}
-      aria-pressed={active}
-      title={`${group.label}: ${info.primary || '—'}`}
-    >
-      <span className="consumable-tile-head">
-        <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        {group.label}
-      </span>
-      <span className="consumable-tile-value">{info.primary || '—'}</span>
-      <span className={`consumable-tile-status is-${info.status}`}>{status}</span>
-    </button>
   );
 }
 
@@ -237,6 +243,7 @@ export default function CarDetailModal({
   isInGarage = false,
 }) {
   const dialogRef = useRef(null);
+  const panelRef = useRef(null);
   const bodyRef = useRef(null);
   const [tab, setTab] = useState(TAB_MAP[initialTab] || 'plugs');
 
@@ -253,7 +260,12 @@ export default function CarDetailModal({
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (car && !dialog.open) dialog.showModal();
+    if (car && !dialog.open) {
+      dialog.showModal();
+      // Фокус — на панель, а не на первую вкладку: иначе браузер рисует
+      // вокруг «Свечей» рамку фокуса при каждом открытии техкарты.
+      panelRef.current?.focus({ preventScroll: true });
+    }
     if (!car && dialog.open) dialog.close();
   }, [car]);
 
@@ -320,49 +332,39 @@ export default function CarDetailModal({
       className="m-auto w-[96vw] max-w-[1180px] rounded-2xl border-0 bg-transparent p-0 text-[color:var(--text-primary)] backdrop:bg-black/80 focus:outline-none"
     >
       {createPortal(<PrintSpec car={car} oem={oem} />, document.body)}
-      <div className="sheet-panel" onClick={(e) => e.stopPropagation()}>
-        <div className="sheet-head">
-          <div className="sheet-head-row">
-            <div className="sheet-head-copy min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="rounded-md border border-amberGold-500/40 bg-amberGold-500/12 px-2 py-0.5 font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-amberGold-400">
-                  {car.brand}
-                </span>
-                <span className="rounded-md border border-[color:var(--border-color)] bg-[color:var(--bg-input)] px-2 py-0.5 font-sans text-[11px] text-[color:var(--text-secondary)]">
-                  {car.years}
-                </span>
-                <span className="font-sans text-[11px] text-[color:var(--text-muted)]">№ {car.id}</span>
+      <div ref={panelRef} tabIndex={-1} className="sheet-panel car-sheet focus:outline-none" onClick={(e) => e.stopPropagation()}>
+        <header className="car-hero">
+          {/* Живой фон шапки: перелив в палитре модульного меню (янтарь + холодный синий) */}
+          <div className="car-hero-aurora" aria-hidden="true">
+            <span className="car-hero-blob car-hero-blob--a" />
+            <span className="car-hero-blob car-hero-blob--b" />
+            <span className="car-hero-blob car-hero-blob--c" />
+            <span className="car-hero-blob car-hero-blob--d" />
+            <span className="car-hero-sheen" />
+          </div>
+          <span className="car-hero-grid" aria-hidden="true" />
+          <span className="car-hero-scan" aria-hidden="true" />
+
+          <div className="car-hero-inner">
+            <div className="car-hero-copy">
+              <div className="car-hero-chips">
+                <span className="car-chip car-chip--brand">{car.brand}</span>
+                <span className="car-chip">{car.years}</span>
+                <span className="car-chip car-chip--id">№ {car.id}</span>
               </div>
 
-              <h2 id="car-dialog-title" className="sheet-title">
+              <h2 id="car-dialog-title" className="car-hero-title">
                 {formatCarTitle(car)}
               </h2>
 
-              <p className="mt-1 flex items-start gap-1.5 font-sans text-[12.5px] text-[color:var(--text-muted)]">
-                <Wrench className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amberGold-500" />
+              <p className="car-hero-engine">
+                <Wrench className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{car.engine}</span>
               </p>
 
-              <div className="sheet-quickfacts">
-                <span>
-                  <span className="sheet-quickfacts-k">ГРМ</span>
-                  <b>{drive.label}</b>
-                </span>
-                <span>
-                  <span className="sheet-quickfacts-k">Расходники</span>
-                  <b>
-                    {partCount} из {PART_GROUPS.length}
-                  </b>
-                </span>
-                <span>
-                  <span className="sheet-quickfacts-k">Комплектов</span>
-                  <b>{kits.length}</b>
-                </span>
-              </div>
-
               {hasMultiEngine && (
-                <p className="mt-1.5 flex max-w-xl items-start gap-1.5 text-[12px] leading-relaxed text-amberGold-300">
-                  <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                <p className="car-hero-warn">
+                  <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>
                     Запись охватывает моторы {engineVariants.join(' / ')} л. Артикулы могут отличаться — сверьте по VIN.
                   </span>
@@ -370,82 +372,63 @@ export default function CarDetailModal({
               )}
             </div>
 
-            <div className="sheet-head-aside">
-              <div className="flex shrink-0 items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => onToggleGarage?.(car)}
-                  aria-pressed={isInGarage}
-                  className={`flex h-9 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
-                    isInGarage
-                      ? 'border-amberGold-500/60 bg-amberGold-500 text-[#14181d]'
-                      : 'border-[color:var(--border-color)] text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)]'
-                  }`}
-                  title={isInGarage ? 'Убрать из гаража' : 'Добавить в гараж'}
-                  aria-label={isInGarage ? 'Убрать из гаража' : 'Добавить в гараж'}
-                >
-                  <Bookmark className="h-3.5 w-3.5" fill={isInGarage ? 'currentColor' : 'none'} />
-                  <span className="hidden md:inline">{isInGarage ? 'В гараже' : 'В гараж'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={copyForClient}
-                  className="btn-primary !px-3 !py-2 !text-xs"
-                  title="Скопировать сводку для клиента"
-                >
-                  <Copy className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Клиенту</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={printSpec}
-                  className="grid h-9 w-9 place-items-center rounded-xl border border-[color:var(--border-color)] text-[color:var(--text-secondary)] transition-colors hover:text-[color:var(--text-primary)] cursor-pointer"
-                  title="Печать"
-                  aria-label="Печать"
-                >
-                  <Printer className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="grid h-9 w-9 place-items-center rounded-xl border border-[color:var(--border-color)] text-[color:var(--text-secondary)] transition-colors hover:text-[color:var(--text-primary)] cursor-pointer"
-                  title="Закрыть (Esc)"
-                  aria-label="Закрыть"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className={`sheet-car${carImage.kind === 'photo' ? ' is-photo' : ''}`}>
-                <img
-                  src={carImage.src}
-                  alt={`${car.brand} ${formatCarTitle(car)}`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </div>
+            <figure className={`car-hero-media${carImage.kind === 'photo' ? ' is-photo' : ''}`}>
+              <span className="car-hero-glow" aria-hidden="true" />
+              <span className="car-hero-reticle" aria-hidden="true" />
+              <img
+                className="car-hero-img"
+                src={carImage.src}
+                alt={`${car.brand} ${formatCarTitle(car)}`}
+                decoding="async"
+              />
+            </figure>
           </div>
-        </div>
 
-        <div className="sheet-tabs">
+          <div className="car-hero-stats">
+            <span className="car-stat">
+              <Settings aria-hidden="true" />
+              <span>
+                <i>Привод ГРМ</i>
+                <b>{drive.label}</b>
+              </span>
+            </span>
+            <span className="car-stat">
+              <Package aria-hidden="true" />
+              <span>
+                <i>Расходники</i>
+                <b>
+                  {partCount} из {PART_GROUPS.length}
+                </b>
+              </span>
+            </span>
+            <span className="car-stat">
+              <LayoutGrid aria-hidden="true" />
+              <span>
+                <i>Комплекты ТО</i>
+                <b>{kits.length}</b>
+              </span>
+            </span>
+            <span className="car-hero-mark" aria-hidden="true">
+              NV86 · Техкарта
+            </span>
+          </div>
+        </header>
+
+        <div className="sheet-tabs car-modal-tabs">
           <LiquidTabs items={TABS} value={tab} onChange={setTab} ariaLabel="Разделы техкарты" size="sm" />
         </div>
 
-        <div ref={bodyRef} className="sheet-body">
-          <section className="spec-block" aria-label="Расходники этой машины">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="spec-block-title">
-                <Package className="h-3.5 w-3.5 text-amberGold-500" /> Что входит в техкарту
+        <div ref={bodyRef} className="sheet-body car-modal-body">
+          <section className="sys-panel" aria-label="Системы автомобиля">
+            <div className="sys-head">
+              <span className="sys-title">
+                <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" /> Системы авто
               </span>
-              <span className="font-sans text-[11.5px] text-[color:var(--text-muted)]">
-                {partCount} направлений · {kits.length} компл.
+              <span className="sys-meta">
+                {partCount} из {PART_GROUPS.length} в базе · {kits.length} компл.
               </span>
             </div>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-[color:var(--text-secondary)]">
-              Расходники этой машины собраны в одном месте. Нажмите на блок, чтобы открыть раздел.
-            </p>
-            <div className="consumables-grid mt-3">
+            <div className="sys-rail">
               {PART_GROUPS.map((group) => (
                 <ConsumableTile
                   key={group.id}
@@ -770,6 +753,49 @@ export default function CarDetailModal({
             </>
           )}
         </div>
+
+        <footer className="car-foot">
+          <span className="car-foot-hint">
+            <Info className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            Данные справочные — сверяйте артикулы по VIN
+          </span>
+          <div className="car-foot-actions">
+            <button
+              type="button"
+              onClick={() => onToggleGarage?.(car)}
+              aria-pressed={isInGarage}
+              className={`car-act${isInGarage ? ' is-on' : ''}`}
+              title={isInGarage ? 'Убрать из гаража' : 'Добавить в гараж'}
+              aria-label={isInGarage ? 'Убрать из гаража' : 'Добавить в гараж'}
+            >
+              <Bookmark className="h-3.5 w-3.5" fill={isInGarage ? 'currentColor' : 'none'} aria-hidden="true" />
+              <span>{isInGarage ? 'В гараже' : 'В гараж'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={copyForClient}
+              className="car-act car-act--primary"
+              title="Скопировать сводку для клиента"
+            >
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Клиенту</span>
+            </button>
+            <button
+              type="button"
+              onClick={printSpec}
+              className="car-act car-act--icon"
+              title="Печать"
+              aria-label="Печать"
+            >
+              <Printer className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <span className="car-foot-sep" aria-hidden="true" />
+            <button type="button" onClick={onClose} className="car-act car-act--done" title="Закрыть (Esc)">
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Готово</span>
+            </button>
+          </div>
+        </footer>
       </div>
     </dialog>
   );
