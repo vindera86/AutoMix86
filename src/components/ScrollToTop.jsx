@@ -6,7 +6,7 @@ import { ArrowUp } from 'lucide-react';
  * экрана проносится поток частиц-искр со свечением у верхнего края.
  * Вся отрисовка — один canvas на ~1 секунду; в покое ничего не работает.
  */
-export default function ScrollToTop() {
+export default React.memo(function ScrollToTop() {
   const [visible, setVisible] = useState(false);
   const [warping, setWarping] = useState(false);
   const warpingRef = useRef(false);
@@ -305,4 +305,4 @@ export default function ScrollToTop() {
       </button>
     </>
   );
-}
+});

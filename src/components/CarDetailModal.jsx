@@ -25,6 +25,7 @@ import LiquidTabs from './LiquidTabs';
 import { getCarImage } from '../utils/carImages';
 import { formatCarTitle, getTimingBadge, parseSparkThreadSpecs, parseWipersSpecs } from '../utils/smartSearch';
 import { PART_GROUPS, getPartInfo, getKits, countCarParts, cleanOem } from '../utils/parts';
+import { splitTopLevel, parseDensoGroups } from '../utils/plugText';
 
 /** Одна запись может покрывать несколько моторов: артикулы у них разные. */
 function getEngineDisplacements(engine) {
@@ -98,10 +99,7 @@ function Field({ label, value }) {
 }
 
 function splitPills(text = '') {
-  return String(text)
-    .split(/\s*[\/|]\s*/)
-    .map((s) => s.trim())
-    .filter(Boolean);
+  return splitTopLevel(String(text), '/|');
 }
 
 /**
@@ -485,9 +483,25 @@ export default function CarDetailModal({
                     </div>
                     <div className="spec-block">
                       <span className="spec-block-title">Denso</span>
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        {splitPills(car.denso).map((part) => (
-                          <Article key={part} value={part} label="Denso" onCopied={copy} />
+                      <div className="mt-2 flex flex-col gap-2.5">
+                        {parseDensoGroups(car.denso).map((group, groupIndex) => (
+                          <div key={`${group.label || 'denso'}-${groupIndex}`} className="flex flex-col gap-1">
+                            {group.label && (
+                              <span className="font-sans text-[11px] font-semibold leading-snug text-[color:var(--text-muted)]">
+                                {group.label}
+                              </span>
+                            )}
+                            <div className="flex flex-wrap gap-1.5">
+                              {group.plugs.map((part, partIndex) => (
+                                <Article
+                                  key={`${part}-${partIndex}`}
+                                  value={part}
+                                  label="Denso"
+                                  onCopied={copy}
+                                />
+                              ))}
+                            </div>
+                          </div>
                         ))}
                       </div>
                     </div>

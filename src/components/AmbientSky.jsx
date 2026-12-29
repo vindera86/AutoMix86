@@ -7,7 +7,7 @@ import React from 'react';
  * themes. They are plain gradients: no animation frames, no particles, so this
  * costs nothing while the catalogue scrolls.
  */
-export default function AmbientSky({ theme }) {
+export default React.memo(function AmbientSky({ theme }) {
   const isDark = theme === 'dark';
 
   return (
@@ -36,4 +36,4 @@ export default function AmbientSky({ theme }) {
       />
     </div>
   );
-}
+});

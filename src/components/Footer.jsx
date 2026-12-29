@@ -1,7 +1,7 @@
 import React from 'react';
 import { Snowflake, ShieldCheck, MapPin, Gauge, Flame, Settings, Wind } from 'lucide-react';
 
-export default function Footer({ totalCars = 0 }) {
+export default React.memo(function Footer({ totalCars = 0 }) {
   return (
     <footer className="mt-16 w-full border-t border-[color:var(--border-color)] bg-[color:var(--bg-panel)]">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -74,4 +74,4 @@ export default function Footer({ totalCars = 0 }) {
       </div>
     </footer>
   );
-}
+});

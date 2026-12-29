@@ -10,7 +10,7 @@ import { getPartInfo } from '../utils/parts';
  * «Мой гараж»: список авто, сохранённых в localStorage браузера.
  * Данные не уходят на сервер и остаются на этом устройстве.
  */
-export default function GarageDrawer({
+export default React.memo(function GarageDrawer({
   isOpen,
   onClose,
   cars = [],
@@ -181,4 +181,4 @@ export default function GarageDrawer({
       </div>
     </div>
   );
-}
+});

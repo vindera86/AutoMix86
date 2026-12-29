@@ -9,7 +9,7 @@ export default defineConfig({
     host: true,
     watch: {
       // ignore transient editor / atomic-write artifacts (they can lock the watcher)
-      ignored: ['**/*.tmpdir/**', '**/.*.tmp', '**/*.tmp'],
+      ignored: ['**/*.tmpdir/**', '**/.*.tmp', '**/*.tmp']
     }
   }
 });

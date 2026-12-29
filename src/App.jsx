@@ -14,6 +14,8 @@ import Header from './components/Header';
 import AmbientSky from './components/AmbientSky';
 import Hero from './components/Hero';
 import FilterBar from './components/FilterBar';
+import VehiclePicker from './components/VehiclePicker';
+import PickerHint from './components/PickerHint';
 import CarCard from './components/CarCard';
 import CompareDrawer from './components/CompareDrawer';
 import GarageDrawer from './components/GarageDrawer';
@@ -37,12 +39,14 @@ import {
 } from './utils/vinDecoder';
 import { matchVinCars } from './utils/vinMatch';
 import { scoreCarMatch } from './utils/smartSearch';
+import { scrollToSection } from './utils/scrollToSection';
 import useGarage from './hooks/useGarage';
 
 // The detail modal + blueprint diagrams are by far the heaviest part of the app
 // and are only needed once a card is opened, so they load in their own chunk.
-const CarDetailModal = lazy(() => import('./components/CarDetailModal'));
-const SparkPlugGuideModal = lazy(() => import('./components/SparkPlugGuideModal'));
+// memo keeps the lazy modal idle while closed even when App state changes.
+const CarDetailModal = React.memo(lazy(() => import('./components/CarDetailModal')));
+const SparkPlugGuideModal = React.memo(lazy(() => import('./components/SparkPlugGuideModal')));
 
 const CARS_PER_PAGE = 24;
 
@@ -126,10 +130,15 @@ export default function App() {
     setSelectedCarTab(tab);
     setSelectedCar(car);
   }, []);
+  const handleCloseCar = useCallback(() => setSelectedCar(null), []);
+  const openGuide = useCallback(() => setIsGuideOpen(true), []);
+  const closeGuide = useCallback(() => setIsGuideOpen(false), []);
   const [compareList, setCompareList] = useState([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [isGarageOpen, setIsGarageOpen] = useState(false);
+  const [brandPickerRequest, setBrandPickerRequest] = useState(0);
+  const [vinPanelRequest, setVinPanelRequest] = useState(0);
   const { garageIds, isInGarage, toggleGarage, removeFromGarage, clearGarage } = useGarage();
   const [sortConfig, setSortConfig] = useState({ key: null, dir: 'asc' });
   const [vinInfo, setVinInfo] = useState(null);
@@ -377,11 +386,17 @@ export default function App() {
     [isVinSearch, vinInfo, carsData]
   );
 
+  // Каталог показывает карточки только после выбора марки (или при активном
+  // поиске/VIN). Пока стоит «Все марки», тяжёлая сетка не монтируется вовсе.
+  const queryActive = deferredQuery.trim().length > 0;
+  const catalogLocked = !selectedBrand && !queryActive;
+
   // Filtered cars logic.
   // The query is deferred: the input stays instant while the grid
   // re-renders at a lower priority, so typing never drops frames.
   const filteredCars = useMemo(() => {
     const q = deferredQuery.toLowerCase().trim();
+    if (!selectedBrand && !q) return [];
 
     let list = carsData.filter((car) => {
       if (selectedBrand && car.brand !== selectedBrand) return false;
@@ -491,7 +506,7 @@ export default function App() {
     setVisibleCount((prev) => Math.min(prev + CARS_PER_PAGE, filteredCars.length));
   };
 
-  const resetFilters = () => {
+  const resetFilters = useCallback(() => {
     setSelectedBrand('');
     setSelectedFamily('');
     setSelectedEngine('');
@@ -499,7 +514,21 @@ export default function App() {
     setSearchQuery('');
     setActiveQuickFilter('all');
     showToast('Фильтры сброшены');
-  };
+  }, [showToast]);
+
+  const openBrandPicker = useCallback(() => {
+    setBrandPickerRequest((value) => value + 1);
+    scrollToSection('filters');
+  }, []);
+
+  // Кнопка «VIN» в шапке и в hero раскрывает inline-панель проверки VIN.
+  const openVinPanel = useCallback(() => {
+    setVinPanelRequest((value) => value + 1);
+  }, []);
+
+  const clearVinSearch = useCallback(() => setSearchQuery(''), []);
+  const closeCompare = useCallback(() => setIsCompareOpen(false), []);
+  const closeGarage = useCallback(() => setIsGarageOpen(false), []);
 
   const handleToggleCompare = useCallback((car) => {
     setCompareList((prev) => {
@@ -521,14 +550,19 @@ export default function App() {
   // Set lookup instead of compareList.some() per card on every render
   const comparedIds = useMemo(() => new Set(compareList.map((c) => c.id)), [compareList]);
 
-  const handleRemoveFromCompare = (id) => {
+  const handleRemoveFromCompare = useCallback((id) => {
     setCompareList((prev) => prev.filter((c) => c.id !== id));
-  };
+  }, []);
 
-  const handleClearCompare = () => {
+  const handleClearCompare = useCallback(() => {
     setCompareList([]);
     showToast('Список сравнения очищен');
-  };
+  }, [showToast]);
+
+  const handleSelectFromCompare = useCallback((car) => {
+    setIsCompareOpen(false);
+    setSelectedCar(car);
+  }, []);
 
   const garageCars = useMemo(
     () =>
@@ -555,6 +589,14 @@ export default function App() {
     showToast('Гараж очищен');
   }, [clearGarage, showToast]);
 
+  const handleSelectFromGarage = useCallback(
+    (car) => {
+      setIsGarageOpen(false);
+      handleSelectCar(car, 'plugs');
+    },
+    [handleSelectCar]
+  );
+
   const hasActiveFilters = Boolean(
     selectedBrand || selectedFamily || selectedEngine || selectedYear || searchQuery || activeQuickFilter !== 'all'
   );
@@ -577,38 +619,44 @@ export default function App() {
         setViewMode={setViewMode}
         compareList={compareList}
         setIsCompareOpen={setIsCompareOpen}
-        onOpenGuide={() => setIsGuideOpen(true)}
+        onOpenGuide={openGuide}
+        onOpenVin={openVinPanel}
+        needsBrand={catalogLocked && dataState !== 'error'}
+        onOpenBrandPicker={openBrandPicker}
         theme={theme}
         onToggleTheme={toggleTheme}
         winterMode={winterMode}
         setWinterMode={setWinterMode}
         garageCount={garageIds.length}
         setIsGarageOpen={setIsGarageOpen}
-        totalCars={carsData.length}
-        filteredCount={filteredCars.length}
       />
 
-      {/* Hero with Search and Highlights */}
+      {/* Hero: фото-слайдер во весь экран, оффер и inline-проверка VIN */}
       <Hero
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
         carsData={carsData}
-        onSelectCar={handleSelectCar}
         totalCars={carsData.length}
         filteredCount={filteredCars.length}
         vinInfo={isVinSearch ? vinInfo : null}
-        vinMatches={isVinSearch && vinInfo ? filteredCars : null}
+        vinLoading={vinLoading}
+        vinPanelRequest={vinPanelRequest}
       />
 
-      {/* Main Catalog Workspace */}
-      <main
-        id="catalog"
-        className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20"
+      {/* Guided vehicle picker: шаги «Марка → Модель → Двигатель → Год» */}
+      <section
+        id="filters"
+        aria-label="Подбор автомобиля"
+        className="relative z-10 mx-auto w-full max-w-7xl scroll-mt-20 px-4 pt-2 sm:px-6 sm:pt-3 lg:px-8"
       >
-        
-        {/* Step-by-step cascading filters */}
-        <div id="filters" className="scroll-mt-20">
-        <FilterBar
+        <PickerHint
+          open={dataState === 'ready' && catalogLocked}
+          brandCount={brands.length}
+          totalCars={carsData.length}
+          onOpenVin={openVinPanel}
+        />
+        <VehiclePicker
+          carsData={carsData}
           brands={brands}
           families={families}
           engines={engines}
@@ -620,14 +668,30 @@ export default function App() {
           setSelectedEngine={setSelectedEngine}
           selectedYear={selectedYear}
           setSelectedYear={setSelectedYear}
-          activeQuickFilter={activeQuickFilter}
-          setActiveQuickFilter={setActiveQuickFilter}
-          resetFilters={resetFilters}
           filteredCount={filteredCars.length}
-          totalCars={carsData.length}
-          hasActiveFilters={hasActiveFilters}
+          needsBrand={catalogLocked}
+          brandPickerRequest={brandPickerRequest}
+          resetFilters={resetFilters}
         />
-        </div>
+      </section>
+
+      {/* Каталог монтируется, когда марка выбрана или активен поиск/VIN.
+          Пока каталог заперт, над подбором показывается только подсказка. */}
+      {(!catalogLocked || dataState === 'error') && (
+      <main
+        id="catalog"
+        className="relative z-10 mx-auto w-full max-w-7xl flex-1 scroll-mt-20 px-4 pt-5 sm:px-6 sm:pt-6 lg:px-8"
+      >
+        {dataState !== 'error' && (
+          <FilterBar
+            activeQuickFilter={activeQuickFilter}
+            setActiveQuickFilter={setActiveQuickFilter}
+            filteredCount={filteredCars.length}
+            totalCars={carsData.length}
+            hasActiveFilters={hasActiveFilters}
+            resetFilters={resetFilters}
+          />
+        )}
 
         {/* VIN Decoder Result Banner */}
         {isVinSearch && vinInfo && (
@@ -640,13 +704,13 @@ export default function App() {
               confidence={vinDecodeHints.confidence}
               alternatives={vinDecodeHints.alternatives}
               matchCount={filteredCars.length}
-              onClear={() => setSearchQuery('')}
+              onClear={clearVinSearch}
             />
           </Reveal>
         )}
 
         {/* Quick Result Summary when narrowed down to 1 exact car */}
-        {dataState === 'ready' && filteredCars.length === 1 && (
+        {dataState === 'ready' && !catalogLocked && filteredCars.length === 1 && (
           <QuickResultBanner
             car={filteredCars[0]}
             winterMode={winterMode}
@@ -775,6 +839,7 @@ export default function App() {
         )}
 
       </main>
+      )}
 
       {/* Floating Scroll to Top button with live percent */}
       <ScrollToTop />
@@ -784,43 +849,34 @@ export default function App() {
         <CarDetailModal
           car={selectedCar}
           initialTab={selectedCarTab}
-          onClose={() => setSelectedCar(null)}
+          onClose={handleCloseCar}
           onCopyText={copyToClipboard}
           winterMode={winterMode}
           onToggleGarage={handleToggleGarage}
           isInGarage={selectedCar ? isInGarage(selectedCar.id) : false}
         />
-        <SparkPlugGuideModal
-          isOpen={isGuideOpen}
-          onClose={() => setIsGuideOpen(false)}
-        />
+        <SparkPlugGuideModal isOpen={isGuideOpen} onClose={closeGuide} />
       </Suspense>
 
       {/* Side-by-side Compare Drawer */}
       <CompareDrawer
         isOpen={isCompareOpen}
-        onClose={() => setIsCompareOpen(false)}
+        onClose={closeCompare}
         compareList={compareList}
         onRemoveFromCompare={handleRemoveFromCompare}
         onClearCompare={handleClearCompare}
-        onSelectCar={(car) => {
-          setIsCompareOpen(false);
-          setSelectedCar(car);
-        }}
+        onSelectCar={handleSelectFromCompare}
         onCopyText={copyToClipboard}
       />
 
       {/* «Мой гараж»: сохранённые авто из localStorage */}
       <GarageDrawer
         isOpen={isGarageOpen}
-        onClose={() => setIsGarageOpen(false)}
+        onClose={closeGarage}
         cars={garageCars}
         onRemove={handleRemoveFromGarage}
         onClear={handleClearGarage}
-        onSelectCar={(car) => {
-          setIsGarageOpen(false);
-          handleSelectCar(car, 'plugs');
-        }}
+        onSelectCar={handleSelectFromGarage}
         onCopyText={copyToClipboard}
       />
 

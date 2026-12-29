@@ -33,7 +33,7 @@ const VIEW_ITEMS = [
   { id: 'table', label: 'Таблица', icon: Table2, title: 'Вид: таблица' },
 ];
 
-export default function Header({
+export default React.memo(function Header({
   viewMode,
   setViewMode,
   compareList,
@@ -41,6 +41,9 @@ export default function Header({
   garageCount = 0,
   setIsGarageOpen,
   onOpenGuide,
+  onOpenVin,
+  needsBrand = false,
+  onOpenBrandPicker,
   theme,
   onToggleTheme,
   winterMode,
@@ -73,8 +76,10 @@ export default function Header({
         const catalog = document.getElementById('catalog');
         // «Обучение» — модалка, а не секция страницы, поэтому в scrollspy её нет.
         let current = 'home';
-        if (catalog && catalog.getBoundingClientRect().top <= 160) current = 'catalog';
+        // Подбор идёт раньше каталога, поэтому проверяем его первым:
+        // глубоко в каталоге активным должен оставаться «Каталог».
         if (picker && picker.getBoundingClientRect().top <= 140) current = 'picker';
+        if (catalog && catalog.getBoundingClientRect().top <= 160) current = 'catalog';
         setActive(current);
       });
     };
@@ -107,14 +112,21 @@ export default function Header({
       if (closeMenu) setMobileMenuOpen(false);
       setActive(id);
       if (id === 'home') goTo('home');
-      else if (id === 'catalog') goTo('catalog');
-      else if (id === 'picker') goTo('filters');
+      else if (id === 'catalog') {
+        // Пока марка не выбрана, каталог не смонтирован: ведём к подбору.
+        if (needsBrand && onOpenBrandPicker) {
+          setActive('picker');
+          onOpenBrandPicker();
+        } else {
+          goTo('catalog');
+        }
+      } else if (id === 'picker') goTo('filters');
       else if (id === 'vin') {
-        goTo('hero-search');
-        setTimeout(() => document.getElementById('hero-search')?.focus(), 420);
+        scrollLockUntil.current = Date.now() + 1200;
+        onOpenVin?.();
       } else if (id === 'guide') onOpenGuide();
     },
-    [onOpenGuide, goTo]
+    [needsBrand, onOpenBrandPicker, onOpenGuide, onOpenVin, goTo]
   );
 
   const hasSaved = garageCount > 0 || compareList.length > 0;
@@ -362,4 +374,4 @@ export default function Header({
       )}
     </>
   );
-}
+});

@@ -33,7 +33,7 @@ function DiffBadge({ diff }) {
   );
 }
 
-export default function CompareDrawer({
+export default React.memo(function CompareDrawer({
   isOpen,
   onClose,
   compareList,
@@ -308,4 +308,4 @@ export default function CompareDrawer({
       </div>
     </div>
   );
-}
+});

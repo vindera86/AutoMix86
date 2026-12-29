@@ -1,5 +1,6 @@
 import { getLadaParts } from '../data/ladaParts';
 import { getTimingBadge, parseWipersSpecs } from './smartSearch';
+import { splitTopLevel, stripParens } from './plugText';
 
 /**
  * Каталог запчастей NV86: девять направлений.
@@ -20,22 +21,17 @@ export const PART_GROUPS = [
 
 export const PART_GROUP_IDS = PART_GROUPS.map((g) => g.id);
 
-const SEP = /\s*\|\s*/;
-
 function firstChunk(text = '') {
-  return String(text).split(SEP)[0].trim();
+  return splitTopLevel(String(text), '|')[0] || '';
 }
 
 function restChunks(text = '') {
-  return String(text).split(SEP).slice(1).join(' · ').trim();
+  return splitTopLevel(String(text), '|').slice(1).join(' · ').trim();
 }
 
 /** Убирает пояснение в скобках, оставляя артикул. */
 function cleanArticle(text = '') {
-  return firstChunk(text)
-    .replace(/\([^)]*\)/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return stripParens(firstChunk(text));
 }
 
 function cleanOem(car) {

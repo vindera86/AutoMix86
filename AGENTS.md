@@ -9,12 +9,12 @@
 **NV86 AuToMix** — статическое одностраничное приложение (SPA) на React + Vite
 без собственного бэкенда и базы данных. Это каталог техкарт автомобилей:
 
-- **646 конфигураций**, **34 марки** (LADA/ВАЗ — 83 записи);
+- **699 конфигураций**, **34 марки** (LADA — 83 записи);
 - карточки с фото/рендерами, свечами NGK/Denso, типом привода ГРМ, дворниками
   и иконкой типа кузова;
 - техкарта автомобиля (модальное окно): свечи, ГРМ, ремни и ролики,
   зажигание (катушки, бронепровода, модули), дворники, комплекты;
-- каталог расходников по 9 направлениям, сравнение до 3 авто, «Мой гараж»,
+- 9 направлений расходников в техкарте, сравнение до 3 авто, «Мой гараж»,
   VIN/номер рамы, обучающий раздел по свечам;
 - тема «день/ночь» и зимний режим −40 °C.
 
@@ -46,7 +46,7 @@ npm.cmd run preview -- --port 4173 --strictPort
 ```
 index.html                  HTML-оболочка, тема до первой отрисовки, root
 package.json                React 18, Vite 6, Tailwind 3, lucide-react
-vite.config.js              base: './', порт 5173
+vite.config.js              base: './', плагин React, dev-сервер на порту 5173
 tailwind.config.js          цвета (carbon/amberGold/frost/steel), шрифты
 src/
   main.jsx                  #root, StrictMode, index.css + styles/theme.css
@@ -55,16 +55,20 @@ src/
   styles/theme.css          дизайн-слой поверх (карточки, панели, drawer'ы)
   components/
     Header.jsx              навигация, мобильное меню, тема, сравнение, гараж
-    Hero.jsx                первый экран, статы из PART_GROUPS
+    Hero.jsx                первый экран: фото-фон, оффер, статы, inline VIN
+    HeroSlider.jsx          фоновый слайдер: автопрокрутка, стрелки, точки, свайп
+    VehiclePicker.jsx       пошаговый подбор: марка → модель → двигатель → год
+    PickerHint.jsx          тонкая подсказка над подбором, пока каталог заперт
     AmbientSky.jsx          фон
-    FilterBar.jsx           бренд/семейство/двигатель/год/поиск/быстрые фильтры
+    FilterBar.jsx           компактная панель каталога: счётчик, быстрые фильтры, сброс
     CarCard.jsx             карточка (React.memo): фото, иконка кузова, факты, вкладки
+    CardReveal.jsx          появление карточек при скролле (общий IntersectionObserver)
     CarBodyIcon.jsx         8 SVG-силуэтов кузова
     TableView.jsx           табличный режим каталога
-    CarDetailModal.jsx      техкарта (lazy): 6 вкладок, плитки расходников
+    CarDetailModal.jsx      техкарта (lazy): 6 вкладок, панель «Системы авто»
+    BeltDiagrams.jsx        SVG-схемы ГРМ (ремень/цепь) и навесных ремней
     CompareDrawer.jsx       сравнение до 3 авто
     GarageDrawer.jsx        «Мой гараж» из localStorage
-    PartsSection.jsx        обзор направлений запчастей
     SparkPlugGuideModal.jsx обучающий гид по свечам (lazy, 7 вкладок)
     LiquidTabs.jsx          анимированные вкладки (items/value/onChange/size)
     ThemeToggle.jsx         переключатель темы
@@ -79,17 +83,22 @@ src/
     useDialogFocus.js       фокус в диалогах, Esc, возврат фокуса
   utils/
     parts.js                9 групп запчастей, getPartInfo, getKits
+    plugText.js             разбор строк Denso/NGK: деление по `/` и `|` только вне скобок
     smartSearch.js          поиск, title, бейджи ГРМ, разбор характеристик
     carImages.js            getCarImage → { src, kind: 'render' | 'photo' }
     carBodyType.js          getCarBodyType(car) → тип кузова для иконки
     vinDecoder.js           VIN/рамный номер, NHTSA vPIC, кэш
+    vinMatch.js             сопоставление VIN с карточками каталога
+    vinRules.js             офлайн-правила VDS (VAG и другие марки)
     highlightMatch.jsx      подсветка совпадений поиска
     scrollToSection.js      плавный скролл с учётом шапки
   data/
-    cars.json               646 конфигураций; схема ниже
+    cars.json               699 конфигураций; схема ниже
     ladaParts.js            справочник запчастей LADA/ВАЗ
-    carPhotos.json          фото Exist по id (для не-LADA)
-public/assets/              cars/, guide/, hero/, mounts/, plugs/, logo.*
+    carPhotos.json          фото Exist по id (550 карточек, не-LADA)
+    carGallery.json         wiki-фото по id для карточек без фото Exist (106)
+    vinWmi.js               офлайн-справочник WMI (первые 3 символа VIN)
+public/assets/              cars/, guide/, mounts/, plugs/, logo.*
 dist/                       результат сборки (не редактировать вручную)
 .agents/rules/              правила проекта (читать обязательно)
 .github/workflows/          deploy.yml — автодеплой на GitHub Pages
@@ -107,7 +116,7 @@ dist/                       результат сборки (не редакти
 
 ```json
 {
-  "id": 1, "brand": "Lada", "family": "Lada Vesta",
+  "id": 1, "brand": "LADA", "family": "Lada Vesta",
   "model": "Vesta I / Cross / SW / NG", "engine": "...", "years": "2015–...",
   "oem": "...", "ngk": "...", "denso": "...", "bosch": "...",
   "thread": "...", "intervalNormal": "...", "intervalWinter": "...",
@@ -118,12 +127,18 @@ dist/                       результат сборки (не редакти
 - `id` — уникальный числовой идентификатор (используется в `?car=`, гараже,
   сравнении, фото).
 - `brand`/`family` — по ним строятся фильтры и группировка; сохраняй
-  существующие написания (`Lada`, `Lada Vesta`, `Volkswagen`, ...).
+  существующие написания (`LADA`, `Lada Vesta`, `Volkswagen`, ...). Бренд в
+  данных — `LADA` (заглавными), поэтому в `?brand=` и подписях используй его.
 - `timing` — строка с описанием привода ГРМ; `getTimingBadge` определяет тип
   (`chain`/`gear`/`belt`/`none`) для бейджа и фильтра «Цепь».
 - Для LADA `getPartInfo` берёт `belts/rollers/coils/wires/modules` из
   `src/data/ladaParts.js`; остальные бренды используют поля `cars.json` и
   статусы «по VIN»/«не применяется».
+- `denso` — строка по каталогу Denso 2020: `PLUG (номер, зазор GAP) / TT / IRTT (Iridium TT)`,
+  у многомоторных авто группы через `|` (`ENGINE: ...`), дизели — `накал Denso DG-xxx (V)`,
+  непокрытые моторы помечены «нет в каталоге 2020» (подробности и исключения — в `SOURCES.md` §3).
+  Разбор строк в UI идёт через `src/utils/plugText.js` (`splitTopLevel`, `stripParens`,
+  `parseDensoGroups`): `/` и `|` внутри скобок (даты, перечисления моторов) не считаются разделителями.
 
 `App.jsx` загружает `cars.json` через `fetch(carsUrl)` (`?url` из Vite),
 фильтрует `useMemo`, сортирует, показывает по 24 карточки и синхронизирует
@@ -132,7 +147,7 @@ dist/                       результат сборки (не редакти
 ### URL-параметры
 
 `brand`, `family`, `engine`, `year`, `q`, `filter` (`chain|iridium|vin`),
-`part`, `view` (`table|grid`), `car` (id для глубокой ссылки на техкарту).
+`view` (`table|grid`), `car` (id для глубокой ссылки на техкарту).
 При изменении логики фильтров проверяй, что ссылка воспроизводит состояние.
 
 ### localStorage
@@ -152,14 +167,46 @@ dist/                       результат сборки (не редакти
 - `App.jsx` владеет всем состоянием; дочерние компоненты получают данные и
   колбэки пропсами. `CarCard` обёрнут в `React.memo` — сохраняй стабильность
   пропсов (`useCallback` в App).
+- Первый экран (`Hero.jsx` + `HeroSlider.jsx`) — без обычного поля поиска:
+  фоном во всю секцию идёт слайдер из 5 реальных студийных кадров
+  (`public/assets/hero/car-hero.webp` и `public/assets/cars/{suv,sedan,hatch,van}.jpg`).
+  Кадры сменяются плавным crossfade по `opacity` с лёгким `transform: scale`,
+  поверх — тёмный градиент, слева оффер, статы из данных, кнопки
+  «Подобрать по авто» и «Проверить VIN». Автопрокрутка (6.5 с) встаёт на паузу
+  по кнопке, при наведении, вне экрана и в фоновой вкладке; есть стрелки,
+  точки с прогрессом и свайп. Первый экран остаётся тёмным в обеих темах,
+  поэтому текст и inline-панель VIN читаемы и в light-теме.
+- `VehiclePicker.jsx` живёт в секции `#filters` перед `main#catalog`: шаги
+  `марка → модель → двигатель → год`, поиск по вариантам, пресеты года,
+  чипы выбранного и CTA-скролл к каталогу. Шаги «Модель» и «Двигатель»
+  заблокированы, пока не выбрана марка; плитки «Все марки» нет.
+- Пока каталог заперт (`catalogLocked = !selectedBrand && !queryActive`), над
+  подборщиком показывается тонкая подсказка `PickerHint`: «Начните с марки —
+  выберите её в подборе ниже, и каталог откроется сразу. Или проверьте VIN /
+  номер кузова» (ссылка раскрывает inline-панель VIN), справа — счётчик
+  `N марки · M конфигураций`. `main#catalog` с `FilterBar` и сеткой в этом
+  состоянии не монтируется. После выбора марки или активного поиска/VIN
+  подсказка сворачивается через `grid-template-rows` + opacity, и каталог
+  появляется. Пункт «Каталог» в шапке, пока каталог заперт, ведёт к поиску
+  марки в подборе.
+- `FilterBar.jsx` в каталоге — только компактная панель результатов: счётчик,
+  быстрые фильтры `LiquidTabs` (`all|chain|iridium|vin`), бейдж и сброс.
+- VIN-поток: кнопка «Проверить VIN» в Hero или пункт «VIN» в шапке раскрывает
+  inline-панель `#vin-check` (`#vin-input`) и фокусирует поле; статус
+  декодирования живой (локально + NHTSA), Enter скроллит к каталогу, Escape
+  сначала очищает запрос, затем закрывает панель. При `?q=...` панель
+  открывается сразу. Закрытие панели очищает поиск.
 - Модалки техкарты и гида грузятся лениво (`lazy`/`Suspense`); сравнение и
   гараж — обычные условно рендерящиеся drawer'ы с `useDialogFocus` и
   `useBodyScrollLock`.
 - В техкарте 6 вкладок: `plugs`, `timing`, `drive`, `ignition`, `wipers`,
-  `kits`. Сверху — плитки 9 направлений (`.consumables-grid`), клик по плитке
-  переключает вкладку через `GROUP_TAB`/`ACTIVE_GROUP`.
+  `kits`. Сверху — панель «Системы авто» (`.sys-panel` / `.sys-rail`) с
+  9 плитками направлений, клик по плитке переключает вкладку через
+  `GROUP_TAB`/`ACTIVE_GROUP`.
+- Карточки каталога оборачиваются в `CardReveal` (появление при скролле через
+  общий `IntersectionObserver`), схемы в техкарте рисует `BeltDiagrams`.
 - Иконка кузова в карточке — `CarBodyIcon` + `getCarBodyType`; тип вычисляется
-  эвристикой по `brand/family/model` (8 вариантов, все 646 записей покрыты).
+  эвристикой по `brand/family/model` (8 вариантов, все 699 записей покрыты).
 
 ## 5. Как добавить новую модель
 
@@ -167,9 +214,11 @@ dist/                       результат сборки (не редакти
    уникальным id**, заполнив все поля (пустых строк лучше избегать; если
    артикул не применяется — явно напиши это, как в существующих записях).
 2. Если у модели есть реальное фото Exist — добавь его в
-   `src/data/carPhotos.json` по id. Иначе сработает сток по типу кузова.
-   Для LADA проверь/добавь правило в `src/utils/carImages.js`
-   (`LADA_FAMILIES`) и рендер в `public/assets/cars/lada/`.
+   `src/data/carPhotos.json` по id. Для LADA проверь/добавь правило в
+   `src/utils/carImages.js` (`LADA_FAMILIES`) и рендер в
+   `public/assets/cars/lada/`. Если фото Exist нет, можно указать файл в
+   `src/data/carGallery.json` (`public/assets/cars/wiki/`), иначе сработает
+   сток по типу кузова (4 студийных снимка).
 3. Для LADA/ВАЗ при новом моторе добавь правило в `src/data/ladaParts.js`
    (ключ семейства и `rollers/accessoryRoller/coils/wires/modules` со
    статусами `exact|vin|none`) и проверь, что функция возвращает правило для
@@ -182,9 +231,10 @@ dist/                       результат сборки (не редакти
    иконка, все вкладки техкарты, фильтры, мобильная ширина. Полезно прогнать
    быстрый Node-скрипт: сколько всего записей, сколько без правила
    `getLadaParts`/`getCarBodyType`.
-6. Не забудь проверить, что счётчики в `Hero.jsx`, `PartsSection.jsx` и
-   `CarDetailModal.jsx` берут числа из `PART_GROUPS.length`/данных, а не
-   захардкожены.
+6. Не забудь проверить, что счётчики в `Hero.jsx` (`totalCars`, `brandCount`
+   по `carsData`), `VehiclePicker.jsx` (`brandCounts`, `familyCounts`),
+   `FilterBar.jsx` и `CarDetailModal.jsx` (`PART_GROUPS.length`, `partCount`)
+   берут числа из данных, а не захардкожены.
 
 ## 6. Как добавить направление запчастей
 
@@ -196,7 +246,8 @@ dist/                       результат сборки (не редакти
 3. Для LADA добавь поля в правила `src/data/ladaParts.js`.
 4. `getKits`/`countCarParts` при необходимости; тексты «N направлений»
    подтянутся автоматически из `PART_GROUPS.length`.
-5. Проверь плитку в обзоре техкарты, заголовок и мобильную раскладку.
+5. Проверь плитку в панели «Системы авто» техкарты (`.sys-rail`), заголовок
+   и мобильную раскладку.
 
 ## 7. Стили и производительность
 
@@ -208,8 +259,19 @@ dist/                       результат сборки (не редакти
 - Уже сделано (не откатывать): без `filter: drop-shadow`/`backdrop-filter` на
   карточках и оверлеях; `will-change` только на реально анимируемых
   transform-элементах; `content-visibility: auto` с `contain-intrinsic-size`
-  для карточек; `React.memo` у `CarCard`; `useMemo` для тяжёлых вычислений
+  для карточек; `React.memo` у `CarCard`, `Hero`, `FilterBar`, `PickerHint`,
+  `Header`, drawer'ов и lazy-модалок; `useMemo` для тяжёлых вычислений
   (в `CompareDrawer` — строго **до** `if (!isOpen) return null`).
+- Каталог не монтирует `main#catalog` (панель результатов и карточки), пока не
+  выбрана марка (исключение — активный поиск/VIN): над подборщиком остаётся
+  только тонкая подсказка `PickerHint`, которая сворачивается после выбора.
+- `HeroSlider`, `VehiclePicker` и `PickerHint` анимируются только `transform`/`opacity`
+  и CSS-переходами без `backdrop-filter`/`filter`: автопрокрутка слайдера
+  замирает по паузе, при наведении, вне экрана и в фоновой вкладке;
+  `prefers-reduced-motion` отключает анимации, автопрокрутку и прячет кнопку
+  паузы. Inline-панель VIN раскрывается через `grid-template-rows` + opacity,
+  без перезагрузки страницы. Для фона первого экрана используются только
+  реальные студийные снимки (`hero/car-hero.webp` и `cars/{suv,sedan,hatch,van}.jpg`).
 - Шрифты системные, `antialiased` на `body` не добавлять.
 - Изображения: только реальные фото/рендеры в `webp/png/jpg`, `loading="lazy"`,
   `decoding="async"`. Для креплений дворников и свечей запрещены примитивные

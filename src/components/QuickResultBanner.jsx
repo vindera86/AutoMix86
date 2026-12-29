@@ -1,6 +1,7 @@
 import React from 'react';
 import { Flame, Settings, Wind, Snowflake, MessageSquare, ChevronRight } from 'lucide-react';
 import { formatCarTitle } from '../utils/smartSearch';
+import { splitTopLevel } from '../utils/plugText';
 
 /**
  * Один точный результат: вместо сетки из одной карточки — сводка.
@@ -12,7 +13,7 @@ export default function QuickResultBanner({ car, winterMode, onOpenModal, onCopy
 
   const fullTitle = formatCarTitle(car, { includeBrand: true });
   const firstNgk = car.ngk ? car.ngk.split('/')[0].trim() : '—';
-  const firstDenso = car.denso ? car.denso.split('/')[0].trim() : '—';
+  const firstDenso = car.denso ? splitTopLevel(car.denso, '/|')[0] || '—' : '—';
   const timingShort = car.timing ? car.timing.split('|')[0].trim() : '—';
   const wipersShort = car.wipers ? car.wipers.split('|')[0].trim() : '—';
 

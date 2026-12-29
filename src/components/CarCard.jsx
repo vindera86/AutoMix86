@@ -6,6 +6,7 @@ import { getCarImage } from '../utils/carImages';
 import CarBodyIcon from './CarBodyIcon';
 import { formatCarTitle, getTimingBadge, parseSparkThreadSpecs } from '../utils/smartSearch';
 import { getPartInfo, getKits, countCarParts } from '../utils/parts';
+import { splitTopLevel, stripParens } from '../utils/plugText';
 
 const CARD_TABS = [
   { id: 'plugs', label: 'Свечи', icon: Flame },
@@ -14,7 +15,8 @@ const CARD_TABS = [
 ];
 
 function short(value = '', limit = 34) {
-  const text = String(value).split(' | ')[0].replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  const firstGroup = splitTopLevel(String(value), '|')[0] || '';
+  const text = stripParens(firstGroup);
   if (!text) return '—';
   return text.length > limit ? `${text.slice(0, limit - 1).trimEnd()}…` : text;
 }
