@@ -13,6 +13,7 @@
 
 import carPhotos from '../data/carPhotos.json';
 import carGallery from '../data/carGallery.json';
+import { getCarBodyType } from './carBodyType';
 
 const LADA = 'assets/cars/lada/';
 const GALLERY = 'assets/cars/wiki/';
@@ -73,9 +74,18 @@ const LADA_FAMILIES = [
   { family: /^Lada Azimut$/i, rules: [[/.*/, 'azimut']] },
 ];
 
-const VAN_RE = /(газель|соболь|профи|фургон|транзит|transit|boxer|jumper|дукато|ducato|спринтер|sprinter|буханка|2206|3741|фермер|fermer|hiace)/i;
-const SUV_RE = /(niva|нива|patriot|патриот|4x4|suv|кросс|cross|tiggo|rav4|duster|дастер|kaptur|captur|creta|sportage|tucson|x-?trail|prado|land\s*cruiser|jolion|dargo|monjaro|vester|archana|h3|sorento|santa\s*fe|vitara|s-cross|xray)/i;
-const HATCH_RE = /(2113|2114|2115|хэтч|hatch|kalina|калина|granta|гранта|picanto|rio|солярис|solaris|i20|i30|polo|getz|матиз|matiz|ока)/i;
+// Набор стоковых снимков не различает пикапы/купе/универсалы, поэтому
+// подбираем ближайший силуэт по типу кузова из carBodyType.js.
+const STOCK_BY_BODY = {
+  sedan: 'sedan',
+  hatch: 'hatch',
+  wagon: 'sedan',
+  suv: 'suv',
+  pickup: 'suv',
+  van: 'van',
+  minivan: 'van',
+  coupe: 'sedan',
+};
 
 export function getCarImage(car) {
   const family = car.family || '';
@@ -96,9 +106,6 @@ export function getCarImage(car) {
   const galleryPhoto = carGallery[String(car.id)];
   if (galleryPhoto) return { src: GALLERY + galleryPhoto, kind: 'photo' };
 
-  const text = `${car.family || ''} ${car.model || ''}`;
-  if (VAN_RE.test(text)) return photo('van');
-  if (SUV_RE.test(text)) return photo('suv');
-  if (HATCH_RE.test(text)) return photo('hatch');
-  return photo('sedan');
+  const body = getCarBodyType(car).id;
+  return photo(STOCK_BY_BODY[body] || 'sedan');
 }

@@ -406,6 +406,12 @@ export function getTimingBadge(timingStr = '') {
   if (t.includes('цепь') && !t.includes('цепь грм не применяется') && !t.includes('цепь не применяется')) {
     return { type: 'chain', label: 'Цепь ГРМ' };
   }
+  if (t.includes('ремень') || t.includes('belt')) {
+    return { type: 'belt', label: 'Ремень ГРМ' };
+  }
+  if (t.includes('уточн') || t.includes('по vin')) {
+    return { type: 'unknown', label: 'ГРМ по VIN' };
+  }
   return { type: 'belt', label: 'Ремень ГРМ' };
 }
 

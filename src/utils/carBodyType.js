@@ -103,12 +103,13 @@ export function getCarBodyType(car) {
     else if (has(/fabia/)) id = 'hatch';
     else if (has(/yeti|karoq|kodiaq/)) id = 'suv';
   } else if (brand === 'toyota') {
-    if (has(/hilux|tundra/)) id = 'pickup';
-    else if (has(/alphard|vellfire|estima|previa|\bwish\b|noah|voxy|sienna/)) id = 'minivan';
-    else if (has(/hiace|town ace|lite ace|probox/)) id = 'van';
-    else if (has(/land cruiser|prado|rav4|highlander|venza|harrier|c-hr|crown|corolla cross|yaris cross|4runner|fj cruiser|fortuner|sequoia/)) id = 'suv';
-    else if (has(/yaris|vitz|auris|prius|funcargo|\bbb\b|passo|\bist\b/)) id = 'hatch';
-    else if (has(/caldina/)) id = 'wagon';
+    if (has(/hilux|tundra|\bdyna\b|toyoace|heavy duty truck/)) id = 'pickup';
+    else if (has(/alphard|vellfire|estima|previa|\bwish\b|noah|voxy|sienna|granvia|\bisis\b|\bgaia\b|nadia|picnic|\bopa\b|avanza|sienta|ractis|raum|porte|spade|verso/)) id = 'minivan';
+    else if (has(/hiace|\blite ?ace\b|town ace|probox|master ace|proace|modell f|coaster|succeed/)) id = 'van';
+    else if (has(/land cruiser|prado|rav ?4|highlander|kluger|venza|harrier|c-hr|crown crossover|corolla cross|yaris cross|4 ?runner|fj cruiser|fortuner|sequoia|\bcami\b|\brush\b|urban cruiser/)) id = 'suv';
+    else if (has(/celica|supra|soarer|mr ?2|gt ?86|paseo|curren|\bsera\b|corolla levin|camry solara/)) id = 'coupe';
+    else if (has(/caldina|fielder|\bmatrix\b/)) id = 'wagon';
+    else if (has(/yaris|vitz|auris|prius|funcargo|\bbb\b|passo|\bist\b|aygo|\biq\b|duet|\bcorsa\b|starlet|tercel|corolla fx|\bwill (?:cypha|vi)\b/)) id = 'hatch';
   } else if (brand === 'mitsubishi') {
     if (has(/l200/)) id = 'pickup';
     else if (has(/asx|outlander|eclipse cross|pajero/)) id = 'suv';

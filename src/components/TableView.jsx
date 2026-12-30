@@ -172,7 +172,7 @@ export default function TableView({
                     className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 font-sans text-[11px] font-bold ${
                       drive.type === 'chain'
                         ? 'border-emerald-500/30 bg-emerald-500/12 text-emerald-400'
-                        : drive.type === 'none' || drive.type === 'gear'
+                        : drive.type === 'none' || drive.type === 'gear' || drive.type === 'unknown'
                           ? 'border-[color:var(--border-color)] bg-[color:var(--bg-input)] text-[color:var(--text-secondary)]'
                           : 'border-amberGold-500/30 bg-amberGold-500/12 text-amberGold-400'
                     }`}

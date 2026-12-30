@@ -558,6 +558,11 @@ export default function CarDetailModal({
 
               {drive.type === 'chain' ? (
                 <ChainDiagram timingText={car.timing} />
+              ) : drive.type === 'unknown' ? (
+                <div className="guide-callout">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-frost-400" />
+                  <div>Тип привода ГРМ (ремень или цепь) для этой конфигурации уточняется по VIN.</div>
+                </div>
               ) : drive.type === 'gear' || drive.type === 'none' ? (
                 <div className="guide-callout">
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-frost-400" />
@@ -570,8 +575,14 @@ export default function CarDetailModal({
               <div className="spec-block">
                 <span className="spec-block-title">Регламент</span>
                 <ul className="mt-2 list-disc space-y-1 pl-4 text-[13.5px] text-[color:var(--text-secondary)]">
-                  <li>{drive.type === 'chain' ? 'Осмотр цепи — каждые 60–90 тыс. км, по регламенту.' : 'Ремень ГРМ — 60–90 тыс. км или 5 лет.'}</li>
-                  <li>Ролики и помпа меняются вместе с ремнём.</li>
+                  <li>
+                    {drive.type === 'chain'
+                      ? 'Осмотр цепи — каждые 60–90 тыс. км, по регламенту.'
+                      : drive.type === 'unknown'
+                        ? 'Тип привода и интервал замены уточняйте по VIN и регламенту ТО.'
+                        : 'Ремень ГРМ — 60–90 тыс. км или 5 лет.'}
+                  </li>
+                  <li>Ролики и помпа меняются вместе с ремнём (для цепного привода — натяжитель и башмак).</li>
                   <li>После замены проверьте метки и натяжение.</li>
                 </ul>
               </div>

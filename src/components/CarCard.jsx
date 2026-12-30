@@ -76,7 +76,7 @@ export default React.memo(function CarCard({
       ? 'bg-emerald-400'
       : drive.type === 'gear'
         ? 'bg-sky-400'
-        : drive.type === 'none'
+        : drive.type === 'none' || drive.type === 'unknown'
           ? 'bg-slate-400'
           : 'bg-amberGold-400';
 

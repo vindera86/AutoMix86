@@ -83,12 +83,22 @@ export function getPartInfo(car, groupId) {
         title: `ГРМ · ${timingType.label}`,
         primary: firstChunk(car.timing) || '—',
         secondary: restChunks(car.timing) || '',
-        note: timingType.type === 'chain' ? 'Цепь: интервал проверки по регламенту' : 'Ремень меняют комплектом с роликами',
+        note:
+          timingType.type === 'chain'
+            ? 'Цепь: интервал проверки по регламенту'
+            : timingType.type === 'unknown'
+              ? 'Тип привода (ремень или цепь) уточняется по VIN'
+              : 'Ремень меняют комплектом с роликами',
         copy: firstChunk(car.timing),
       };
     case 'belts': {
       const chain = timingType.type === 'chain';
-      const timingBelt = chain ? 'Ремень ГРМ не применяется (цепь)' : firstChunk(car.timing) || '—';
+      const unknownTiming = timingType.type === 'unknown';
+      const timingBelt = chain
+        ? 'Ремень ГРМ не применяется (цепь)'
+        : unknownTiming
+          ? 'Привод ГРМ — уточнять по VIN'
+          : firstChunk(car.timing) || '—';
       const timingRest = chain ? 'Привод цепной' : restChunks(car.timing);
       const accessory = firstChunk(car.belts) || '—';
       const accessoryRest = restChunks(car.belts);
@@ -104,6 +114,20 @@ export function getPartInfo(car, groupId) {
     }
     case 'rollers': {
       const chain = timingType.type === 'chain';
+      if (timingType.type === 'unknown') {
+        return {
+          id: 'rollers',
+          status: 'vin',
+          title: 'Ролики ГРМ',
+          primary: 'Комплект роликов — по VIN',
+          secondary: 'Зависит от типа привода (ремень или цепь)',
+          note: 'Сначала уточните по VIN, ремень или цепь установлены.',
+          accessoryPrimary: 'Натяжной ролик приводного ремня',
+          accessorySecondary: '',
+          accessoryNote: 'Подбирается по артикулу ремня. При свисте на холодную проверьте первым.',
+          accessoryStatus: 'vin',
+        };
+      }
       if (lada?.rollers) {
         return {
           id: 'rollers',
@@ -217,21 +241,29 @@ export function getKits(car) {
   });
 
   kits.push(
-    chain
+    getTimingBadge(car.timing).type === 'unknown'
       ? {
-          id: 'chain',
-          title: 'Комплект цепи ГРМ',
-          items: [timing || 'Цепь ГРМ', 'Натяжитель', 'Башмак'],
-          note: 'Состав уточняется по VIN',
+          id: 'grm',
+          title: 'Комплект ГРМ — уточнить тип',
+          items: [timing || 'Привод ГРМ', 'Ролики / натяжитель по VIN'],
+          note: 'Проверьте по VIN: ремень или цепь.',
           status: 'vin',
         }
-      : {
-          id: 'grm',
-          title: 'Комплект ГРМ',
-          items: [timing || 'Ремень ГРМ', rollers.primary, rollers.secondary].filter(Boolean),
-          note: 'Ролики и помпа меняются вместе с ремнём.',
-          status: rollers.status === 'exact' ? 'exact' : 'vin',
-        }
+      : chain
+        ? {
+            id: 'chain',
+            title: 'Комплект цепи ГРМ',
+            items: [timing || 'Цепь ГРМ', 'Натяжитель', 'Башмак'],
+            note: 'Состав уточняется по VIN',
+            status: 'vin',
+          }
+        : {
+            id: 'grm',
+            title: 'Комплект ГРМ',
+            items: [timing || 'Ремень ГРМ', rollers.primary, rollers.secondary].filter(Boolean),
+            note: 'Ролики и помпа меняются вместе с ремнём.',
+            status: rollers.status === 'exact' ? 'exact' : 'vin',
+          }
   );
 
   const ignitionParts = [coils, wires, modules]
